@@ -144,12 +144,13 @@ details.bcard:not([open])>summary .sbox>.sbi{display:grid;grid-template-columns:
 details.bcard:not([open])>summary .sbox .mi{width:100%;max-width:36px}
 /* Nenhuma build aberta: quadradinhos, duas por linha, só com a build principal. A última de uma lista ímpar fica sozinha e ocupa a linha com as duas caixas. Com uma aberta, todas viram linha inteira. */
 .blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd)){grid-column:auto}
-.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .minis{align-items:center;gap:4px}
-.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .sbox,.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .pbox>.sbt{display:none}
-.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .pbox,.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .pbox>.sbi{display:contents}
+.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .minis{margin-left:-5px;margin-right:-5px}
+.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .sbox{display:none}
+.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .pbox{flex:1 1 0;padding:6px 6px 7px}
+.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .pbox>.sbi{gap:3px}
 .blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .pbox .mi{flex:0 1 34px;width:auto;height:auto}
-.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .pbox .mi.k{flex:0 0 38px}
-.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .pbox .mi.st{flex:0 0 22px}
+.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .pbox .mi.k{flex:0 0 36px}
+.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .pbox .mi.st{flex:0 0 19px}
 .brk{flex:0 0 100%;height:0}
 .pbox,.pbox>.sbi{display:contents}.pbox>.sbt{display:none}
 details.bcard[open]>summary .pbox,.minis.open .pbox{display:inline-flex;flex-direction:column;gap:5px;background:#070c18;border:1px solid var(--ln);border-radius:10px;padding:6px 9px 9px;margin-left:0}
