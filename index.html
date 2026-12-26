@@ -2252,7 +2252,9 @@ function confianca(m,cf){if(m.wr==null)return["est","Estimativa","sem estatísti
 const snap=()=>JSON.stringify({champ:st.champ,role:st.role,tab:st.tab,open:st.open,sort:st.sort,pk:st.pk,duo:st.duo});
 const hmark=()=>{try{history.replaceState({s:snap()},"")}catch(e){}};
 const hist=()=>{try{history.pushState({s:snap()},"")}catch(e){}};
-addEventListener("popstate",e=>{if(!e.state||!e.state.s)return;try{const o=JSON.parse(e.state.s);st.champ=o.champ;st.role=o.role;st.tab=o.tab;st.open=o.open;st.sort=o.sort;st.q="";Object.assign(st.pk,o.pk);st.duo.bot=o.duo.bot;st.duo.sup=o.duo.sup;st.duoOpen=null;st.lost=false;closeInfo();render()}catch(x){}});
+let VOLTOU=false;
+document.addEventListener("click",()=>{try{history.replaceState({s:snap(),y:Math.round(scrollY)},"")}catch(e){}},true);
+addEventListener("popstate",e=>{VOLTOU=false;if(!e.state||!e.state.s)return;try{const o=JSON.parse(e.state.s);st.champ=o.champ;st.role=o.role;st.tab=o.tab;st.open=o.open;st.sort=o.sort;st.q="";Object.assign(st.pk,o.pk);st.duo.bot=o.duo.bot;st.duo.sup=o.duo.sup;st.duoOpen=null;st.lost=false;closeInfo();render();const y=e.state.y;if(y!=null){VOLTOU=true;setTimeout(()=>{VOLTOU=false},300);scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}}catch(x){}});
 function render(){
   const app=document.getElementById("app"),id=location.hash.replace("#",""),c=CHAMPS.find(x=>x.id===id);
   app.textContent="";
@@ -2262,7 +2264,7 @@ function render(){
   else{st.champ=null;app.append(home())}
 }
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".modal"))return;document.querySelectorAll("details.bcard[open]").forEach(d=>{if(!d.contains(e.target))d.removeAttribute("open")})});
-addEventListener("hashchange",()=>{closeInfo();st.lost=false;render();hmark();try{const o=document.querySelector(".mrow[aria-expanded=true]");if(o)o.scrollIntoView({block:"start"});else scrollTo(0,0)}catch(e){}});
+addEventListener("hashchange",()=>{if(VOLTOU){VOLTOU=false;return}closeInfo();st.lost=false;render();hmark();try{const o=document.querySelector(".mrow[aria-expanded=true]");if(o)o.scrollIntoView({block:"start"});else scrollTo(0,0)}catch(e){}});
 document.getElementById("sub").textContent="Patch "+PATCH+" · dados de "+COLETA+" · toque em um campeão";
 render();hmark();
 loadDD();
