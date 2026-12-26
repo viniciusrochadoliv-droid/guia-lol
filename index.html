@@ -1696,7 +1696,10 @@ function buildCard(b,off,idx){
   c.append(el("details",{},el("summary",{},"Fonte e observações"),el("div",{class:"note"},fontes(b.src)),obs.map(o=>el("div",{class:"note"},o))));
   const d=el("details",{class:"pn bcard"+(off?" off":"")},sum,c);
   if(st.openB===b.nome)d.setAttribute("open","");
-  d.addEventListener("toggle",()=>{if(d.open)d.style.gridColumn="";encheLinhas(d.parentNode);if(d.open){st.openB=b.nome;d.parentNode.querySelectorAll("details.bcard[open]").forEach(o=>{if(o!==d)o.removeAttribute("open")});try{d.scrollIntoView({block:"nearest"})}catch(e){}}else if(st.openB===b.nome)st.openB=null});
+  sum.addEventListener("click",e=>{e.preventDefault();const a=history.state||{};
+    if(d.open){if(a.b)history.back();else{st.openB=null;d.removeAttribute("open");hmark()}return}
+    st.openB=b.nome;d.setAttribute("open","");if(a.b)hmark({b:1});else hist({b:1})});
+  d.addEventListener("toggle",()=>{if(d.open)d.style.gridColumn="";encheLinhas(d.parentNode);if(d.open){st.openB=b.nome;d.parentNode.querySelectorAll("details.bcard[open]").forEach(o=>{if(o!==d)o.removeAttribute("open")});if(!VOLTOU)try{d.scrollIntoView({block:"nearest"})}catch(e){}}else if(st.openB===b.nome)st.openB=null});
   return d;
 }
 function matchView(ch,role){
@@ -1712,7 +1715,7 @@ function matchView(ch,role){
     for(const m of r){
       const open=st.open===m.n,d=m.fraco?["Pouca amostra","b-est"]:DIF[m.dif];
       if(st.sort!=="nome"&&fr(m)&&!cut){cut=true;list.append(el("div",{class:"lbl",style:"margin-top:14px"},"Pouca amostra ou estimativa: não conte com estes números"))}
-      list.append(el("button",{class:"mrow","aria-expanded":open?"true":"false",onclick:()=>{st.open=open?null:m.n;if(st.open)hist();draw()}},
+      list.append(el("button",{class:"mrow","aria-expanded":open?"true":"false",onclick:()=>{const a=history.state||{};if(open){if(a.mo){history.back();return}st.open=null;hmark()}else{st.open=m.n;if(a.mo)hmark({mo:1});else hist({mo:1})}draw()}},
         sq(m.n),el("span",{class:"nm"},m.n),
         m.wr==null?el("span",{class:"badge b-est"},"estimativa"):el("span",{class:"wr",style:m.fraco?"opacity:.6":""},fmt(m.wr)+"%"),
         m.wr==null?null:el("span",{class:"badge "+d[1]},d[0])));
@@ -2262,7 +2265,7 @@ function pickView(){
 function home(){
   const g=el("div",{class:"grid"});
   for(const c of CHAMPS.slice().sort((x,y)=>x.name.localeCompare(y.name,"pt"))){
-    const b=el("button",{class:"card","aria-label":c.name,onclick:()=>{location.hash=c.id}},
+    const b=el("button",{class:"card","aria-label":c.name,onclick:()=>{st.champ=null;st.openB=null;location.hash=c.id}},
       im(`${DD}/cdn/img/champion/loading/${cid(c.name)}_0.jpg`,()=>el("span",{class:"ph"},ini(c.name))),
       el("span",{class:"cap"},el("b",{},c.name),c.roles.map(r=>el("span",{class:"tag"},ROLE_PT[r.role]))));
     g.append(b);
@@ -2340,8 +2343,8 @@ function champView(c){
   const ab=ABIL[cid(c.name)];
   if(ab&&ab.Q)box.append(el("div",{class:"abrow"},["P","Q","W","E","R"].filter(k=>ab[k]).map(k=>{const a=ab[k],n=el("div",{class:"skey pic",title:a.nome}),g=el("img",{src:a.img,alt:a.nome,loading:"lazy"});g.addEventListener("error",()=>n.remove());n.append(g,el("i",{},k));return clickable(n,a)})));
   if(c.obs)box.append(el("div",{class:"note"},c.obs));
-  if(c.roles.length>1)box.append(el("div",{class:"bar lbar",role:"group","aria-label":"Rota"},c.roles.map((r,i)=>[r,i]).sort((x,y)=>["top","mid","bot","sup"].indexOf(x[0].role)-["top","mid","bot","sup"].indexOf(y[0].role)).map(([r,i])=>el("button",{"aria-pressed":i===st.role?"true":"false","aria-label":c.name+" "+ROLE_PT[r.role],title:ROLE_PT[r.role],onclick:()=>{if(st.role!==i){st.role=i;st.open=null;st.q="";hmark()}render()}},laneIc(r.role,ROLE_PT[r.role])))));
-  box.append(el("div",{class:"bar secs",role:"group","aria-label":"Seção"},[["meta","Meta"],["off","Off-meta"],["mono","Monochampions"],["mat","Adversários"]].map(([k,t])=>el("button",{"aria-pressed":st.tab===k?"true":"false",onclick:()=>{if(st.tab!==k){st.tab=k;st.open=null;hmark()}render()}},t))));
+  if(c.roles.length>1)box.append(el("div",{class:"bar lbar",role:"group","aria-label":"Rota"},c.roles.map((r,i)=>[r,i]).sort((x,y)=>["top","mid","bot","sup"].indexOf(x[0].role)-["top","mid","bot","sup"].indexOf(y[0].role)).map(([r,i])=>el("button",{"aria-pressed":i===st.role?"true":"false","aria-label":c.name+" "+ROLE_PT[r.role],title:ROLE_PT[r.role],onclick:()=>{if(st.role!==i){st.role=i;st.open=null;st.openB=null;st.q="";hmark({b:0,mo:0})}render()}},laneIc(r.role,ROLE_PT[r.role])))));
+  box.append(el("div",{class:"bar secs",role:"group","aria-label":"Seção"},[["meta","Meta"],["off","Off-meta"],["mono","Monochampions"],["mat","Adversários"]].map(([k,t])=>el("button",{"aria-pressed":st.tab===k?"true":"false",onclick:()=>{const a=history.state||{},de=st.tab;if(de!==k){if(a.d&&a.bt===k){history.go(-a.d);return}st.tab=k;st.open=null;st.openB=null;if(a.d)hmark({b:0,mo:0});else hist(null,de)}render()}},t))));
   const bl=el("div",{class:"blist"});
   if(st.tab==="meta"){box.append(el("div",{class:"mu"},"Toque em uma build para abrir os detalhes."),bl);role.meta.forEach((b,i)=>bl.append(buildCard(b,false,i)))}
   else if(st.tab==="off"){
@@ -2367,16 +2370,17 @@ function confianca(m,cf){if(m.wr==null)return["est","Estimativa","sem estatísti
   if(m.g==null||m.g<300)return["baixa","Confiança baixa","menos de 300 jogos: o número pode virar com pouca coisa"];
   if(m.g>=1000&&cf)return["alta","Confiança alta","mais de 1.000 jogos e build conferida item a item"];
   return["media","Confiança média",cf?"entre 300 e 1.000 jogos, build conferida":"300 jogos ou mais, mas a build desta matchup segue regra geral, não conferência item a item"]}
-const snap=()=>JSON.stringify({champ:st.champ,role:st.role,tab:st.tab,open:st.open,sort:st.sort,pk:st.pk,duo:st.duo});
-const hmark=()=>{try{history.replaceState({s:snap()},"")}catch(e){}};
-const hist=()=>{try{history.pushState({s:snap()},"")}catch(e){}};
-let VOLTOU=false;
-document.addEventListener("click",()=>{try{history.replaceState({s:snap(),y:Math.round(scrollY)},"")}catch(e){}},true);
-addEventListener("popstate",e=>{VOLTOU=false;if(!e.state||!e.state.s)return;try{const o=JSON.parse(e.state.s);st.champ=o.champ;st.role=o.role;st.tab=o.tab;st.open=o.open;st.sort=o.sort;st.q="";Object.assign(st.pk,o.pk);st.duo.bot=o.duo.bot;st.duo.sup=o.duo.sup;st.duoOpen=null;st.lost=false;closeInfo();render();const y=e.state.y;if(y!=null){VOLTOU=true;setTimeout(()=>{VOLTOU=false},300);scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}}catch(x){}});
+const snap=()=>JSON.stringify({champ:st.champ,role:st.role,tab:st.tab,open:st.open,openB:st.openB||null,sort:st.sort,pk:st.pk,duo:st.duo});
+/* d = quantos passos dentro da mesma tela; bt = aba em que se entrou; b = build aberta; mo = matchup aberta */
+const hmark=f=>{try{history.replaceState(Object.assign({},history.state,{s:snap()},f),"");PASSO=history.state.d||0}catch(e){}};
+const hist=(f,bt)=>{try{const a=history.state||{};history.pushState(Object.assign({s:snap(),d:(a.d||0)+1,bt:a.bt||bt||st.tab},f),"");PASSO=history.state.d}catch(e){}};
+let VOLTOU=false,PASSO=0;
+document.addEventListener("click",()=>{try{history.replaceState(Object.assign({},history.state,{s:snap(),y:Math.round(scrollY)}),"")}catch(e){}},true);
+addEventListener("popstate",e=>{VOLTOU=false;if(!e.state||!e.state.s)return;const da=PASSO;PASSO=e.state.d||0;if(da>PASSO&&e.state.s===snap()){closeInfo();history.back();return}try{const o=JSON.parse(e.state.s);st.champ=o.champ;st.role=o.role;st.tab=o.tab;st.open=o.open;st.openB=o.openB||null;st.sort=o.sort;st.q="";Object.assign(st.pk,o.pk);st.duo.bot=o.duo.bot;st.duo.sup=o.duo.sup;st.duoOpen=null;st.lost=false;closeInfo();render();const y=e.state.y;if(y!=null){VOLTOU=true;setTimeout(()=>{VOLTOU=false},300);scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}}catch(x){}});
 function render(){
   const app=document.getElementById("app"),id=location.hash.replace("#",""),c=CHAMPS.find(x=>x.id===id);
   app.textContent="";
-  if(c){if(st.champ!==id){st.champ=id;st.role=0;st.tab="meta";st.q="";st.open=null}app.append(champView(c))}
+  if(c){if(st.champ!==id){st.champ=id;st.role=0;st.tab="meta";st.q="";st.open=null;st.openB=null}app.append(champView(c))}
   else if(id==="contra"){st.champ=null;app.append(pickView())}
   else if(id==="cegas"){st.champ=null;app.append(cegasView())}
   else{st.champ=null;app.append(home())}
