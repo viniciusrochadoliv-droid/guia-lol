@@ -79,6 +79,7 @@ details.bcard .body{padding:0 14px 14px}
 .mi.st{flex:0 0 22px;border-radius:50%;background:#0b1326;border-color:var(--gd);margin:0 2px 0 -16px;align-self:flex-end;position:relative;z-index:1;padding:2px}
 .hint{font-size:11.5px;color:var(--tl);margin-top:6px}
 .hint:empty{display:none}
+.mq .lic,.mwhen b .lic{width:22px;height:22px;vertical-align:-6px;display:inline-block}
 .mq{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:520px){.secs{display:grid;grid-template-columns:1fr 1fr}.secs button{padding:9px 4px}}
 details.bcard>summary{position:relative}
@@ -1588,7 +1589,7 @@ function monoSelo(q){const p=q.wr!=null?q.wr:Math.round(100*q.v/q.t);return el("
 function monoQuem(b){const q=b.quem,n=x=>x.toLocaleString("pt-BR");
   const t=q.wr!=null?"Streamer. Usou esta versão em "+n(q.t)+" partidas, com "+q.wr+"% de vitória. No total, são "+n(q.tot)+" partidas gravadas com o campeão ("+q.totwr+"%). Página de "+q.ate+"."
     :q.elo+" ("+q.reg+"). "+n(q.jg)+" partidas rankeadas com o campeão. Com esta build: "+q.v+(q.v===1?" vitória":" vitórias")+" em "+q.t+" partidas recentes ("+(q.de===q.ate?"em "+q.ate:q.de+" a "+q.ate)+").";
-  return el("div",{class:"mwhen"},el("b",{},q.n+" · "+monoRota(b.rt)),el("div",{},t),q.t<8?el("div",{class:"note"},"Amostra pequena: leve como ideia, não como prova."):null)}
+  return el("div",{class:"mwhen"},el("b",{},laneIc(b.rt,monoRota(b.rt)),q.n),el("div",{},t),q.t<8?el("div",{class:"note"},"Amostra pequena: leve como ideia, não como prova."):null)}
 function monoObs(b){const q=b.quem,o=[];
   o.push(q.rn===2?"A página de runas é a dele, completa. Os fragmentos são o padrão da runa principal.":q.rn===1?"A runa principal e a árvore secundária são dele. As menores são as mais usadas com esse par no op.gg.":"A runa principal e a árvore secundária são dele. As menores eu completei com o padrão da árvore.");
   o.push(q.wr!=null?"Runas e itens principais vêm da página dele. Botas, situacionais, feitiços, item inicial e ordem de habilidades eu completei pelo padrão do campeão e pela build.":"Itens, botas e feitiços vêm das partidas dele. O op.gg mostra o inventário do fim da partida, então a ordem de compra é dedução minha."+(q.ini?" O item inicial ainda estava no inventário em "+q.ini+(q.ini===1?" partida.":" partidas."):b.rt==="sup"?"":" O item inicial é o padrão do campeão."));
@@ -1601,7 +1602,7 @@ function buildCard(b,off,idx){
     el("div",{class:"bh"},el("h3",{},hasImg&&!b.quem?shortName(b,off,idx||0):trTxt(b.nome)),b.quem?monoSelo(b.quem):W?el("span",{class:"wr"+(W.wr>=52?" up":W.wr<=48?" dn":""),title:"Taxa de vitória"},W.wr+"%"):null),
     hasImg?el("div",{class:"minis"},icons):null,
     hasImg?null:el("div",{class:"mu"},(k?k.pt:b.runas.k)+" · "+b.core.map(x=>(look(x)||{pt:x}).pt).join(" › ")),
-    b.quem?el("div",{class:"mu mq"},b.quem.n+" · "+monoRota(b.rt)):null,
+    b.quem?el("div",{class:"mu mq"},laneIc(b.rt,monoRota(b.rt)),b.quem.n):null,
     off?el("div",{class:"mu"},"Diversão ",estrelas(b.div)):null,
     el("div",{class:"hint"}));
   const c=el("div",{class:"body"});
@@ -1986,7 +1987,7 @@ function topBar(cur){
 }
 /* ===== Escolha às cegas: vitória esperada contra a rota inteira, pesando cada adversário pela frequência com que ele aparece =====
    Peso do adversário = fatia média dos jogos dele nas listas de matchup dos seus campeões naquela rota (lolalytics). Tudo estatística; linhas sem número entram como estimativa e são sinalizadas. */
-const LANEIC={mid:"middle",top:"top",bot:"bottom",sup:"utility"};
+const LANEIC={mid:"middle",top:"top",bot:"bottom",sup:"utility",selva:"jungle"};
 function laneIc(l,txt){const i=el("img",{class:"lic",alt:txt||"",src:"https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/icon-position-"+LANEIC[l]+".png"});i.addEventListener("error",()=>{if(txt)i.replaceWith(document.createTextNode(txt));else i.remove()});return i}
 function cegas(lane){
   const roles=[];for(const c of CHAMPS)c.roles.forEach((r,ri)=>{if(r.role===lane)roles.push({c,r,ri,rows:rowsOf(c,r)})});
