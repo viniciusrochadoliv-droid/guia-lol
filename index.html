@@ -135,8 +135,8 @@ details.bcard[open]>summary .hint::after{content:"✕"}
 .fase.up{border-color:#2c6b4f}.fase.up span{color:#5fd39a}.fase.dn{border-color:#7a3838}.fase.dn span{color:#ef8a8a}.fase.eq span{color:var(--gd2)}
 .tile .gold{font-size:9.5px;line-height:1.25}.tile.big img{width:42px;height:42px}
 details.bcard:not([open]) .brk{display:none}
-details.bcard:not([open])>summary .minis{align-items:stretch;gap:6px}
-details.bcard:not([open])>summary .pbox,details.bcard:not([open])>summary .sbox{display:flex;flex-direction:column;gap:5px;background:#070c18;border:1px solid var(--ln);border-radius:10px;padding:6px 8px 8px;min-width:0}
+details.bcard:not([open])>summary .minis{align-items:stretch;gap:14px}
+details.bcard:not([open])>summary .pbox,details.bcard:not([open])>summary .sbox{display:flex;flex-direction:column;gap:5px;min-width:0}
 details.bcard:not([open])>summary .pbox{flex:0 0 auto}
 details.bcard:not([open])>summary .pbox:last-child{flex:1 1 auto}
 details.bcard:not([open])>summary .pbox>.sbt{display:block}
@@ -147,25 +147,18 @@ details.bcard:not([open])>summary .pbox .mi.st{width:20px;height:20px}
 details.bcard:not([open])>summary .sbox{flex:1 1 0;max-width:none}
 details.bcard:not([open])>summary .sbox>.sbi{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:3px;margin:auto 0}
 details.bcard:not([open])>summary .sbox .mi{width:100%;max-width:36px}
-/* Nenhuma build aberta: quadradinhos, duas por linha, só com a build principal. A última de uma lista ímpar fica sozinha e ocupa a linha com as duas caixas. Com uma aberta, todas viram linha inteira. */
-.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd)){grid-column:auto}
-.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .minis{margin-left:-5px;margin-right:-5px}
-.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .sbox{display:none}
-.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .pbox{flex:1 1 0;padding:6px 6px 7px}
-.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .pbox>.sbi{gap:3px}
-.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .pbox .mi{flex:0 1 34px;width:auto;height:auto}
-.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .pbox .mi.k{flex:0 0 36px}
-.blist:not(:has(>details[open]))>details.bcard:not(:last-child:nth-child(odd))>summary .pbox .mi.st{flex:0 0 19px}
+/* Todas as builds ocupam a linha inteira, e um quadro preto só junta a build principal e a situacional. */
+.minis:has(>.pbox){background:#070c18;border:1px solid var(--ln);border-radius:10px;padding:7px 9px 9px}
 .brk{flex:0 0 100%;height:0}
 .pbox,.pbox>.sbi{display:contents}.pbox>.sbt{display:none}
-details.bcard[open]>summary .pbox,.minis.open .pbox{display:inline-flex;flex-direction:column;gap:5px;background:#070c18;border:1px solid var(--ln);border-radius:10px;padding:6px 9px 9px;margin-left:0}
+details.bcard[open]>summary .pbox,.minis.open .pbox{display:inline-flex;flex-direction:column;gap:5px;margin-left:0}
 details.bcard[open]>summary .pbox>.sbt,.minis.open .pbox>.sbt{display:block}
 details.bcard[open]>summary .pbox>.sbi,.minis.open .pbox>.sbi{display:flex;gap:5px;align-items:flex-end;flex-wrap:nowrap}
 .minis.open .pbox{margin-left:0}
 details.bcard[open]>summary .minis,.minis.open{flex-wrap:wrap;row-gap:10px;gap:4px;align-items:flex-end}
 details.bcard[open]>summary .mi,.minis.open .mi{flex:0 0 44px}
 details.bcard[open]>summary .mi.k,.minis.open .mi.k{flex:0 0 48px}details.bcard[open]>summary .mi.st,.minis.open .mi.st{flex:0 0 24px}
-.sbox{display:inline-flex;flex-direction:column;gap:5px;background:#070c18;border:1px solid var(--ln);border-radius:10px;padding:6px 9px 9px;margin:0;max-width:100%}
+.sbox{display:inline-flex;flex-direction:column;gap:5px;margin:0;max-width:100%}
 .mwhen{background:#101d36;border:1px solid var(--gd);border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:13.5px}.mwhen b{color:var(--gd2);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
 .sbox{flex:none}
 .sbt{font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--gd2);font-weight:700}
@@ -1219,7 +1212,9 @@ async function loadDD(){
 /* ================= LÓGICA ================= */
 const ROLE_PT={mid:"Mid",top:"Top",bot:"Bot",sup:"Suporte"};
 const CLS_PT={as:"assassino",bm:"mago de burst",cm:"mago de controle",dm:"mago de dreno",fi:"lutador",sk:"duelista",tk:"tanque",mk:"atirador"};
-const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==="class")e.className=v;else if(x.startsWith("on"))e.addEventListener(x.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(x,v===true?"":v)}for(const c of k.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e};
+/* Nomes que mudam no jogo em português (Data Dragon pt_BR). Os dados e as imagens seguem com o nome em inglês; a troca é só no que aparece na tela e na busca. */
+const nt=s=>typeof s==="string"?s.replace(/\bBard\b/g,"Bardo").replace(/Nunu & Willump/g,"Nunu e Willump"):s;
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==="class")e.className=v;else if(x.startsWith("on"))e.addEventListener(x.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(x,v===true?"":x==="title"||x==="aria-label"||x==="alt"?nt(v):v)}for(const c of k.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(nt(c)))}return e};
 const ini=s=>{const w=s.replace(/[^A-Za-zÀ-ú ]/g,"").split(" ").filter(Boolean);return (w.length>1?w[0][0]+w[1][0]:s.slice(0,2)).toUpperCase()};
 const im=(src,onfail)=>{const i=el("img",{src,alt:"",loading:"lazy"});i.addEventListener("error",()=>{const r=onfail&&onfail();if(r)i.replaceWith(r);else i.remove()});return i};
 const sq=n=>el("span",{class:"sq","aria-hidden":"true"},im(`${DD}/cdn/${VER}/img/champion/${cid(n)}.png`,()=>document.createTextNode(ini(n))));
@@ -1539,7 +1534,7 @@ function abTag(name,k){
   if(dado())foto();else{(ABW[id]=ABW[id]||[]).push(foto);loadAbil(name)}
   return s}
 function abTxt(text,dono,outro,itens){
-  const f=document.createDocumentFragment();let i=0;text=String(text);const poe=t=>{if(t)f.append(itens?tr(t):pinta(trTxt(t)))};
+  const f=document.createDocumentFragment();let i=0;text=String(text);const poe=t=>{if(t)f.append(itens?tr(nt(t)):pinta(nt(trTxt(t))))};
   for(const m of text.matchAll(/\[(!?)([QWERP])\]|\u27e6([^|]+)\|([QWERP])\u27e7/g)){poe(text.slice(i,m.index));f.append(abTag(m[3]||(m[1]?outro||dono:dono),m[4]||m[2]));i=m.index+m[0].length}
   poe(text.slice(i));return f}
 function loadAbil(name){
@@ -1728,7 +1723,7 @@ function monoQuem(b){const q=b.quem,n=x=>x.toLocaleString("pt-BR");
   return el("div",{class:"mwhen"},el("b",{},laneIc(b.rt,monoRota(b.rt)),q.n),el("div",{},t),q.t<8?el("div",{class:"note"},"Amostra pequena: leve como ideia, não como prova."):null)}
 function monoObs(b){const q=b.quem,o=[];
   if(q.yt)return ["Runas e itens principais são os que ele mostra ou diz no vídeo."+(q.dd?" Completei por dedução: "+q.dd+".":"")];
-  o.push(q.rn===2?"A página de runas é a dele, completa. Os fragmentos são o padrão da runa principal.":q.rn===1?"A runa principal e a árvore secundária são dele. As menores são as mais usadas com esse par no op.gg.":"A runa principal e a árvore secundária são dele. As menores eu completei com o padrão da árvore.");
+  o.push(q.rn===2?"A página de runas é a dele, completa. Os fragmentos são os mais usados com ela.":q.rn===1?"A runa principal e a árvore secundária são dele. As menores são as mais usadas com esse par no op.gg.":"A runa principal e a árvore secundária são dele. As menores eu completei com o padrão da árvore.");
   o.push(q.wr!=null?"Runas e itens principais vêm da página dele. Botas, situacionais, feitiços, item inicial e ordem de habilidades eu completei pelo padrão do campeão e pela build.":"Itens, botas e feitiços vêm das partidas dele. O op.gg mostra o inventário do fim da partida, então a ordem de compra é dedução minha."+(q.ini?" O item inicial ainda estava no inventário em "+q.ini+(q.ini===1?" partida.":" partidas."):b.rt==="sup"?"":" O item inicial é o padrão do campeão."));
   if(q.wr==null)o.push(q.hb?"A ordem de habilidades é dedução pela build: a fonte não informa.":"A ordem de habilidades é a padrão do campeão: a fonte não informa.");return o}
 function buildCard(b,off,idx){
@@ -1771,7 +1766,7 @@ function matchView(ch,role){
   const rows=parse(role,ch.name), box=el("div",{}), list=el("div",{});
   const draw=()=>{
     list.textContent="";
-    let r=rows.filter(x=>x.n.toLowerCase().includes(st.q.toLowerCase()));
+    let r=rows.filter(x=>nt(x.n).toLowerCase().includes(st.q.toLowerCase()));
     const k={dif:(a,b)=>(a.wr??(a.dif==="dif"?47.9:50))-(b.wr??(b.dif==="dif"?47.9:50)),fac:(a,b)=>(b.wr??50)-(a.wr??50),nome:(a,b)=>a.n.localeCompare(b.n),jogos:(a,b)=>(b.g||0)-(a.g||0)}[st.sort];
     const fr=m=>m.fraco||m.wr==null?1:0;
     r=r.slice().sort(st.sort==="nome"?k:(a,b)=>(fr(a)-fr(b))||k(a,b));
@@ -2325,7 +2320,7 @@ function pickView(){
   const enemies=()=>{const s=new Set();for(const c of CHAMPS)for(const r of c.roles)if(r.role===st.pk.lane)rowsOf(c,r).forEach(m=>s.add(m.n));return [...s].sort((a,b)=>a.localeCompare(b))};
   const go=(c,ri,n)=>{st.champ=c.id;st.role=ri;st.tab="mat";st.q="";st.open=n;st.sort="fac";location.hash=c.id};
   const marcados=()=>st.pk.enemy?[st.pk.enemy,...(st.pk.mais||[])]:[];
-  const achados=()=>{const q=st.pk.q.trim().toLowerCase(),es=marcados();return enemies().filter(n=>n.toLowerCase().includes(q)&&!es.includes(n))};
+  const achados=()=>{const q=st.pk.q.trim().toLowerCase(),es=marcados();return enemies().filter(n=>nt(n).toLowerCase().includes(q)&&!es.includes(n))};
   const limpaBusca=()=>{st.pk.q="";inp.value=""};
   const escolhe=n=>{if(st.pk.add&&st.pk.enemy){st.pk.mais=[...(st.pk.mais||[]),n];st.pk.add=false;limpaBusca();hmark()}else{st.pk.enemy=n;st.pk.mais=[];st.pk.add=false;limpaBusca();hist()}draw();try{scrollTo(0,0)}catch(x){}};
   const draw=()=>{
