@@ -2680,9 +2680,14 @@ const css=`
 .tempo{font-size:38px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--gd2)}
 .dtopo{display:flex;align-items:center;justify-content:space-between;gap:10px}.dtopo h2{margin:0;font-size:19px}
 /* Os dois times de cima para baixo, como no cliente: aliados na esquerda, inimigos na direita e espelhados. */
+.somx .dois button,.somx .tq button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:6px;border-radius:11px;border:1px solid var(--ln);background:#070c18;color:var(--tx);font:inherit;font-size:14px;font-weight:600;cursor:pointer}.somx button[aria-pressed=true]{border-color:var(--gd2);color:var(--gd2);box-shadow:0 0 0 1px var(--gd2)}
+.somx .tq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}.somx .tq .todo{grid-column:1/-1}.somx .lbl{margin-top:14px;text-align:center}.somx input[type=range]{display:block;width:100%;height:34px;margin:4px 0 8px;padding:0;border:0;background:none;box-shadow:none;accent-color:#c8aa6e}
+.isom{display:block;width:22px;height:22px}.isom svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dtopo .dir{display:flex;align-items:center;gap:12px}.mudo{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--gd);background:var(--pn2);color:var(--gd2);cursor:pointer}.mudo.off{border-color:var(--ln);color:var(--mu)}
 .tcab{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:34px;margin-bottom:8px;font-size:14px;font-weight:700;color:#5fd39a}.tcab>:last-child{grid-column:3;text-align:right;color:#ff7385}.tcab.um{grid-template-columns:1fr auto}.tcab.um>:last-child{grid-column:auto}.tcab.um>:first-child{text-align:left;color:#5fd39a}
 .tcol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tcol.um{grid-template-columns:1fr}.tcol>div{display:flex;flex-direction:column;gap:7px;min-width:0}
-.tro{min-height:34px;padding:4px 12px;border-radius:99px;border:1px solid var(--gd);background:var(--pn2);color:var(--gd2);font:inherit;font-size:12.5px;cursor:pointer}.tro[aria-expanded=true]{background:linear-gradient(#e8d09a,#b8964f);color:#1a1305}
+/* Troca com aliado dentro do quadro dele: o quadro vira os botões. */
+.cs .tz{flex:none;font-size:15px;line-height:1;color:var(--gd2)}.cs.vez .tz{position:absolute;top:7px;right:8px;font-size:13px}.cs.abre{padding:0 5px;gap:5px;border-color:var(--gd2)}.cs.abre>button{flex:1 1 auto;min-width:0;height:42px;padding:0 3px;border:1px solid var(--gd);border-radius:8px;background:var(--pn2);color:var(--gd2);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.cs.abre>.ro{flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#0b1326}.cs.abre.tres>button{font-size:11px}
 .bans{display:flex;gap:4px;min-height:22px;margin-bottom:1px}.ini>.bans{justify-content:flex-end}.bans span{width:22px;height:22px;border-radius:5px;overflow:hidden;border:1px solid #7a3838;filter:grayscale(1);opacity:.75}.bans img{width:100%;height:100%;display:block}
 .cs{position:relative;display:flex;align-items:center;gap:9px;width:100%;height:54px;margin:0;padding:0 7px 0 5px;box-sizing:border-box;border:1px solid var(--ln);border-radius:11px;background:#070c18;color:var(--tx);font:inherit;text-align:left}.ini .cs{flex-direction:row-reverse;padding:0 5px 0 7px;text-align:right}button.cs{cursor:pointer}
 .cs .ro{position:relative;flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#0b1326;box-shadow:0 0 0 1.5px var(--ln)}.cs .ro .ft{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}.cs .ro .ft img{display:block;width:100%;height:100%;transform:scale(1.16)}
@@ -2855,8 +2860,49 @@ function feitNum(txt,agora){
 const E={x:null,erro:null,entrar:false,fim:null,fk:null};
 let laco=null,avisado="";
 const noDraft=()=>location.hash==="#partida";
-function chamar(){try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}
-  try{const c=chamar.c||(chamar.c=new AudioContext());[0,.25].forEach(t=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.12;o.connect(g).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+.15)})}catch(e){}}
+/* ---------- sons ---------- */
+/* Os sons e as falas são os do próprio cliente do LoL. Sem internet para eles, toca o bipe. */
+const CDS="https://raw.communitydragon.org/latest/plugins/",CSS_=CDS+"rcp-fe-lol-champ-select/global/default/sounds/sfx-cs-";
+const SLOL={pronta:CDS+"rcp-be-lol-game-data/global/default/content/src/leagueclient/gamemodeassets/classic_sru/sound/sfx-readycheck-sr-portal.ogg",pick:CSS_+"draft-notif-yourpick.ogg",ban:CSS_+"draft-notif-yourban.ogg",troca:CSS_+"notif-swaprequest-rcvd.ogg"};
+const falaDe=n=>CDS+"rcp-be-lol-game-data/global/pt_br/v1/champion-choose-vo/"+n+".ogg";
+/* Toques feitos na hora: [nota em Hz, começo, duração]. */
+const TOQUES={lol:{nome:"LoL"},sino:{nome:"Sino",onda:"sine",n:[[1047,0,.9],[1568,.16,.9],[2093,.32,1.2]]},jogo:{nome:"Fliperama",onda:"square",n:[[523,0,.09],[659,.1,.09],[784,.2,.09],[1047,.3,.25]]},bipe:{nome:"Bipe",onda:"sine",n:[[880,0,.15],[880,.25,.15]]}};
+const SOM={mudo:false,vol:.8,tema:"lol",falas:true},AU={c:null,g:null,buf:new Map(),aviso:null,fala:null,na:0,nf:0,ev:"",aberto:false};
+try{const g=JSON.parse(localStorage.getItem("guialol-som"))||{};if(typeof g.mudo==="boolean")SOM.mudo=g.mudo;if(typeof g.falas==="boolean")SOM.falas=g.falas;if(g.vol>=0&&g.vol<=1)SOM.vol=g.vol;if(TOQUES[g.tema])SOM.tema=g.tema}catch(e){}
+const volumeSom=()=>{if(AU.g)AU.g.gain.value=SOM.mudo?0:SOM.vol};
+function mudarSom(x){Object.assign(SOM,x);try{localStorage.setItem("guialol-som",JSON.stringify(SOM))}catch(e){}volumeSom();if(SOM.mudo){calar("aviso");calar("fala")}else if(!SOM.falas)calar("fala")}
+function audio(){if(!AU.c){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AU.c=new C();AU.g=AU.c.createGain();AU.g.connect(AU.c.destination);volumeSom()}return AU.c}
+/* O celular só libera som depois do primeiro toque na tela. Se não liberou, fica quieto em vez de tocar atrasado. */
+async function audioPronto(){const c=audio();if(!c)return null;if(c.state!=="running")await Promise.race([c.resume().catch(()=>{}),new Promise(r=>setTimeout(r,400))]);return c.state==="running"?c:null}
+const baixarSom=u=>{if(!AU.buf.has(u))AU.buf.set(u,fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.arrayBuffer()}).then(b=>audio().decodeAudioData(b)).catch(e=>{AU.buf.delete(u);throw e}));return AU.buf.get(u)};
+function calar(k){AU[k==="aviso"?"na":"nf"]++;if(k==="aviso")AU.ev="";const x=AU[k];AU[k]=null;if(x){x.v.gain.setTargetAtTime(0,AU.c.currentTime,.06);setTimeout(()=>x.s.forEach(s=>{try{s.stop()}catch(e){}}),300)}}
+function soar(k,c,fazer){const v=c.createGain();v.connect(AU.g);AU[k]={v,s:fazer(v)}}
+const tocarArq=(c,b)=>v=>{const s=c.createBufferSource();s.buffer=b;s.connect(v);s.start();return[s]};
+const tocarNotas=(c,T)=>v=>T.n.map(([hz,t,d])=>{const o=c.createOscillator(),g=c.createGain(),q=c.currentTime+t+.02;o.type=T.onda;o.frequency.value=hz;g.gain.setValueAtTime(0,q);g.gain.linearRampToValueAtTime(T.onda==="square"?.12:.3,q+.01);g.gain.exponentialRampToValueAtTime(.001,q+d);o.connect(g).connect(v);o.start(q);o.stop(q+d+.05);return o});
+async function tocarAviso(ev){
+  calar("aviso");if(SOM.mudo)return;const n=AU.na;AU.ev=ev;
+  const c=await audioPronto();if(!c||n!==AU.na)return;
+  let b=null;if(SOM.tema==="lol")try{b=await baixarSom(SLOL[ev])}catch(e){}
+  if(n===AU.na)soar("aviso",c,b?tocarArq(c,b):tocarNotas(c,TOQUES[SOM.tema].n?TOQUES[SOM.tema]:TOQUES.bipe));
+}
+async function tocarFala(num){
+  calar("fala");if(SOM.mudo||!SOM.falas)return;const n=AU.nf;
+  try{const c=await audioPronto();if(!c||n!==AU.nf)return;const b=await baixarSom(falaDe(num));if(n===AU.nf)soar("fala",c,tocarArq(c,b))}catch(e){}
+}
+const adiantarSons=()=>{if(!SOM.mudo&&SOM.tema==="lol")Object.values(SLOL).forEach(u=>baixarSom(u).catch(()=>{}))};
+const icSom=()=>{const s=el("span",{class:"isom","aria-hidden":"true"});s.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/>'+(SOM.mudo?'<path d="M16 9.500l5 5M21 9.500l-5 5"/>':'<path d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>')+"</svg>";return s};
+const trocaMudo=()=>{mudarSom({mudo:!SOM.mudo});if(!SOM.mudo){tocarAviso("troca");adiantarSons()}desenhar()};
+const botaoMudo=()=>el("button",{class:"mudo"+(SOM.mudo?" off":""),"aria-label":SOM.mudo?"Ligar o som":"Desligar o som",onclick:trocaMudo},icSom());
+function painelSom(){
+  const o=[el("div",{class:"dois"},el("button",{"aria-pressed":SOM.mudo?"false":"true",onclick:trocaMudo},icSom(),SOM.mudo?"Sem som":"Som ligado"),el("button",{"aria-expanded":AU.aberto?"true":"false",onclick:()=>{AU.aberto=!AU.aberto;desenhar()}},"Trocar som"))];
+  if(AU.aberto){
+    const vol=el("input",{type:"range",min:"0",max:"100",step:"5",value:String(Math.round(SOM.vol*100)),"aria-label":"Volume",oninput:()=>mudarSom({vol:vol.value/100}),onchange:()=>tocarAviso("pick")});
+    o.push(lbl("Toque"),el("div",{class:"tq"},Object.entries(TOQUES).map(([k,x])=>el("button",{"aria-pressed":SOM.tema===k?"true":"false",onclick:()=>{mudarSom({tema:k,mudo:false});tocarAviso("pick");adiantarSons();desenhar()}},x.nome))),
+      lbl("Volume"),vol,lbl("Quando alguém confirma"),el("div",{class:"tq",style:"margin-bottom:0"},el("button",{class:"todo","aria-pressed":SOM.falas?"true":"false",onclick:()=>{mudarSom({falas:!SOM.falas});if(SOM.falas)tocarFala(910);desenhar()}},SOM.falas?"Fala do campeão: ligada":"Fala do campeão: desligada")));
+  }
+  return el("div",{class:"cx somx"},o);
+}
+function chamar(ev){try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}tocarAviso(ev)}
 let olhando=false;
 async function olhar(){
   if(olhando||document.hidden)return;olhando=true;clearTimeout(laco);
@@ -2865,19 +2911,20 @@ async function olhar(){
     E.x=await pc("estado");E.erro=null;E.entrar=false;acertarTempo(E.x.draft);
     if(!["Matchmaking","ReadyCheck","ChampSelect"].includes(E.x.fase))espera=noDraft()?2500:5000;
     const v=E.x.draft?.vez,pe=(E.x.draft?.trocas||[]).find(t=>t.estado==="RECEIVED"),k=E.x.fase==="ReadyCheck"&&E.x.pronta?.resposta==="None"?"pronta":pe?"troca"+pe.tipo+pe.id:v?"vez"+v.id:"";
-    if(k&&k!==avisado){chamar();if(!noDraft())aviso((k==="pronta"?"Partida encontrada!":pe?"Um aliado quer trocar com você!":"Sua vez na seleção!")+" Abra a aba Controle.")}
+    if(AU.ev==="pronta"&&k!=="pronta")calar("aviso");
+    if(k&&k!==avisado){chamar(k==="pronta"?"pronta":pe?"troca":v.tipo==="ban"?"ban":"pick");if(!noDraft())aviso((k==="pronta"?"Partida encontrada!":pe?"Um aliado quer trocar com você!":"Sua vez na seleção!")+" Abra a aba Controle.")}
     avisado=k;
     if(antes&&antes!==E.x.fase&&["WaitingForStats","PreEndOfGame","EndOfGame"].includes(E.x.fase))P.buscarAte=Date.now()+180000;
     antes=E.x.fase;
-  }catch(e){E.x=null;E.erro=e;E.entrar=e.cod===401;espera=E.entrar?0:8000}
+  }catch(e){if(AU.ev==="pronta")calar("aviso");E.x=null;E.erro=e;E.entrar=e.cod===401;espera=E.entrar?0:8000}
   olhando=false;
   if(espera)laco=setTimeout(olhar,espera);
   desenhar();
   if(P.buscarAte>Date.now())perfilNovo();
 }
 let antes=null;
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){olhar();if(location.hash==="#perfil")perfilNovo(true)}});
-document.addEventListener("pointerdown",()=>{try{chamar.c=chamar.c||new AudioContext();chamar.c.resume()}catch(e){}},{once:true});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){calar("aviso");calar("fala")}else{olhar();if(location.hash==="#perfil")perfilNovo(true)}});
+document.addEventListener("pointerdown",()=>{try{const c=audio();if(c&&c.state!=="running")c.resume().catch(()=>{})}catch(e){}});
 
 /* Redesenha só o pedaço que mudou, para não apagar o que está sendo digitado. */
 function trecho(no,chave,fazer){chave=JSON.stringify(chave);if(no._k===chave)return;no._k=chave;no.replaceChildren(...[fazer()].flat().filter(Boolean))}
@@ -2892,22 +2939,25 @@ function entrar(){
 }
 
 /* ================= PARTIDA ================= */
-const S={sel:0,pre:0,q:"",aba:"runas",tecla:0,vez:null,menu:false,vistos:null,rn:null,rk:"",mexeu:false,adv:{},cego:false,advR:null};
+const S={sel:0,pre:0,q:"",aba:"runas",tecla:0,vez:null,menu:null,vistos:null,rn:null,rk:"",mexeu:false,adv:{},cego:false,advR:null};
+/* Tocar fora do quadro fecha as opções de troca. */
+document.addEventListener("click",e=>{if(S.menu!=null&&!e.target.closest?.(".cs")){S.menu=null;desenhar()}});
 function partidaView(){
-  const cab=el("div"),times=el("div"),troca=el("div"),banco=el("div"),acao=el("div"),no=el("div",{},topBar("partida"),cab,troca,times,banco,acao);
+  const cab=el("div"),som=el("div"),times=el("div"),troca=el("div"),banco=el("div"),acao=el("div"),no=el("div",{},topBar("partida"),cab,som,troca,times,banco,acao);
   const pintar=()=>{
     const x=E.x,d=x&&x.fase==="ChampSelect"?x.draft:null;
-    if(!d){[times,troca,banco,acao].forEach(n=>trecho(n,0,()=>[]));Object.assign(S,{vez:null,runa:null,pre:0,sel:0,menu:false,vistos:null,rn:null,rk:"",mexeu:false,adv:{},cego:false,advR:null});pintarFora(cab,x);return}
+    if(!d){[times,troca,banco,acao].forEach(n=>trecho(n,0,()=>[]));Object.assign(S,{vez:null,runa:null,pre:0,sel:0,menu:null,vistos:null,rn:null,rk:"",mexeu:false,adv:{},cego:false,advR:null});pintarFora(cab,x);trecho(som,E.entrar?0:["s",SOM.mudo,SOM.tema,SOM.falas,AU.aberto],()=>E.entrar?[]:painelSom());return}
+    trecho(som,0,()=>[]);
     d.trocas=d.trocas||[]; /* programa do PC ainda na versão anterior */
     const c=x.controle,meu=(d.aliados.find(j=>j.eu)||{}),cartas=d.vez&&d.opcoes?.length,pega=!cartas&&(d.vez||d.intencao!=null),ban=d.vez?.tipo==="ban";
     /* A busca e o campeão marcado antes da vez continuam ali quando a vez chega. */
     const vezK=cartas?"cartas":ban?"ban"+d.vez.id:pega?"pick":d.escolhido?"fim":"espera";
     if(S.vez!==vezK){S.vez=vezK;S.sel=vezK==="pick"?S.pre||d.vez?.campeao||meu.intencao||0:0;S.q="";S.lista=null}
     const tit=d.vez?(ban?"Banir":"Escolher"):d.planejando?"Mostre o que quer jogar":d.escolhido?"Runas, feitiços e skin":"Aguarde sua vez";
-    trecho(cab,["d",tit,d.nomeFila],()=>el("div",{class:"cx dtopo"},el("div",{},el("h2",{},tit),d.nomeFila?el("div",{class:"mu"},d.nomeFila):null),el("span",{class:"tempo"})));
+    trecho(cab,["d",tit,d.nomeFila,SOM.mudo],()=>el("div",{class:"cx dtopo"},el("div",{},el("h2",{},tit),d.nomeFila?el("div",{class:"mu"},d.nomeFila):null),el("div",{class:"dir"},botaoMudo(),el("span",{class:"tempo"}))));
     relogio();mostrarGrandes(d);conferirAdv(d);
-    trecho(times,[d.trocas.some(t=>t.estado==="AVAILABLE"),S.menu,d.aliados,d.inimigos,d.abertas,d.travados,d.bansAliados,d.bansInimigos,!!d.banco,d.escolhido,S.adv,N.pronto],()=>quadro(d));
-    trecho(troca,[d.trocas,S.menu,d.aliados,c,N.pronto],()=>trocas(d,c,meu));
+    trecho(times,[d.trocas,S.menu,c,d.aliados,d.inimigos,d.abertas,d.travados,d.bansAliados,d.bansInimigos,!!d.banco,d.escolhido,S.adv,N.pronto],()=>quadro(d,c));
+    trecho(troca,[d.trocas,d.aliados,c,N.pronto],()=>trocas(d,c,meu));
     if(d.banco&&d.escolhido)trecho(banco,["b",d.banco,d.sorteios,meu.campeao,c,N.pronto],()=>doBanco(d,c,meu));else trecho(banco,0,()=>[]);
     if(cartas)return trecho(acao,["o",d.opcoes,S.sel,d.vez.id,c,N.pronto],()=>opcoes(d,c));
     if(pega){
@@ -2918,7 +2968,7 @@ function partidaView(){
     else if(d.escolhido){runasProntas(d,meu);trecho(acao,["f",meu.campeao,meu.rota,d.feiticos,d.skin,d.skins,S.aba,S.tecla,S.runa,S.rn,S.mexeu,S.sug,S.pags,c,N.pronto],()=>ajustes(d,c,meu))}
     else trecho(acao,0,()=>[]);
   };
-  tela={no,pintar};queueMicrotask(()=>{carregar();pintar();olhar()});
+  tela={no,pintar};queueMicrotask(()=>{carregar();pintar();olhar();adiantarSons()});
   return no;
 }
 /* Campeão grande na tela quando alguém confirma, aliado ou inimigo. Não segura os toques. No ARAM ele não quer. */
@@ -2930,25 +2980,20 @@ function mostrarGrandes(d){
   for(const [j,lado] of l){
     if(S.vistos.has(j.cel))continue;S.vistos.add(j.cel);
     const c=N.camp[j.campeao];if(!c)continue;
-    const g=im(`${DD}/cdn/img/champion/splash/${c.id}_0.jpg`,()=>null);g.loading="eager";
-    filaG=filaG.then(()=>new Promise(r=>{if(!noDraft()||document.hidden)return r();const n=el("div",{class:"grande"+lado+(E.x?.draft?.vez?" topo":""),"aria-hidden":"true"},g,el("b",{},c.nome));document.body.append(n);setTimeout(()=>{n.remove();r()},2100)}));
+    const g=im(`${DD}/cdn/img/champion/splash/${c.id}_0.jpg`,()=>null);g.loading="eager";if(!SOM.mudo&&SOM.falas)baixarSom(falaDe(j.campeao)).catch(()=>{});
+    filaG=filaG.then(()=>new Promise(r=>{if(!noDraft()||document.hidden)return r();tocarFala(j.campeao);const n=el("div",{class:"grande"+lado+(E.x?.draft?.vez?" topo":""),"aria-hidden":"true"},g,el("b",{},c.nome));document.body.append(n);setTimeout(()=>{n.remove();r()},2100)}));
   }
 }
 /* Trocas com aliado: quem pediu aparece na hora; o resto fica no menu. */
-const TROCA={rota:["Rota","de rota"],ordem:["Ordem","a ordem de escolha"],campeao:["Campeão","de campeão"]};
+const TROCA={rota:["Lane","de lane"],ordem:["Ordem","a ordem de escolha"],campeao:["Campeão","de campeão"]};
 function trocas(d,controle,meu){
   const quem=t=>d.aliados.find(j=>j.cel===t.cel)||{},nome=j=>[ROTA[j.rota],nomeC(j.campeao||j.intencao)].filter(Boolean).join(" · ")||"Aliado",
     foto=j=>j.campeao||j.intencao?quad(j.campeao||j.intencao):el("span",{class:"sq"},j.rota?iconeRota(j.rota):null),
     da=(t,acao,ok)=>e=>{e.currentTarget.disabled=true;mandar("trocar",{tipo:t.tipo,id:t.id,acao},ok)},
     muda=t=>{const j=quem(t);return t.tipo==="rota"&&j.rota?"Você vai para "+ROTA[j.rota]:t.tipo==="ordem"&&j.ordem?"Você escolhe em "+j.ordem+"º":t.tipo==="campeao"&&j.campeao?"Você fica com "+nomeC(j.campeao):""};
-  const rec=d.trocas.filter(t=>t.estado==="RECEIVED"),env=d.trocas.filter(t=>t.estado==="SENT"),liv=d.trocas.filter(t=>t.estado==="AVAILABLE"),o=[];
+  const rec=d.trocas.filter(t=>t.estado==="RECEIVED"),o=[];
   for(const t of rec)o.push(el("div",{class:"cx pedido"},el("div",{class:"q"},foto(quem(t)),el("div",{},el("b",{},nome(quem(t))+" quer trocar "+TROCA[t.tipo][1]),el("div",{class:"mu"},muda(t)))),
     el("div",{class:"dois"},el("button",{class:"acao",disabled:!controle,onclick:da(t,"aceitar","Troca aceita")},"Aceitar"),el("button",{class:"acao fraca",disabled:!controle,onclick:da(t,"recusar")},"Recusar"))));
-  for(const t of env)o.push(el("div",{class:"cx tr1"},foto(quem(t)),el("span",{class:"n"},"Esperando "+nome(quem(t))),el("button",{disabled:!controle,onclick:da(t,"cancelar")},"Cancelar")));
-  if(liv.length&&S.menu){
-    o.push(el("div",{class:"cx"},d.aliados.filter(j=>liv.some(t=>t.cel===j.cel)).map(j=>el("div",{class:"tr1"},foto(j),el("span",{class:"n"},el("div",{},ROTA[j.rota]||nome(j)),j.ordem?el("div",{class:"mu"},j.ordem+"º a escolher"):null),
-      liv.filter(t=>t.cel===j.cel).map(t=>el("button",{disabled:!controle,onclick:da(t,"pedir","Pedido enviado")},TROCA[t.tipo][0]))))));
-  }
   return o;
 }
 /* Só muda o fim quando a diferença é de verdade: a demora da rede não pode fazer o número ir e voltar. */
@@ -3030,18 +3075,26 @@ function ordemDraft(r,adv,ali,cego){
   for(const x of meus)if(!l.some(y=>y.c===x.c))l.push({c:x.c,wr:null});
   return l.map(x=>({num:num(x.c),wr:x.wr,tag:x.tag||"",cor:x.cor||""})).filter(x=>x.num);
 }
-function quadro(d){
+function quadro(d,controle){
   const minhaR=rotaGuia(d);
   const banindo=d.abertas.length>2&&!d.banco&&!d.opcoes?.length;
   const casa=j=>{const n=j.campeao||j.intencao,c=N.camp[n],certo=d.travados.includes(j.cel)||d.banco&&j.campeao,vez=d.abertas.includes(j.cel);
     const ini=d.inimigos.includes(j),toca=ini&&minhaR&&c&&certo&&!d.escolhido,k=ini&&c&&["solo","adc","sup"].find(k=>S.adv[k]===j.campeao),rota=ROTA[j.rota]||"",ordem=j.ordem&&!d.banco?j.ordem+"º a escolher":"";
-    const nome=c?c.nome:rota||(vez?banindo?"Banindo":"Escolhendo":ordem?j.ordem+"º":""),baixo=certo&&c?rota:vez?banindo?"Banindo":"Escolhendo":c||rota?ordem:ordem?"a escolher":"";
-    return el(toca?"button":"span",{class:"cs"+(j.eu?" eu":"")+(vez?banindo?" bane":" vez":"")+(n&&!certo?" pensa":"")+(c&&certo?" pego":"")+(k?" marc":""),...toca?{"aria-pressed":k?"true":"false","aria-label":c.nome+(k?", adversário marcado":", marcar como adversário"),onclick:()=>marcarAdv(j.campeao,minhaR)}:{}},
-      el("span",{class:"ro"},c?el("span",{class:"ft"},fotoC(n)):null,j.rota?iconeRota(j.rota):null),
-      el("span",{class:"tx"},el("b",{},nome),k?el("span",{class:"fx"},{solo:"Adversário",adc:"Atirador",sup:"Suporte"}[k]):baixo&&baixo!==nome?el("small",{},baixo):null))};
+    /* Aliado com troca disponível: um toque abre as opções ali mesmo; tocar na foto fecha. */
+    const tz=ini||j.eu||!controle?[]:d.trocas.filter(t=>t.cel===j.cel&&t.estado!=="RECEIVED"),env=tz.find(t=>t.estado==="SENT"),ab=tz.length&&S.menu===j.cel;
+    const rosto=(tag,x)=>el(tag,{class:"ro",...x},c?el("span",{class:"ft"},fotoC(n)):null,j.rota?iconeRota(j.rota):null);
+    if(ab){
+      const vai=(t,acao,ok)=>()=>{S.menu=null;mandar("trocar",{tipo:t.tipo,id:t.id,acao},ok);desenhar()},l=env?[env]:["ordem","rota","campeao"].map(k=>tz.find(t=>t.tipo===k)).filter(Boolean);
+      return el("div",{class:"cs abre"+(l.length>2?" tres":""),role:"group","aria-label":"Trocar com "+(c?c.nome:rota||"aliado")},l.length>2?null:rosto("button",{"aria-label":"Fechar",onclick:()=>{S.menu=null;desenhar()}}),
+        l.map(t=>env?el("button",{onclick:vai(t,"cancelar")},"Cancelar"):el("button",{onclick:vai(t,"pedir","Pedido enviado")},TROCA[t.tipo][0])));
+    }
+    const nome=c?c.nome:rota||(vez?banindo?"Banindo":"Escolhendo":ordem?j.ordem+"º":""),baixo=env?"Esperando a troca":certo&&c?rota:vez?banindo?"Banindo":"Escolhendo":c||rota?ordem:ordem?"a escolher":"";
+    return el(toca||tz.length?"button":"span",{class:"cs"+(j.eu?" eu":"")+(vez?banindo?" bane":" vez":"")+(n&&!certo?" pensa":"")+(c&&certo?" pego":"")+(k?" marc":""),...toca?{"aria-pressed":k?"true":"false","aria-label":c.nome+(k?", adversário marcado":", marcar como adversário"),onclick:()=>marcarAdv(j.campeao,minhaR)}:tz.length?{"aria-expanded":"false","aria-label":"Trocar com "+(c?c.nome:rota||"aliado"),onclick:()=>{S.menu=j.cel;desenhar()}}:{}},
+      rosto("span"),
+      el("span",{class:"tx"},el("b",{},nome),k?el("span",{class:"fx"},{solo:"Adversário",adc:"Atirador",sup:"Suporte"}[k]):baixo&&baixo!==nome?el("small",{},baixo):null),tz.length&&!env?el("span",{class:"tz","aria-hidden":"true"},"⇄"):null)};
   const bans=l=>el("span",{class:"bans"},l.map(n=>el("span",{title:nomeC(n)},fotoC(n)))),temBan=d.bansAliados.length||d.bansInimigos.length,um=!d.inimigos.length,
     lado=(l,b,cl)=>el("div",{class:cl},temBan?bans(b):null,l.map(casa));
-  return el("div",{class:"cx tm"},el("div",{class:"tcab"+(um?" um":"")},el("span",{},"Seu time"),d.trocas.some(x=>x.estado==="AVAILABLE")?el("button",{class:"tro","aria-expanded":S.menu?"true":"false",onclick:()=>{S.menu=!S.menu;desenhar()}},"⇄ Trocar"):um?null:el("span"),um?null:el("span",{},"Inimigos")),
+  return el("div",{class:"cx tm"},el("div",{class:"tcab"+(um?" um":"")},el("span",{},"Seu time"),um?null:el("span",{},"Inimigos")),
     el("div",{class:"tcol"+(um?" um":"")},lado(d.aliados,d.bansAliados,""),um?null:lado(d.inimigos,d.bansInimigos,"ini")));
 }
 
