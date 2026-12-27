@@ -258,7 +258,9 @@ button.hero{display:block;width:100%;padding:0;text-align:left}.hero.ban{border-
 .hero.ceg .cap{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:-96px;padding:40px 14px 10px;position:relative;background:linear-gradient(transparent,var(--pn2) 88%)}.hero.ceg small{display:inline-block;margin-bottom:5px;padding:3px 9px;border-radius:99px;background:linear-gradient(#e8d09a,#b8964f);color:#1a1305;font-size:11px;font-weight:700}.hero.ceg .qt,.hero.ceg>.cgs{display:block;margin:0;padding:4px 14px 14px}.hero.ceg .qtg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}.hero.ceg .cgc{justify-content:center}
 .cegs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.cegs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;margin:0;padding:10px 4px;color:var(--tx);font:inherit;cursor:pointer}.cegs .sq{width:52px;height:52px}.cegs b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.cegs .wr{font-size:12px}.cegs .rk{width:auto;font-size:12px;line-height:1}
 .det>div:has(>.runes.tree),.bcard .body>div:has(>.runes.tree){margin-top:12px}.runes.tree>.larga{grid-column:1/-1}.runes.tree .hab .habrow{flex-wrap:nowrap;justify-content:center;gap:5px;margin:4px 0}.runes.tree .hab .habl{flex:0 1 128px;margin-right:auto;white-space:normal}
-.pil{display:block;position:relative;width:58px;height:45px;margin:0 auto}.pil img{position:absolute;top:0;left:0;margin:0;box-shadow:0 0 0 2px #0a1326}.pil img+img{left:14px}.pil img:nth-child(3){left:28px}.pil:has(img:nth-child(3)){width:72px}
+.pil{display:block;position:relative;width:54px;height:45px;margin:0 auto}.pil img{position:absolute;top:0;left:0;margin:0;box-shadow:0 0 0 2px #0a1326}.pil img+img{left:10px}.pil img:nth-child(3){left:20px}.pil:has(img:nth-child(3)){width:64px}
+.runes.tree>div:not(.larga){display:flex;flex-direction:column}.runes.tree>div:nth-child(2)>.rgrid{margin-top:auto}.runes.tree>div>.fq,.runes.tree>div>.fql{margin-top:auto;margin-bottom:auto}
+.fql.tres{flex-wrap:nowrap;gap:1px;margin-left:-5px;margin-right:-5px;align-items:flex-start}.fql.tres .tile.big{flex:1 1 0;width:auto;max-width:52px;font-size:9px;letter-spacing:-.25px;line-height:1.2;hyphens:none;overflow-wrap:normal;min-width:min-content}.fql.tres .tile.big img{width:36px;height:36px}.fql.tres .tile .gold{font-size:8.8px;white-space:nowrap}.fql.tres .arrow{flex:none;align-self:flex-start;margin:11px 0 0;font-size:13px}.fql.tres .arrow.ou{margin-top:12px;font-size:10px;font-weight:400;color:var(--mu)}.fql.tres .pil{width:40px;height:39px}.fql.tres .pil img{width:30px;height:30px;top:3px}.fql.tres .pil img+img{left:6px}
 .fql.cmp{gap:6px 2px}.fql.cmp .tile.big{width:calc(50% - 10px)}.fql.cmp .arrow{width:12px;text-align:center;margin-top:-22px}.fql.cmp .arrow.dn{flex:0 0 100%;height:13px;margin:0;font-size:0}.fql.cmp .arrow.dn::before{content:"";display:block;width:6px;height:6px;margin:1px auto 0;border:solid var(--gd);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 /* O Android pinta de azul o que foi tocado, e a marca ficava por cima da janela da habilidade. */
 *{-webkit-tap-highlight-color:transparent}
@@ -1578,8 +1580,9 @@ function quadros(role,b,m,itens){
   else{
     const L=empilha(plan.ids.flatMap(id=>{const c=BYID[id],dd=look(c.en);return Array.from({length:plan.cnt[id]},()=>{const tl=el("div",{class:"tile big"});if(dd&&imgOf(dd))tl.append(el("img",{src:imgOf(dd),alt:"",loading:"lazy"}));
       tl.append(dd?dd.pt:c.en,el("div",{class:"gold"},c.gold?c.gold+" ouro":""));return clickable(tl,dd)})}));
-    /* Dois por linha, na ordem de compra; o que sobra fica no meio, embaixo. */
-    x=el("div",{class:"fql cmp"},L.flatMap((c,i)=>!i?[c]:[el("span",{class:"arrow"+(i%2?"":" dn")},"›"),c]));
+    /* Na ordem de compra: até três na mesma linha; quatro viram duas linhas de dois. */
+    const tres=L.length===3;
+    x=el("div",{class:"fql "+(tres?"tres":"cmp")},L.flatMap((c,i)=>!i?[c]:[el("span",{class:"arrow"+(tres||i%2?"":" dn")},"›"),c]));
   }
   q("Até fechar "+(d?d.pt:first),x,o.length%2?null:"larga");
   return o;
@@ -1679,8 +1682,10 @@ function runeTree(tree,sel,key){
 /* Feitiços no quadro 2x2: os dois principais em cima, as alternativas centralizadas embaixo. */
 function feitQuad(x){
   const T=x.querySelector(".tiles");if(!T)return x;
-  const k=[...T.children],s=k.findIndex(e=>e.classList.contains("sep")),alt=s<0?[]:empilha(k.slice(s+1));
-  return el("div",{class:"fq"},el("div",{class:"fql"},empilha(s<0?k:k.slice(0,s))),alt.length?[el("div",{class:"fqo"},"ou"),el("div",{class:"fql"},alt)]:null);
+  const k=[...T.children],s=k.findIndex(e=>e.classList.contains("sep")),alt=s<0?[]:empilha(k.slice(s+1)),pri=empilha(s<0?k:k.slice(0,s));
+  /* Três no total: todos na mesma linha. */
+  if(pri.length+alt.length===3)return el("div",{class:"fql tres"},pri,alt.length?[el("span",{class:"arrow ou"},"ou"),...alt]:null);
+  return el("div",{class:"fq"},el("div",{class:"fql"},pri),alt.length?[el("div",{class:"fqo"},"ou"),el("div",{class:"fql"},alt)]:null);
 }
 /* Grade de duas colunas: runas principais e secundárias, fragmentos e feitiços e, em seguida, os quadros de mais. feit = resultado de bigTiles. */
 function runasBox(r,feit,mais){
