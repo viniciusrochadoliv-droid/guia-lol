@@ -257,6 +257,9 @@ button.hero{display:block;width:100%;padding:0;text-align:left}.hero.ban{border-
 .hero.ban small{display:inline-block;margin-bottom:5px;padding:3px 9px;border-radius:99px;background:#b3262b;color:#fff;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}.hero.ban .mu{color:#e6dccb}
 .hero.ceg .cap{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:-96px;padding:40px 14px 10px;position:relative;background:linear-gradient(transparent,var(--pn2) 88%)}.hero.ceg small{display:inline-block;margin-bottom:5px;padding:3px 9px;border-radius:99px;background:linear-gradient(#e8d09a,#b8964f);color:#1a1305;font-size:11px;font-weight:700}.hero.ceg .qt,.hero.ceg>.cgs{display:block;margin:0;padding:4px 14px 14px}.hero.ceg .qtg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}.hero.ceg .cgc{justify-content:center}
 .cegs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.cegs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;margin:0;padding:10px 4px;color:var(--tx);font:inherit;cursor:pointer}.cegs .sq{width:52px;height:52px}.cegs b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.cegs .wr{font-size:12px}.cegs .rk{width:auto;font-size:12px;line-height:1}
+.det>div:has(>.runes.tree),.bcard .body>div:has(>.runes.tree){margin-top:12px}.runes.tree>.larga{grid-column:1/-1}.runes.tree .hab .habrow{flex-wrap:nowrap;justify-content:center;gap:5px;margin:4px 0}.runes.tree .hab .habl{flex:0 1 128px;margin-right:auto;white-space:normal}
+.pil{display:block;position:relative;width:58px;height:45px;margin:0 auto}.pil img{position:absolute;top:0;left:0;margin:0;box-shadow:0 0 0 2px #0a1326}.pil img+img{left:14px}.pil img:nth-child(3){left:28px}.pil:has(img:nth-child(3)){width:72px}
+.fql.cmp{gap:6px 2px}.fql.cmp .tile.big{width:calc(50% - 10px)}.fql.cmp .arrow{width:12px;text-align:center;margin-top:-22px}.fql.cmp .arrow.dn{flex:0 0 100%;height:13px;margin:0;font-size:0}.fql.cmp .arrow.dn::before{content:"";display:block;width:6px;height:6px;margin:1px auto 0;border:solid var(--gd);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1552,24 +1555,31 @@ function compPlan(role,first,m){
   if(cheap!==ids[0]&&BYID[cheap].gold){const dd=look(BYID[cheap].en);why+=" Com o ouro curto, "+(dd?dd.pt:BYID[cheap].en)+" ("+BYID[cheap].gold+") é o mais barato da receita.";}
   return {ids,cnt,why};
 }
-function earlyBox(role,b,m,itens){
-  const o=el("div",{}),s=startFor(role,b,m);
-  const SM=statMap(STD);
+const cab=x=>el("div",{class:"rtree"},x);
+/* Itens repetidos (2 poções) viram um só, com as imagens sobrepostas. */
+function empilha(L){
+  const o=[];for(const x of L){const a=o[o.length-1];if(a&&a.x.textContent===x.textContent&&a.x.classList.contains("tile")){a.n++;continue}o.push({x,n:1})}
+  return o.map(({x,n})=>{const g=x.querySelector("img");if(n<2)return x;
+    if(g){const p=el("span",{class:"pil"});g.replaceWith(p);for(let k=0;k<Math.min(n,3);k++){const c=k?g.cloneNode():g;p.append(c)}p.after(n+"× ")}else x.prepend(n+"× ");return x});
+}
+/* Quadros que completam a grade das runas, na mesma largura: saindo da base e até fechar o primeiro item. */
+function quadros(role,b,m,itens){
+  const s=startFor(role,b,m),SM=statMap(STD),o=[];
+  const q=(t,x,cl)=>o.push(el("div",{class:cl||null},cab(t),x));
   if(m){const head=(look(s.main.split(" + ")[0])||{}).en,ot=Object.keys(SM).filter(n=>n!==head).map(n=>n+" + Health Potion");
-    o.append(lbl("Saindo da base"),bigTiles(s.main+(ot.length?" ou "+ot.join(" ou "):""),SM,true));
-  }else{
-    o.append(lbl("Saindo da base"),bigTiles(s.main,SM));
-    if(s.alt)o.append(lbl("Alternativa de saída"),bigTiles(s.alt,SM));
-  }
-  if(b.volta)o.append(lbl("Primeira volta à base"),bigTiles(b.volta,{}));
+    q("Saindo da base",feitQuad(bigTiles(s.main+(ot.length?" ou "+ot.join(" ou "):""),SM,true)));
+  }else q("Saindo da base",feitQuad(bigTiles(s.main,SM)));
+  if(b.volta)q("Primeira volta à base",feitQuad(bigTiles(b.volta,{})));
   const first=(itens||b.core).find(x=>!isBoot(x)),d=look(first),plan=compPlan(role,first,m);
-  o.append(lbl("Até fechar "+(d?d.pt:first)));
-  if(!plan){o.append(el("div",{class:"note"},Object.keys(ITD).length?"Este item não tem componentes listados.":"A ordem dos componentes aparece quando a página consegue falar com o servidor da Riot (abra no Chrome, com internet)."));return o}
-  const t=el("div",{class:"tiles bx"});
-  plan.ids.forEach((id,i)=>{const x=BYID[id],dd=look(x.en);if(i)t.append(el("span",{class:"arrow"},"›"));
-    for(let k=0;k<plan.cnt[id];k++){const tl=el("div",{class:"tile big"});if(dd&&imgOf(dd))tl.append(el("img",{src:imgOf(dd),alt:"",loading:"lazy"}));
-    tl.append(dd?dd.pt:x.en,el("div",{class:"gold"},x.gold?x.gold+" de ouro":""));t.append(clickable(tl,dd))}});
-  o.append(t);
+  let x;
+  if(!plan)x=el("div",{class:"note"},Object.keys(ITD).length?"Este item não tem componentes listados.":"A ordem dos componentes aparece quando a página consegue falar com o servidor da Riot (abra no Chrome, com internet).");
+  else{
+    const L=empilha(plan.ids.flatMap(id=>{const c=BYID[id],dd=look(c.en);return Array.from({length:plan.cnt[id]},()=>{const tl=el("div",{class:"tile big"});if(dd&&imgOf(dd))tl.append(el("img",{src:imgOf(dd),alt:"",loading:"lazy"}));
+      tl.append(dd?dd.pt:c.en,el("div",{class:"gold"},c.gold?c.gold+" ouro":""));return clickable(tl,dd)})}));
+    /* Dois por linha, na ordem de compra; o que sobra fica no meio, embaixo. */
+    x=el("div",{class:"fql cmp"},L.flatMap((c,i)=>!i?[c]:[el("span",{class:"arrow"+(i%2?"":" dn")},"›"),c]));
+  }
+  q("Até fechar "+(d?d.pt:first),x,o.length%2?null:"larga");
   return o;
 }
 /* Habilidades dos níveis 1 a 3 (u.gg e op.gg, patch 26.24; Swain mid: mobalytics). Por rota: a mais usada no op.gg com 30 jogos ou mais. "maokai:E" = builds que maximizam o E primeiro (dedução) */
@@ -1614,7 +1624,7 @@ function habBox(b){
     const k=el("div",{class:"skey pic",title:a.nome}),g=el("img",{src:a.img,alt:a.nome,loading:"lazy"});
     g.addEventListener("error",()=>{k.className="skey";k.textContent="";k.append(el("span",{},t),el("b",{},l))});
     k.append(g,el("i",{},l),el("span",{},t));return clickable(k,a)};
-  const o=el("div",{class:"hab"});
+  const o=el("div",{class:"hab larga"},cab("Habilidades"));
   if(lv)o.append(el("div",{class:"habrow"},el("span",{class:"habl"},"Primeiros níveis"),lv.split(",").flatMap((l,i)=>i?[el("span",{class:"arrow",style:"margin:0;visibility:hidden"},"›"),key("Nv "+(i+1),l)]:[key("Nv 1",l)])));
   o.append(el("div",{class:"habrow"},el("span",{class:"habl"},"Maximize nesta ordem"),max.flatMap((l,i)=>i?[el("span",{class:"arrow",style:"margin:0"},"›"),key((i+1)+"º",l)]:[key("1º",l)])));
   return o;
@@ -1667,17 +1677,17 @@ function runeTree(tree,sel,key){
 /* Feitiços no quadro 2x2: os dois principais em cima, as alternativas centralizadas embaixo. */
 function feitQuad(x){
   const T=x.querySelector(".tiles");if(!T)return x;
-  const k=[...T.children],s=k.findIndex(e=>e.classList.contains("sep")),alt=s<0?[]:k.slice(s+1);
-  return el("div",{class:"fq"},el("div",{class:"fql"},s<0?k:k.slice(0,s)),alt.length?[el("div",{class:"fqo"},"ou"),el("div",{class:"fql"},alt)]:null);
+  const k=[...T.children],s=k.findIndex(e=>e.classList.contains("sep")),alt=s<0?[]:empilha(k.slice(s+1));
+  return el("div",{class:"fq"},el("div",{class:"fql"},empilha(s<0?k:k.slice(0,s))),alt.length?[el("div",{class:"fqo"},"ou"),el("div",{class:"fql"},alt)]:null);
 }
-/* Quadro 2x2: runas principais e secundárias em cima; fragmentos e feitiços embaixo, alinhados com elas. feit = resultado de bigTiles. */
-function runasBox(r,feit){
-  const A=runeTree(treeOf(r.k),[r.k,...r.p],true),B=runeTree(r.st,r.s,false),cab=x=>el("div",{class:"rtree"},x);
-  if(A&&B)return el("div",{},el("div",{class:"runes tree"},el("div",{},treeHead(treeOf(r.k)),A),el("div",{},treeHead(r.st),B),el("div",{},cab("Fragmentos"),shardBox(r.sh)),feit?el("div",{},cab("Feitiços"),feitQuad(feit)):null));
+/* Grade de duas colunas: runas principais e secundárias, fragmentos e feitiços e, em seguida, os quadros de mais. feit = resultado de bigTiles. */
+function runasBox(r,feit,mais){
+  const A=runeTree(treeOf(r.k),[r.k,...r.p],true),B=runeTree(r.st,r.s,false);
+  if(A&&B)return el("div",{},el("div",{class:"runes tree"},el("div",{},treeHead(treeOf(r.k)),A),el("div",{},treeHead(r.st),B),el("div",{},cab("Fragmentos"),shardBox(r.sh)),feit?el("div",{},cab("Feitiços"),feitQuad(feit)):null,mais));
   return el("div",{},el("div",{class:"runes"},
     el("div",{},treeHead(treeOf(r.k)),el("div",{class:"tiles"},tile(r.k,"rn key"),r.p.map(x=>tile(x,"rn sm")))),
     el("div",{},treeHead(r.st),el("div",{class:"tiles"},r.s.map(x=>tile(x,"rn sm"))))),
-    lbl("Fragmentos"),shardBox(r.sh),feit?[lbl("Feitiços"),feit]:null);
+    lbl("Fragmentos"),shardBox(r.sh),feit?[lbl("Feitiços"),feit]:null,mais?el("div",{class:"runes tree",style:"margin-top:10px"},mais):null);
 }
 /* Botas mais usadas por campeão e rota (metasrc, patch 26.24; % de uso, somando a versão evoluída) */
 const BT={S:"Sorcerer's Shoes",M:"Mercury's Treads",P:"Plated Steelcaps",L:"Ionian Boots of Lucidity",W:"Boots of Swiftness"};
@@ -1798,15 +1808,12 @@ function buildCard(b,off,idx){
     hasImg?el("div",{class:"minis"},icons):null,
     hasImg?null:el("div",{class:"mu"},(k?k.pt:b.runas.k)+" · "+b.core.map(x=>(look(x)||{pt:x}).pt).join(" › ")),
     b.quem?el("div",{class:"mu mq"},laneIc(b.rt,monoRota(b.rt)),b.quem.n):null,
-    off?el("div",{class:"mu"},"Diversão ",estrelas(b.div)):null,
     el("div",{class:"hint"}));
   const c=el("div",{class:"body"});
   if(off)c.append(b.quem?"":el("div",{class:"kv"},abTxt(b.ideia,CUR.name,null,true)),
-    b.quem?monoQuem(b):el("div",{class:"two"},el("div",{},el("span",{class:"mu"},"Diversão "),estrelas(b.div)),el("div",{},el("span",{class:"mu"},"Viabilidade "),estrelas(b.via))));
-  c.append(lbl("Runas, fragmentos e feitiços"),runasBox(b.runas,bigTiles(b.feit,b.quem?{}:spStat())));
-  c.append(earlyBox(CUR.roleObj,b,null,null));
+    b.quem?monoQuem(b):el("div",{},el("span",{class:"mu"},"Viabilidade "),estrelas(b.via)));
+  c.append(runasBox(b.runas,bigTiles(b.feit,b.quem?{}:spStat()),[...quadros(CUR.roleObj,b,null,null),habBox(b)]));
   if(!hasImg)c.append(lbl("Build completa"),coreRow(fo.out));
-  c.append(lbl("Habilidades"),habBox(b));
   if(off)c.append(el("div",{class:"kv",style:"margin-top:12px"},el("b",{},"Como ganha: "),abTxt(b.ganha,CUR.name,null,true)),el("div",{class:"kv"},el("b",{},"Ponto fraco: "),abTxt(b.fraco,CUR.name,null,true)));
   const d=el("details",{class:"pn bcard"+(off?" off":"")},sum,c);
   if(st.openB===b.nome)d.setAttribute("open","");
@@ -2185,10 +2192,8 @@ function detalhe(ch,role,m){
       av?el("b",{class:"cft"},cz[1]):ri?el("b",{class:"cft"},"Rota incomum"):null,av||ri?el("span",{}," · "+(av?cz[2]:"pouca gente joga, trate como aposta")+"."):null))}
   d.append(lbl("Build completa contra "+m.n),el("div",{class:"minis open"},mainBox([mini(b.runas.k,"k"),mini(b.runas.st,"st"),...fb.itens.slice(0,3).map(x=>mini(x))].filter(Boolean)),el("span",{class:"brk"}),(x=>x.length?el("span",{class:"sbox"},el("span",{class:"sbt"},"Em seguida, nesta ordem"),el("span",{class:"sbi"},x)):null)(fb.itens.slice(3).map(y=>mini(y)).filter(Boolean))));
   if(!look(fb.itens[0])||!imgOf(look(fb.itens[0])))d.append(coreRow(fb.itens));
-  d.append(earlyBox(role,b,m,fb.itens));
   const sf=spellFor(role,b,m);
-  d.append(lbl("Runas, fragmentos e feitiços"),runasBox(b.runas,bigTiles(sf.text,spStat(),true)));
-  d.append(lbl("Habilidades"),habBox(b));
+  d.append(runasBox(b.runas,bigTiles(sf.text,spStat(),true),[...quadros(role,b,m,fb.itens),habBox(b)]));
   d.append(lbl("Quem é mais forte em cada fase"),...fases(ch,role,m));
   if(OPT[m.n])d.append(lbl("Cuidado com "+m.n),el("ul",{},el("li",{},abTxt(OPT[m.n],m.n,ch.name))));
   d.append(lbl("Como jogar a lane"),el("ul",{},a.di.map(x=>el("li",{},abTxt(x,m.n,ch.name,true)))));
