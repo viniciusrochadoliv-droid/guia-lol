@@ -2858,7 +2858,7 @@ function feitNum(txt,agora){
 
 /* ---------- acompanhamento ---------- */
 const E={x:null,erro:null,entrar:false,fim:null,fk:null};
-let laco=null,avisado="";
+let laco=null,avisado={vez:"",troca:""};
 const noDraft=()=>location.hash==="#partida";
 /* ---------- sons ---------- */
 /* Os sons e as falas são os do próprio cliente do LoL. Sem internet para eles, toca o bipe. */
@@ -2867,10 +2867,15 @@ const SLOL={pronta:CDS+"rcp-be-lol-game-data/global/default/content/src/leaguecl
 const falaDe=n=>CDS+"rcp-be-lol-game-data/global/pt_br/v1/champion-choose-vo/"+n+".ogg";
 /* Toques feitos na hora: [nota em Hz, começo, duração]. */
 const TOQUES={lol:{nome:"LoL"},sino:{nome:"Sino",onda:"sine",n:[[1047,0,.9],[1568,.16,.9],[2093,.32,1.2]]},jogo:{nome:"Fliperama",onda:"square",n:[[523,0,.09],[659,.1,.09],[784,.2,.09],[1047,.3,.25]]},bipe:{nome:"Bipe",onda:"sine",n:[[880,0,.15],[880,.25,.15]]}};
-const SOM={mudo:false,vol:.8,tema:"lol",falas:true},AU={c:null,g:null,buf:new Map(),aviso:null,fala:null,na:0,nf:0,ev:"",aberto:false};
-try{const g=JSON.parse(localStorage.getItem("guialol-som"))||{};if(typeof g.mudo==="boolean")SOM.mudo=g.mudo;if(typeof g.falas==="boolean")SOM.falas=g.falas;if(g.vol>=0&&g.vol<=1)SOM.vol=g.vol;if(TOQUES[g.tema])SOM.tema=g.tema}catch(e){}
+const SOM={mudo:false,vol:.8,tema:"lol",falas:true,fora:true},AU={c:null,g:null,buf:new Map(),aviso:null,fala:null,na:0,nf:0,ev:"",aberto:false,vig:0};
+try{const g=JSON.parse(localStorage.getItem("guialol-som"))||{};if(typeof g.mudo==="boolean")SOM.mudo=g.mudo;if(typeof g.falas==="boolean")SOM.falas=g.falas;if(typeof g.fora==="boolean")SOM.fora=g.fora;if(g.vol>=0&&g.vol<=1)SOM.vol=g.vol;if(TOQUES[g.tema])SOM.tema=g.tema}catch(e){}
+/* Aviso com o aplicativo fora da tela: quem faz é o Android (Vigia.java). Só existe no APK de 27/12/2026 em diante. */
+const temVigia=()=>typeof window.Ponte?.vigiar==="function";
+function vigiar(x){if(temVigia())try{Ponte.vigiar(JSON.stringify({ligado:SOM.fora,mudo:SOM.mudo,tema:SOM.tema,vol:SOM.vol,...x}))}catch(e){}}
+const podeAvisar=()=>{try{return Ponte.podeAvisar()}catch(e){return false}};
+window.vigiaMudou=()=>desenhar();
 const volumeSom=()=>{if(AU.g)AU.g.gain.value=SOM.mudo?0:SOM.vol};
-function mudarSom(x){Object.assign(SOM,x);try{localStorage.setItem("guialol-som",JSON.stringify(SOM))}catch(e){}volumeSom();if(SOM.mudo){calar("aviso");calar("fala")}else if(!SOM.falas)calar("fala")}
+function mudarSom(x){Object.assign(SOM,x);try{localStorage.setItem("guialol-som",JSON.stringify(SOM))}catch(e){}volumeSom();if(AU.vig)vigiar(x);if(SOM.mudo){calar("aviso");calar("fala")}else if(!SOM.falas)calar("fala")}
 function audio(){if(!AU.c){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AU.c=new C();AU.g=AU.c.createGain();AU.g.connect(AU.c.destination);volumeSom()}return AU.c}
 /* O celular só libera som depois do primeiro toque na tela. Se não liberou, fica quieto em vez de tocar atrasado. */
 async function audioPronto(){const c=audio();if(!c)return null;if(c.state!=="running")await Promise.race([c.resume().catch(()=>{}),new Promise(r=>setTimeout(r,400))]);return c.state==="running"?c:null}
@@ -2899,6 +2904,7 @@ function painelSom(){
     const vol=el("input",{type:"range",min:"0",max:"100",step:"5",value:String(Math.round(SOM.vol*100)),"aria-label":"Volume",oninput:()=>mudarSom({vol:vol.value/100}),onchange:()=>tocarAviso("pick")});
     o.push(lbl("Toque"),el("div",{class:"tq"},Object.entries(TOQUES).map(([k,x])=>el("button",{"aria-pressed":SOM.tema===k?"true":"false",onclick:()=>{mudarSom({tema:k,mudo:false});tocarAviso("pick");adiantarSons();desenhar()}},x.nome))),
       lbl("Volume"),vol,lbl("Quando alguém confirma"),el("div",{class:"tq",style:"margin-bottom:0"},el("button",{class:"todo","aria-pressed":SOM.falas?"true":"false",onclick:()=>{mudarSom({falas:!SOM.falas});if(SOM.falas)tocarFala(910);desenhar()}},SOM.falas?"Fala do campeão: ligada":"Fala do campeão: desligada")));
+    if(temVigia()){const pode=podeAvisar();o.push(lbl("Com o aplicativo fechado"),el("div",{class:"tq",style:"margin-bottom:0"},el("button",{class:"todo","aria-pressed":SOM.fora&&pode?"true":"false",onclick:()=>{AU.vig=2;if(SOM.fora&&!pode)vigiar({pedir:true,ajustes:true});else{mudarSom({fora:!SOM.fora});if(SOM.fora&&!pode)vigiar({pedir:true,ajustes:true})}desenhar()}},!SOM.fora?"Notificação: desligada":pode?"Notificação: ligada":"Permitir notificação")))}
   }
   return el("div",{class:"cx somx"},o);
 }
@@ -2909,11 +2915,14 @@ async function olhar(){
   let espera=noDraft()?1000:2500;
   try{
     E.x=await pc("estado");E.erro=null;E.entrar=false;acertarTempo(E.x.draft);
+    /* Com o LoL aberto, deixa o vigia pronto. A permissão só é pedida dentro do Controle. */
+    const kv=noDraft()?2:1;if(E.x.aberto&&AU.vig<kv){AU.vig=kv;vigiar({pedir:kv===2&&SOM.fora})}
     if(!["Matchmaking","ReadyCheck","ChampSelect"].includes(E.x.fase))espera=noDraft()?2500:5000;
-    const v=E.x.draft?.vez,pe=(E.x.draft?.trocas||[]).find(t=>t.estado==="RECEIVED"),k=E.x.fase==="ReadyCheck"&&E.x.pronta?.resposta==="None"?"pronta":pe?"troca"+pe.tipo+pe.id:v?"vez"+v.id:"";
-    if(AU.ev==="pronta"&&k!=="pronta")calar("aviso");
-    if(k&&k!==avisado){chamar(k==="pronta"?"pronta":pe?"troca":v.tipo==="ban"?"ban":"pick");if(!noDraft())aviso((k==="pronta"?"Partida encontrada!":pe?"Um aliado quer trocar com você!":"Sua vez na seleção!")+" Abra a aba Controle.")}
-    avisado=k;
+    /* A vez manda: um pedido de troca parado na tela não pode esconder a hora de escolher. */
+    const v=E.x.draft?.vez,pe=(E.x.draft?.trocas||[]).find(t=>t.estado==="RECEIVED"),pr=E.x.fase==="ReadyCheck"&&E.x.pronta?.resposta==="None",kz=pr?"pronta":v?"vez"+v.id:"",kt=pe?"troca"+pe.tipo+pe.id:"";
+    if(AU.ev==="pronta"&&!pr)calar("aviso");
+    const nz=kz&&kz!==avisado.vez,nt=kt&&kt!==avisado.troca;avisado={vez:kz,troca:kt};
+    if(nz||nt){chamar(!nz?"troca":pr?"pronta":v.tipo==="ban"?"ban":"pick");if(!noDraft())aviso((!nz?"Um aliado quer trocar com você!":pr?"Partida encontrada!":"Sua vez na seleção!")+" Abra a aba Controle.")}
     if(antes&&antes!==E.x.fase&&["WaitingForStats","PreEndOfGame","EndOfGame"].includes(E.x.fase))P.buscarAte=Date.now()+180000;
     antes=E.x.fase;
   }catch(e){if(AU.ev==="pronta")calar("aviso");E.x=null;E.erro=e;E.entrar=e.cod===401;espera=E.entrar?0:8000}
@@ -2923,7 +2932,7 @@ async function olhar(){
   if(P.buscarAte>Date.now())perfilNovo();
 }
 let antes=null;
-document.addEventListener("visibilitychange",()=>{if(document.hidden){calar("aviso");calar("fala")}else{olhar();if(location.hash==="#perfil")perfilNovo(true)}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){calar("aviso");calar("fala")}else{AU.vig=0;desenhar();olhar();if(location.hash==="#perfil")perfilNovo(true)}});
 document.addEventListener("pointerdown",()=>{try{const c=audio();if(c&&c.state!=="running")c.resume().catch(()=>{})}catch(e){}});
 
 /* Redesenha só o pedaço que mudou, para não apagar o que está sendo digitado. */
@@ -2946,7 +2955,7 @@ function partidaView(){
   const cab=el("div"),som=el("div"),times=el("div"),troca=el("div"),banco=el("div"),acao=el("div"),no=el("div",{},topBar("partida"),cab,som,troca,times,banco,acao);
   const pintar=()=>{
     const x=E.x,d=x&&x.fase==="ChampSelect"?x.draft:null;
-    if(!d){[times,troca,banco,acao].forEach(n=>trecho(n,0,()=>[]));Object.assign(S,{vez:null,runa:null,pre:0,sel:0,menu:null,vistos:null,rn:null,rk:"",mexeu:false,adv:{},cego:false,advR:null});pintarFora(cab,x);trecho(som,E.entrar?0:["s",SOM.mudo,SOM.tema,SOM.falas,AU.aberto],()=>E.entrar?[]:painelSom());return}
+    if(!d){[times,troca,banco,acao].forEach(n=>trecho(n,0,()=>[]));Object.assign(S,{vez:null,runa:null,pre:0,sel:0,menu:null,vistos:null,rn:null,rk:"",mexeu:false,adv:{},cego:false,advR:null});pintarFora(cab,x);trecho(som,E.entrar?0:["s",SOM.mudo,SOM.tema,SOM.falas,SOM.fora,temVigia()&&podeAvisar(),AU.aberto],()=>E.entrar?[]:painelSom());return}
     trecho(som,0,()=>[]);
     d.trocas=d.trocas||[]; /* programa do PC ainda na versão anterior */
     const c=x.controle,meu=(d.aliados.find(j=>j.eu)||{}),cartas=d.vez&&d.opcoes?.length,pega=!cartas&&(d.vez||d.intencao!=null),ban=d.vez?.tipo==="ban";
