@@ -259,14 +259,10 @@ button.hero{display:block;width:100%;padding:0;text-align:left}.hero.ban{border-
 .cegs .alt{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding-bottom:8px}
 .cegs .ft{position:relative;display:block;width:100%;height:104px;overflow:hidden;background:#0b1326}.cegs .ft img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 4%}.cegs .ft::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0a1328e6 80%,var(--pn2))}
 .cegs .ft .rk{position:absolute;z-index:1;top:5px;left:5px;width:auto;padding:2px 6px;border-radius:99px;background:#050a16c9;color:var(--gd2);font-size:11px;font-weight:700;line-height:1.2}.cegs .ft b{position:absolute;z-index:1;left:2px;right:2px;bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:17px;color:#fff;text-shadow:0 1px 3px #000}.cegs .ft b.longo{font-size:11px;letter-spacing:-.3px;overflow:visible}
-.dbx{position:relative;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:stretch;padding:4px 14px 14px;background:var(--pn2)}
-.hero.ceg:has(>.dbx){min-height:306px}.dbx .lin{justify-content:space-between;gap:7px}.dbx .lin>span{justify-content:flex-start;gap:8px}
+.dbx{position:relative;display:block;padding:6px 14px 14px;background:var(--pn2)}
+.dbx .lin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dbx .lin>span{gap:8px}.dbx .lin>span:first-child:not(.so){justify-content:flex-start}.dbx .lin>span:last-child:not(.so){justify-content:flex-end}
 .hero.ceg .dbx .lin small{display:block;margin:0;padding:0;border-radius:0;background:none;font-size:11.5px;font-weight:400;color:var(--mu)}.dbx .lin i{font-size:14px}.dbx .lin .sq{flex:none;width:36px!important;height:36px!important;border:0;border-radius:50%}
-.rsm{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:7px;padding:8px;border:1px solid var(--ln);border-radius:10px;background:#070c18}
-.rsm>b{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--gd2)}.rsr,.rsi{display:flex;align-items:center;justify-content:center;gap:8px}
-.dbx.um{grid-template-columns:1fr}.dbx.um .rsm{display:grid;grid-template-columns:auto auto;justify-content:space-evenly}.dbx.um .rsm>b{grid-column:1/-1;text-align:center}.hero.ceg:has(>.dbx.um){min-height:270px}
-.rsm .mi{flex:0 0 42px}.rsm .mi.k{flex:0 0 46px}.rsm .mi.st{flex:0 0 26px}
-.hero.ceg{scroll-margin-top:12px}.cegs .wr{font-size:12.5px}.cegs .wr.nd{font-size:10px;font-weight:400;color:var(--mu);padding-left:3px;padding-right:3px}.cegs .alt>.mu,.cegs .ln{font-size:10.5px;line-height:1.1;white-space:nowrap;color:var(--mu)}.ln.up,.lin .up{color:#5fd39a!important}.ln.dn,.lin .dn{color:#ef8a8a!important}
+.hero.ceg{scroll-margin-top:12px}.hero.ceg:has(>.cap:last-child)>img{height:100%}.cegs .wr{font-size:12.5px}.cegs .wr.nd{font-size:10px;font-weight:400;color:var(--mu);padding-left:3px;padding-right:3px}.cegs .alt>.mu,.cegs .ln{font-size:10.5px;line-height:1.1;white-space:nowrap;color:var(--mu)}.ln.up,.lin .up{color:#5fd39a!important}.ln.dn,.lin .dn{color:#ef8a8a!important}
 .cegs .qt,.cegs .lin{align-self:stretch;margin:0;padding:7px 4px 8px;border-top:1px solid var(--ln);background:#060b17}.cegs .qt>b{margin-bottom:5px;font-size:9px;font-weight:600;letter-spacing:.4px;text-align:center;white-space:nowrap;opacity:.8}.cegs .qtg{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 0;margin-top:0}.cegs .qtg .cgc{flex-direction:column;gap:2px}.cegs .qtg .cgc:last-child:nth-child(odd){grid-column:1/-1}.cegs .qtg .cgc i{font-size:10px;font-weight:500;line-height:1}
 .cegs .qtg .cgc .sq,.cegs .lin .sq{flex:none;width:23px!important;height:23px!important;border:0;border-radius:50%;opacity:.85}
 .lin{display:flex;flex-direction:column;gap:6px}.lin>span{display:flex;align-items:center;justify-content:center;gap:4px}.lin>span>span:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1}.lin>.so>span{align-items:center!important}.lin i{font-style:normal;font-size:11px;font-weight:700;color:var(--tx)}.lin small{font-size:9px;color:var(--mu);white-space:nowrap}.lin .nd{color:var(--mu)}.note+.cegs{margin-top:12px}
@@ -2338,18 +2334,6 @@ const adversario=(es,t,lane,bots,tira)=>el("div",{class:"adv"},
     [el("div",{class:"tt"},el("small",{},t),el("span",{class:"mu"},"no "+ROLE_PT[lane].toLowerCase())),
      el("div",{class:"fat"},es.map(n=>el(tira?"button":"div",tira?{"aria-label":"Tirar "+n,onclick:()=>tira(n)}:{},foto1(n,"loading"),tira?bic("x"):null,el("b",{class:n.length>9?"longo":""},n))))],
   bots.filter(Boolean).length?el("div",{class:"bts"},bots.filter(Boolean).map(([ic,tx,f])=>el("button",{onclick:f},bic(ic),tx))):null);
-/* Item em que o Atlas Mundial vira: o de maior vitória entre os que passam de 15% dos jogos do campeão no suporte (todos os elos, 30 dias, 27/12/2026). */
-const SUPI={bard:"Bloodsong",shen:"Bloodsong",galio:"Solstice Sleigh",hwei:"Zaz'Zak's Realmspike",neeko:"Celestial Opposition",maokai:"Solstice Sleigh",rell:"Solstice Sleigh",senna:"Bloodsong",swain:"Solstice Sleigh",tahm:"Solstice Sleigh",skarner:"Bloodsong"};
-/* Build resumida da melhor escolha: runa, árvore secundária e 3 itens sem contar botas (no suporte, o item de suporte e os 2 seguintes). */
-function resumo(c,r,n){
-  const antes=CUR;CUR={id:c.id,name:c.name,role:r.role,roleObj:r};
-  try{const m=n&&rowsOf(c,r).find(x=>x.n===n),b=m?pickBuild(r,m).b:r.meta[0],L=(m?fullBuild(r,n,b).itens:b.core).filter(x=>!isBoot(x)),s=r.role==="sup"?SUPI[c.id]:null;
-    if(L.length<3)b.sit.map(x=>x.split(" (")[0]).forEach(x=>{if(look(x)&&!L.includes(x)&&!isBoot(x))L.push(x)});
-    /* o atirador do outro lado quase sempre bate físico: resistência mágica não entra entre os principais do suporte, a não ser contra atirador mágico */
-    if(s&&!(st.duo.sup.adc&&prof(st.duo.sup.adc).dmg==="P")){const k=L.slice(0,2).findIndex(x=>DEF_MR.test(x));if(k>=0){const y=b.sit.map(x=>x.split(" (")[0]).find(x=>DEF_AR.test(x)&&!L.slice(0,2).includes(x));if(y)L[k]=y}}
-    const I=(s?[s]:[]).concat(L).slice(0,3);
-    return el("span",{class:"rsm"},el("b",{},"Melhor build"),el("span",{class:"rsr"},mini(b.runas.k,"k"),mini(b.runas.st,"st")),el("span",{class:"rsi"},I.map(x=>mini(x))))}
-  finally{CUR=antes}}
 function duoBox(lane){
   const S=st.duo[lane],o=el("div",{class:"duo"});
   const lab={ally:lane==="sup"?"Meu atirador":"Meu suporte",adc:"Atirador inimigo",sup:"Suporte inimigo"};
@@ -2369,7 +2353,7 @@ function duoBox(lane){
   if(!L.length){o.append(el("div",{class:"pn"},"Sem dados para essa combinação."));return o}
   const gr=el("div",{class:"cegs"});
   L.forEach((x,i)=>{const n=lane==="sup"?S.sup:S.adc,r=x.c.roles[x.ri],abre=()=>{st.champ=x.c.id;st.role=x.ri;st.tab="mat";st.q="";st.open=n&&rowsOf(x.c,r).some(m=>m.n===n)?n:null;st.sort="fac";location.hash=x.c.id};
-    if(!i){o.append(heroi(x.c.name,{selo:"Melhor escolha",abre,wr:x.score,txt:x.score.toFixed(1).replace(".",",")+"%",lado:enc(x),baixo:el("span",{class:"dbx"},linhasQ(linhas(x)),resumo(x.c,r,n))}));return}
+    if(!i){o.append(heroi(x.c.name,{selo:"Melhor escolha",abre,wr:x.score,txt:x.score.toFixed(1).replace(".",",")+"%",lado:enc(x),baixo:el("span",{class:"dbx"},linhasQ(linhas(x)))}));return}
     gr.append(quadradinho({pos:(i+1)+"º",n:x.c.name,wr:x.score,txt:x.score.toFixed(1).replace(".",",")+"%",abre,sub:[x.fit==null?null:el("span",{class:"ln"+(x.fit>=.5?" up":x.fit<=-.5?" dn":"")},enc(x))],
       baixo:linhasQ(linhas(x))}))});
   if(gr.childElementCount)o.append(gr);
@@ -2466,7 +2450,7 @@ function pickView(){
       const nota=solid&&gs>2?"Nenhum dos seus campeões ganha de "+e+" com folga. Se der, espere ele escolher ou bana "+e+".":!solid?"Nenhum dos seus campeões tem 300 jogos ou mais contra "+e+" nesta rota. Trate este número como palpite.":null;
       const b=heroi(best.c.name,{selo:ganha||gs===1||gs===2?"Melhor escolha":"Menos pior",abre:()=>go(best.c,best.ri,e),wr:best.m.wr,txt:fmt(best.m.wr)+"%",lado:best.m.k!=null?"lane "+fmt(best.m.k)+"%":null,
         sub:[ganha?"Ganha a lane e o jogo":gs===1?"Ganha o jogo"+(best.m.k!=null?", lane parelha":""):gs===2?"Ganha o jogo, sofre na lane":null,best.m.g?best.m.g.toLocaleString("pt-BR")+" jogos":null,inc(best)?"rota incomum":null].filter(Boolean).join(" · "),
-        baixo:el("span",{class:"dbx um"},resumo(best.c,best.c.roles[best.ri],e))});
+        baixo:null});
       area.append(b);if(nota)area.append(el("div",{class:"note"},nota));
     } else area.append(el("div",{class:"pn"},"Não tenho estatística de nenhum dos seus campeões contra "+e+" nesta rota."));
     /* Uma grade só: a situação vai escrita em cada quadradinho, para não sobrar linha pela metade em cada grupo. */
