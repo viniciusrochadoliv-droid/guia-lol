@@ -1811,7 +1811,7 @@ function buildCard(b,off,idx){
     el("div",{class:"hint"}));
   const c=el("div",{class:"body"});
   if(off)c.append(b.quem?"":el("div",{class:"kv"},abTxt(b.ideia,CUR.name,null,true)),
-    b.quem?monoQuem(b):el("div",{},el("span",{class:"mu"},"Viabilidade "),estrelas(b.via)));
+    b.quem?monoQuem(b):"");
   c.append(runasBox(b.runas,bigTiles(b.feit,b.quem?{}:spStat()),[...quadros(CUR.roleObj,b,null,null),habBox(b)]));
   if(!hasImg)c.append(lbl("Build completa"),coreRow(fo.out));
   if(off)c.append(el("div",{class:"kv",style:"margin-top:12px"},el("b",{},"Como ganha: "),abTxt(b.ganha,CUR.name,null,true)),el("div",{class:"kv"},el("b",{},"Ponto fraco: "),abTxt(b.fraco,CUR.name,null,true)));
