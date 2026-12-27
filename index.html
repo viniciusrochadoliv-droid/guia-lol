@@ -2381,9 +2381,6 @@ function cegasBox(lane,go){
 }
 function cegasView(){
   const lane=st.pk.lane;
-  if(DUOL.includes(lane))return el("div",{},topBar("cegas"),
-    laneBar(),duoBox(lane),
-    el("h3",{style:"margin:18px 0 4px"},lane==="sup"?"Só contra o suporte inimigo (às cegas)":"Só contra o atirador inimigo (às cegas)"),cegasBox(lane));
   return el("div",{},topBar("cegas"),
     laneBar(),
     cegasBox(lane));
