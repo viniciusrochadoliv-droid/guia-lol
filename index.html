@@ -134,7 +134,7 @@ details.bcard[open]>summary .hint::after{content:"✕"}
 .fase.up{border-color:#2c6b4f}.fase.up span{color:#5fd39a}.fase.dn{border-color:#7a3838}.fase.dn span{color:#ef8a8a}.fase.eq span{color:var(--gd2)}
 .tile .gold{font-size:9.5px;line-height:1.25}.tile.big img{width:42px;height:42px}
 details.bcard:not([open]) .brk{display:none}
-details.bcard:not([open])>summary .minis{align-items:stretch;gap:14px}
+details.bcard:not([open])>summary .minis{align-items:stretch;justify-content:space-evenly;gap:6px}
 details.bcard:not([open])>summary .pbox,details.bcard:not([open])>summary .sbox{display:flex;flex-direction:column;gap:5px;min-width:0}
 details.bcard:not([open])>summary .pbox{flex:0 0 auto}
 details.bcard:not([open])>summary .pbox:last-child{flex:1 1 auto}
@@ -143,13 +143,13 @@ details.bcard:not([open])>summary .pbox>.sbi{display:flex;gap:4px;align-items:ce
 details.bcard:not([open])>summary .pbox .mi{flex:none;width:32px;height:32px}
 details.bcard:not([open])>summary .pbox .mi.k{width:38px;height:38px}
 details.bcard:not([open])>summary .pbox .mi.st{width:20px;height:20px}
-/* Situacional: encostada na direita, em fileiras de 3 (4 itens = 2x2), no máximo 6 */
-details.bcard:not([open])>summary .sbox{flex:0 0 auto;margin-left:auto}
-details.bcard:not([open])>summary .sbox>.sbi{display:grid;grid-template-columns:repeat(3,32px);gap:4px;margin:auto 0}
-details.bcard:not([open])>summary .sbox>.sbi:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,32px);justify-content:space-between}
-
-details.bcard:not([open])>summary .sbox>.sbi:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,32px);justify-content:space-between}details.bcard:not([open])>summary .sbox>.sbi:has(>:only-child){grid-template-columns:32px}details.bcard:not([open])>summary .minis:has(.pbox .mi:nth-child(6))>.sbox>.sbi:has(>:nth-child(3)){grid-template-columns:repeat(3,26px);gap:3px}
-details.bcard:not([open])>summary .sbox .mi{width:100%;height:auto;aspect-ratio:1}
+/* Mesma sobra dos dois lados e no meio (space-evenly). Situacional em fileiras de 3 (4 itens = 2x2), no máximo 6; a fileira incompleta fica centralizada. */
+details.bcard:not([open])>summary .sbox{flex:0 0 auto;margin:0}details.bcard:not([open])>summary .sbt{text-align:center}
+details.bcard:not([open])>summary .pbox>.sbi{justify-content:center}
+details.bcard:not([open])>summary .sbox>.sbi{--i:32px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:calc(3*var(--i) + 8px);margin:auto}
+details.bcard:not([open])>summary .minis:has(.pbox .mi:nth-child(6))>.sbox>.sbi:has(>:nth-child(3)){--i:26px}
+details.bcard:not([open])>summary .sbox>.sbi:has(>:nth-child(4):last-child){width:calc(2*var(--i) + 4px)}details.bcard:not([open])>summary .sbox>.sbi:not(:has(>:nth-child(3))){width:auto}
+details.bcard:not([open])>summary .sbox .mi{flex:none;width:var(--i);height:var(--i)}
 /* Todas as builds ocupam a linha inteira, e um quadro preto só junta a build principal e a situacional. */
 .minis:has(>.pbox){background:#070c18;border:1px solid var(--ln);border-radius:10px;padding:7px 9px 9px}
 .brk{flex:0 0 100%;height:0}
@@ -158,7 +158,7 @@ details.bcard[open]>summary .pbox,.minis.open .pbox{display:inline-flex;flex-dir
 details.bcard[open]>summary .pbox>.sbt,.minis.open .pbox>.sbt{display:block}
 details.bcard[open]>summary .pbox>.sbi,.minis.open .pbox>.sbi{display:flex;gap:5px;align-items:flex-end;flex-wrap:nowrap}
 .minis.open .pbox{margin-left:0}
-details.bcard[open]>summary .minis,.minis.open{flex-wrap:wrap;row-gap:10px;gap:4px;align-items:flex-end}
+details.bcard[open]>summary .minis,.minis.open{flex-wrap:wrap;row-gap:10px;gap:4px;align-items:flex-end;justify-content:center}details.bcard[open]>summary .sbt,.minis.open .sbt{text-align:center}details.bcard[open]>summary .sbi,.minis.open .sbi{justify-content:center}
 details.bcard[open]>summary .mi,.minis.open .mi{flex:0 0 44px}
 details.bcard[open]>summary .mi.k,.minis.open .mi.k{flex:0 0 48px}details.bcard[open]>summary .mi.st,.minis.open .mi.st{flex:0 0 24px}
 .sbox{display:inline-flex;flex-direction:column;gap:5px;margin:0;max-width:100%}
@@ -271,6 +271,10 @@ button.hero{display:block;width:100%;padding:0;text-align:left}.hero.ban{border-
 .cegs .qt,.cegs .lin{align-self:stretch;margin:0;padding:7px 4px 8px;border-top:1px solid var(--ln);background:#060b17}.cegs .qt>b{margin-bottom:5px;font-size:9px;font-weight:600;letter-spacing:.4px;text-align:center;white-space:nowrap;opacity:.8}.cegs .qtg{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 0;margin-top:0}.cegs .qtg .cgc{flex-direction:column;gap:2px}.cegs .qtg .cgc:last-child:nth-child(odd){grid-column:1/-1}.cegs .qtg .cgc i{font-size:10px;font-weight:500;line-height:1}
 .cegs .qtg .cgc .sq,.cegs .lin .sq{background:none;flex:none;width:23px!important;height:23px!important;border:0;border-radius:50%;opacity:.85}
 .lin{display:flex;flex-direction:column;gap:6px}.lin>span{display:flex;align-items:center;justify-content:center;gap:4px}.lin>span>span:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1}.lin>.so>span{align-items:center!important}.lin i{font-style:normal;font-size:11px;font-weight:700;color:var(--tx)}.lin small{font-size:9px;color:var(--mu);white-space:nowrap}.lin .nd{color:var(--mu)}.note+.cegs{margin-top:12px}
+/* Última fileira incompleta fica no meio: cada quadradinho ocupa 2 colunas e o primeiro da última fileira começa deslocado. */
+.cegs{grid-template-columns:repeat(8,minmax(0,1fr))}.cegs>*{grid-column:span 2}.cegs>:nth-last-child(1):nth-child(4n+1){grid-column:4/span 2}.cegs>:nth-last-child(2):nth-child(4n+1){grid-column:3/span 2}.cegs>:nth-last-child(3):nth-child(4n+1){grid-column:2/span 2}
+.dfaces{grid-template-columns:repeat(10,minmax(0,1fr))}.dfaces>*{grid-column:span 2}.dfaces>:nth-last-child(1):nth-child(5n+1){grid-column:5/span 2}.dfaces>:nth-last-child(2):nth-child(5n+1){grid-column:4/span 2}.dfaces>:nth-last-child(3):nth-child(5n+1){grid-column:3/span 2}.dfaces>:nth-last-child(4):nth-child(5n+1){grid-column:2/span 2}
+@media(max-width:470px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}.grid>*{grid-column:span 2}.grid>:nth-last-child(1):nth-child(3n+1){grid-column:3/span 2}.grid>:nth-last-child(2):nth-child(3n+1){grid-column:2/span 2}.egrid{grid-template-columns:repeat(6,minmax(0,1fr))}.egrid>*{grid-column:span 2}.egrid>:nth-last-child(1):nth-child(3n+1){grid-column:3/span 2}.egrid>:nth-last-child(2):nth-child(3n+1){grid-column:2/span 2}}
 .det>div:has(>.runes.tree),.bcard .body>div:has(>.runes.tree){margin-top:12px}.runes.tree>.larga{grid-column:1/-1}.runes.tree .hab .habrow{flex-wrap:nowrap;justify-content:center;gap:5px;margin:4px 0}.runes.tree .hab .habl{flex:0 1 128px;margin-right:auto;white-space:normal}
 .pil{display:block;position:relative;width:54px;height:45px;margin:0 auto}.pil img{position:absolute;top:0;left:0;margin:0;box-shadow:0 0 0 2px #0a1326}.pil img+img{left:10px}.pil img:nth-child(3){left:20px}.pil:has(img:nth-child(3)){width:64px}
 .runes.tree>div:not(.larga){display:flex;flex-direction:column}.runes.tree>div:nth-child(2)>.rgrid{margin-top:auto;margin-bottom:auto}.runes.tree>div:nth-child(2)>.rgrid>.rrow:first-child{margin-top:0}.runes.tree>div>.fq,.runes.tree>div>.fql{margin-top:auto;margin-bottom:auto}
@@ -2354,7 +2358,7 @@ function duoBox(lane){
     const box=el("div",{class:"dpick"},el("div",{class:"dph"},el("b",{},lab[kind]),el("button",{class:"back",onclick:()=>{S[kind]="";st.duoOpen=null;render()}},"Ainda não escolheu")));
     groups.forEach(([t,L])=>{if(!L.length)return;if(t)box.append(el("div",{class:"lbl"},t));box.append(el("div",{class:"dfaces"},L.map(pick)))});
     o.append(box)}
-  if(S.ally||S.adc||S.sup)o.append(el("button",{class:"back",style:"margin:0 0 8px",onclick:()=>{S.ally=S.adc=S.sup="";st.duoOpen=null;render()}},"Limpar escolhas"));
+  if(S.ally||S.adc||S.sup)o.append(el("button",{class:"back",style:"width:100%;margin:0 0 8px",onclick:()=>{S.ally=S.adc=S.sup="";st.duoOpen=null;render()}},"Limpar escolhas"));
   const what={ally:"Aliado",adc:"Atirador",sup:"Suporte"};
   const linhas=x=>x.P.map(p=>({n:p.pick,alto:p.pick?(p.kind==="ally"?"com":"contra"):what[p.kind],wr:p.wr}));
   const L=duoRank(lane),enc=x=>x.fit==null?null:"encaixe "+(x.fit<0?"−":"+")+Math.abs(x.fit).toFixed(1).replace(".",",");
