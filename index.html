@@ -109,6 +109,11 @@ details.bcard[open]>summary .hint::after{content:"✕"}
 .shd{width:36px;height:36px;cursor:pointer;border-radius:50%;border:1px solid var(--ln);background:#101d36;display:grid;place-items:center;font-size:10px;color:var(--mu);opacity:.35;filter:grayscale(1);overflow:hidden}
 .shd img{width:24px;height:24px}
 .shd.on{opacity:1;filter:none;border:2px solid var(--ok);box-shadow:0 0 6px #4ecb8f88;color:var(--ok)}
+.runes.tree{gap:8px;flex-wrap:nowrap;align-items:stretch}.runes.tree>div{flex:1 1 0;min-width:0}
+.rrow{display:grid;gap:4px;justify-items:center;margin-top:9px}.rrow.ks{margin-top:0;padding-bottom:9px;border-bottom:1px solid var(--ln)}
+.rnc{width:100%;max-width:34px;aspect-ratio:1;cursor:pointer;border-radius:50%;border:1px solid var(--ln);background:#101d36;display:grid;place-items:center;font-size:10px;color:var(--mu);opacity:.35;filter:grayscale(1);overflow:hidden}
+.rnc img{width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}.rrow.ks .rnc{max-width:40px;border-color:transparent;background:none}
+.rnc.on{opacity:1;filter:none;border:2px solid var(--ok);box-shadow:0 0 6px #4ecb8f88}.rrow.ks .rnc.on{border-color:var(--ok);background:#0b1326}
 .tile.big{width:66px}
 .cego{display:block;width:100%;padding:13px;border-radius:12px;border:1px solid var(--gd);background:linear-gradient(#1b2a4d,#13203f);color:var(--gd2);font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;margin:4px 0 8px}
 .mrow.cg{align-items:center}.mrow.cg .nm{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -1203,7 +1208,7 @@ async function loadDD(){
   }
   if(Array.isArray(re)){
     const pt={},pd={}; (Array.isArray(rp)?rp:[]).forEach(t=>{pt[t.id]=t.name;t.slots.forEach(s=>s.runes.forEach(r=>{pt[r.id]=r.name;pd[r.id]=r.longDesc||r.shortDesc||""}))});
-    re.forEach(t=>{add(t.name,pt[t.id],`${DD}/cdn/img/${t.icon}`,"tree");t.slots.forEach(s=>s.runes.forEach(r=>{TREEOF[r.name]=t.name;add(r.name,pt[r.id],`${DD}/cdn/img/${r.icon}`,"rune",{desc:pd[r.id]||r.longDesc||r.shortDesc||""})}))});
+    re.forEach(t=>{TREES[t.name]=t.slots.map(s=>s.runes.map(r=>r.name));add(t.name,pt[t.id],`${DD}/cdn/img/${t.icon}`,"tree");t.slots.forEach(s=>s.runes.forEach(r=>{TREEOF[r.name]=t.name;add(r.name,pt[r.id],`${DD}/cdn/img/${r.icon}`,"rune",{desc:pd[r.id]||r.longDesc||r.shortDesc||""})}))});
   }
   if(ce&&ce.data) for(const c of Object.values(ce.data)) CH[c.name]=c.id;
   buildRx();
@@ -1569,8 +1574,9 @@ function fontes(src){const o=el("span",{});for(let i=0;i<src.length;i+=2){if(i)o
 function estrelas(n){return el("span",{class:"stars","aria-label":n+" de 5"},"★".repeat(n)+"☆".repeat(5-n))}
 const lbl=t=>el("div",{class:"lbl"},t);
 const STATROWS=[[["Adaptive Force","StatModsAdaptiveForceIcon","FA"],["Attack Speed","StatModsAttackSpeedIcon","VA"],["Ability Haste","StatModsCDRScalingIcon","AH"]],
- [["Adaptive Force","StatModsAdaptiveForceIcon","FA"],["Move Speed","StatModsMovementSpeedIcon","VM"],["Health Scaling","StatModsHealthScalingIcon","V%"]],
- [["Health","StatModsHealthPlusIcon","V+"],["Tenacity","StatModsTenacityIcon","TN"],["Health Scaling","StatModsHealthScalingIcon","V%"]]];
+ [["Adaptive Force","StatModsAdaptiveForceIcon","FA"],["Move Speed","StatModsMovementSpeedIcon","VM"],["Health Scaling","StatModsHealthPlusIcon","V%"]],
+ [["Health","StatModsHealthScalingIcon","V+"],["Tenacity","StatModsTenacityIcon","TN"],["Health Scaling","StatModsHealthPlusIcon","V%"]]];
+/* Os nomes dos arquivos enganam: no jogo, vida por nível usa HealthPlus (coração com setinha) e a vida fixa usa HealthScaling (conferido nos dados do cliente). */
 const SHDESC={"Adaptive Force":"+9 de Força Adaptativa: vira Dano de Ataque ou Poder de Habilidade, o que você tiver mais.","Attack Speed":"+10% de Velocidade de Ataque.","Ability Haste":"+8 de Aceleração de Habilidade.","Move Speed":"+2,5% de Velocidade de Movimento.","Health Scaling":"Vida que cresce com o nível: de +10 no nível 1 até +180 no nível 18.","Health":"+65 de Vida fixa desde o nível 1.","Tenacity":"+15% de Tenacidade e de Resistência a Lentidão."};
 const SHNAME={"Tenacity":"Tenacidade e Resistência a Lentidão","Move Speed":"Velocidade de Movimento"};
 function shardBox(sh){
@@ -1593,13 +1599,25 @@ function bigTiles(text,stats,mark){
   if(alts.length){t.append(el("span",{class:"sep"},"ou"));alts.forEach(a=>t.append(mk(a[0],a[1])))}
   o.append(t);return o;
 }
-const TREEOF={};
+const TREEOF={},TREES={};
 const KTREE={"Precision":"Press the Attack,Lethal Tempo,Fleet Footwork,Conqueror","Domination":"Electrocute,Dark Harvest,Hail of Blades,Predator","Sorcery":"Summon Aery,Arcane Comet,Phase Rush,Deathfire Touch,Stormraider's Surge","Resolve":"Grasp of the Undying,Aftershock,Guardian","Inspiration":"Glacial Augment,Unsealed Spellbook,First Strike"};
 function treeOf(k){const d=look(k),en=d?d.en:k;if(TREEOF[en])return TREEOF[en];for(const t in KTREE)if(KTREE[t].split(",").includes(en))return t;return null}
 function treeHead(n){if(!n)return null;const d=look(n),u=d&&imgOf(d),h=el("div",{class:"rtree"});
   if(u){const i=el("img",{src:u,alt:""});i.addEventListener("error",()=>i.remove());h.append(i)}
   h.append(d?d.pt:n);return h}
+/* Árvore inteira, como no jogo: as runas da build com cor, o resto apagado. Sem os dados da Riot (offline) devolve null e valem os ícones soltos. */
+function runeTree(tree,sel,key){
+  const T=TREES[(look(tree)||{en:tree}).en];if(!T)return null;
+  const on=new Set(sel.map(x=>(look(x)||{en:x}).en)),rows=key?T:T.slice(1),all=rows.flat();
+  if([...on].some(x=>!all.includes(x)))return null;
+  return el("div",{class:"rgrid"},rows.map((row,i)=>el("div",{class:"rrow"+(key&&!i?" ks":""),style:"grid-template-columns:repeat("+row.length+",1fr)"},row.map(n=>{
+    const d=look(n)||{pt:n},u=imgOf(d),s=on.has(n),c=el("span",{class:"rnc"+(s?" on":""),title:d.pt,role:"button","aria-label":d.pt+(s?" (escolhida)":"")});
+    if(u){const g=el("img",{src:u,alt:"",loading:"lazy"});g.addEventListener("error",()=>{g.remove();c.textContent=ini(d.pt)});c.append(g)}else c.textContent=ini(d.pt);
+    c.addEventListener("click",e=>{e.stopPropagation();openInfo(Object.assign({},d,{pt:d.pt+(s?" (escolhida)":"")}))});return c}))));
+}
 function runasBox(r){
+  const A=runeTree(treeOf(r.k),[r.k,...r.p],true),B=runeTree(r.st,r.s,false);
+  if(A&&B)return el("div",{},el("div",{class:"runes tree"},el("div",{},treeHead(treeOf(r.k)),A),el("div",{},treeHead(r.st),B)),lbl("Fragmentos"),shardBox(r.sh));
   return el("div",{},el("div",{class:"runes"},
     el("div",{},treeHead(treeOf(r.k)),el("div",{class:"tiles"},tile(r.k,"rn key"),r.p.map(x=>tile(x,"rn sm")))),
     el("div",{},treeHead(r.st),el("div",{class:"tiles"},r.s.map(x=>tile(x,"rn sm"))))),
@@ -2144,6 +2162,14 @@ function detalhe(ch,role,m){
 }
 /* ---------- Aba "Qual pegar contra?" ---------- */
 /* enemy = adversário; mais = outros que também podem vir na rota; add = escolhendo mais um */
+/* Fragmentos das builds: o padrão genérico (SH) sai e entra o mais usado. Primeiro a página do op.gg com a mesma runa principal (RM); sem ela, o mais usado do campeão na rota
+   (lolalytics, todos os elos, 30 dias, 26/12/2026). Uma letra por linha: A adaptativa, V vel. de ataque, C aceleração, M movimento, N vida por nível, F vida fixa, T tenacidade. */
+const FRG={"bard:sup":"VMN","brand:bot":"AAN","brand:mid":"CAN","chogath:mid":"AMN","chogath:top":"VNN","drmundo:mid":"VNN","drmundo:top":"VNN","galio:mid":"AAF","galio:sup":"AAN","hwei:bot":"VAN","hwei:mid":"VAN","hwei:sup":"AAN","karma:mid":"CAF","lissandra:mid":"AAN","malzahar:mid":"AAN","maokai:mid":"VAN","maokai:sup":"ANN","maokai:top":"VNN","mel:bot":"CAN","mel:mid":"CAN","nasus:mid":"CNN","nasus:top":"CNN","neeko:mid":"VAN","neeko:sup":"AAN","rell:sup":"CNN","ryze:mid":"VAN","ryze:top":"VAN","sejuani:mid":"VAN","sejuani:top":"VNN","senna:sup":"VAF","sett:mid":"VAN","sett:top":"VAN","shen:mid":"VAN","shen:sup":"VAN","shen:top":"VNN","shyvana:mid":"VAN","shyvana:top":"VAN","sion:mid":"VAN","sion:top":"VAN","skarner:sup":"AAF","skarner:top":"VNN","smolder:bot":"AMN","smolder:mid":"AMN","swain:bot":"AAN","swain:mid":"VAN","swain:sup":"AAN","swain:top":"AAN","syndra:bot":"VAF","syndra:mid":"VAF","tahm:mid":"VNN","tahm:sup":"VNN","tahm:top":"VNN","taliyah:mid":"VAN","twistedfate:mid":"VMF","veigar:bot":"CAN","veigar:mid":"CAN","velkoz:bot":"AAN","velkoz:mid":"AAN","viktor:mid":"VAN","yorick:top":"VAN","zaahen:mid":"VAF","zaahen:top":"VAF"};
+(()=>{const L={A:"Adaptive Force",V:"Attack Speed",C:"Ability Haste",M:"Move Speed",N:"Health Scaling",F:"Health",T:"Tenacity"},gen=new Set(Object.values(SH)),feito=new Set();
+  const poe=(k,b)=>{const r=b.runas;if(feito.has(r)||!gen.has(r.sh))return;const P=((RM[k]||{}).p||[]).map(x=>x.split("|")).filter(q=>q[0]===r.k),q=P.find(x=>x[2]===r.st)||P[0];
+    const sh=q?q[4].split(/,\s*/).join(", "):FRG[k]?[...FRG[k]].map(x=>L[x]).join(", "):null;if(sh){b.runas=Object.assign({},r,{sh});feito.add(b.runas)}};
+  for(const c of CHAMPS){for(const r of c.roles){const k=c.id+":"+r.role;r.meta.forEach(b=>poe(k,b));(typeof r.off==="string"?OFFS[r.off]||[]:r.off||[]).forEach(b=>poe(k,b))}
+    (MONO[c.id]||[]).forEach(b=>poe(c.id+":"+(FRG[c.id+":"+b.rt]?b.rt:c.roles[0].role),b))}})();
 st.pk={lane:"mid",q:"",enemy:null,mais:[],add:false};
 const PARSED={};
 const rowsOf=(c,r)=>PARSED[c.id+r.role]||(PARSED[c.id+r.role]=parse(r,c.name));
@@ -2358,15 +2384,17 @@ function pickView(){
   return box;
 }
 
+/* Rota escolhida na tela inicial (st.hl): mostra só os campeões dela e já abre o campeão nessa rota. Tocar de novo mostra todos. */
+const homeLanes=()=>el("div",{class:"bar lbar",role:"group","aria-label":"Filtrar por rota"},["top","mid","bot","sup"].map(l=>el("button",{"aria-pressed":st.hl===l?"true":"false","aria-label":ROLE_PT[l],title:ROLE_PT[l],onclick:()=>{st.hl=st.hl===l?null:l;hist();render()}},laneIc(l,ROLE_PT[l]))));
 function home(){
   const g=el("div",{class:"grid"});
-  for(const c of CHAMPS.slice().sort((x,y)=>x.name.localeCompare(y.name,"pt"))){
+  for(const c of CHAMPS.filter(c=>!st.hl||c.roles.some(r=>r.role===st.hl)).sort((x,y)=>x.name.localeCompare(y.name,"pt"))){
     const b=el("button",{class:"card","aria-label":c.name,onclick:()=>{st.champ=null;st.openB=null;location.hash=c.id}},
       im(`${DD}/cdn/img/champion/loading/${cid(c.name)}_0.jpg`,()=>el("span",{class:"ph"},ini(c.name))),
       el("span",{class:"cap"},el("b",{},c.name),c.roles.map(r=>el("span",{class:"tag"},ROLE_PT[r.role]))));
     g.append(b);
   }
-  return el("div",{},topBar("meus"),g);
+  return el("div",{},topBar("meus"),homeLanes(),g);
 }
 /* ===== Plano B: o que fazer se perder a lane. Regra minha (conhecimento geral do jogo), não estatística. ===== */
 const PBT={time:["Seu campeão continua útil mesmo atrás.","Largue o item de dano e vire tanque ou utilidade para o time."],escala:["Seu campeão volta sozinho com itens.","Mantenha a build, farme com segurança e antecipe só um item defensivo."],cedo:["Seu campeão depende de ganhar cedo: este é o pior caso.","Pare de duelar e vire linha de frente ou controle para o time."]};
@@ -2465,17 +2493,17 @@ function confianca(m,cf){if(m.wr==null)return["est","Estimativa","sem estatísti
   if(m.g==null||m.g<300)return["baixa","Confiança baixa","menos de 300 jogos: o número pode virar com pouca coisa"];
   if(m.g>=1000&&cf)return["alta","Confiança alta","mais de 1.000 jogos e build conferida item a item"];
   return["media","Confiança média",cf?"entre 300 e 1.000 jogos, build conferida":"300 jogos ou mais, mas a build desta matchup segue regra geral, não conferência item a item"]}
-const snap=()=>JSON.stringify({champ:st.champ,role:st.role,tab:st.tab,open:st.open,openB:st.openB||null,sort:st.sort,pk:st.pk,duo:st.duo});
+const snap=()=>JSON.stringify({champ:st.champ,role:st.role,tab:st.tab,open:st.open,openB:st.openB||null,sort:st.sort,hl:st.hl||null,pk:st.pk,duo:st.duo});
 /* d = quantos passos dentro da mesma tela; bt = aba em que se entrou; b = build aberta; mo = matchup aberta */
 const hmark=f=>{try{history.replaceState(Object.assign({},history.state,{s:snap()},f),"");PASSO=history.state.d||0}catch(e){}};
 const hist=(f,bt)=>{try{const a=history.state||{};history.pushState(Object.assign({s:snap(),d:(a.d||0)+1,bt:a.bt||bt||st.tab},f),"");PASSO=history.state.d}catch(e){}};
 let VOLTOU=false,PASSO=0;
 document.addEventListener("click",()=>{try{history.replaceState(Object.assign({},history.state,{s:snap(),y:Math.round(scrollY)}),"")}catch(e){}},true);
-addEventListener("popstate",e=>{VOLTOU=false;if(!e.state||!e.state.s)return;const da=PASSO;PASSO=e.state.d||0;if(da>PASSO&&e.state.s===snap()){closeInfo();history.back();return}try{const o=JSON.parse(e.state.s);st.champ=o.champ;st.role=o.role;st.tab=o.tab;st.open=o.open;st.openB=o.openB||null;st.sort=o.sort;st.q="";Object.assign(st.pk,o.pk);st.duo.bot=o.duo.bot;st.duo.sup=o.duo.sup;st.duoOpen=null;st.lost=false;closeInfo();render();const y=e.state.y;if(y!=null){VOLTOU=true;setTimeout(()=>{VOLTOU=false},300);scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}}catch(x){}});
+addEventListener("popstate",e=>{VOLTOU=false;if(!e.state||!e.state.s)return;const da=PASSO;PASSO=e.state.d||0;if(da>PASSO&&e.state.s===snap()){closeInfo();history.back();return}try{const o=JSON.parse(e.state.s);st.champ=o.champ;st.role=o.role;st.tab=o.tab;st.open=o.open;st.openB=o.openB||null;st.sort=o.sort;st.hl=o.hl||null;st.q="";Object.assign(st.pk,o.pk);st.duo.bot=o.duo.bot;st.duo.sup=o.duo.sup;st.duoOpen=null;st.lost=false;closeInfo();render();const y=e.state.y;if(y!=null){VOLTOU=true;setTimeout(()=>{VOLTOU=false},300);scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}}catch(x){}});
 function render(){
   const app=document.getElementById("app"),id=location.hash.replace("#",""),c=CHAMPS.find(x=>x.id===id);
   app.textContent="";
-  if(c){if(st.champ!==id){st.champ=id;st.role=0;st.tab="meta";st.q="";st.open=null;st.openB=null}app.append(champView(c))}
+  if(c){if(st.champ!==id){st.champ=id;st.role=Math.max(0,c.roles.findIndex(r=>r.role===st.hl));st.tab="meta";st.q="";st.open=null;st.openB=null}app.append(champView(c))}
   else if(id==="contra"){st.champ=null;app.append(pickView())}
   else if(id==="cegas"){st.champ=null;app.append(cegasView())}
   else{st.champ=null;app.append(home())}
