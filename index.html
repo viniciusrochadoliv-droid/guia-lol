@@ -251,7 +251,7 @@ button.hero{display:block;width:100%;padding:0;text-align:left}.hero.ban{border-
 .adv .bts{display:flex;border-top:1px solid #a8434d80}.adv .bts button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0;padding:0 6px;border:0;background:linear-gradient(#2a1a22,#1d0f16);color:var(--gd2);font:inherit;font-size:14.5px;font-weight:700;white-space:nowrap;cursor:pointer}.adv .bts button+button{border-left:1px solid #a8434d80}.adv .bts button:active{background:#3a222c}
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.dsel{position:relative;display:flex;align-items:center;justify-content:center;height:118px;margin:0;padding:0;overflow:hidden;border:1px solid #a8434d;border-radius:14px;background:#17090f;color:var(--gd2);font:inherit;cursor:pointer}.dsel.ali{border-color:#3f7fae;background:#0a1626}.dsel.ali small{color:#8fd0f5}.dsel:not(.on){border-style:dashed}.dsel.op{border-color:var(--gd2);box-shadow:0 0 0 1px var(--gd2)}.dsel img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}.dsel small{position:absolute;z-index:1;top:0;left:0;right:0;padding:5px 2px;background:#050a16c9;text-align:center;font-size:9.5px;letter-spacing:.1px;white-space:nowrap}.dsel.on::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#050a16e6)}.dsel.on b{color:#fff}.dsel .bic svg{width:26px;height:26px}
 /* Mesma altura nas três abas: a foto fica atrás e o texto sobe a partir de baixo. */
-.hero.ceg{display:flex;flex-direction:column;justify-content:flex-end;min-height:244px}.hero.ceg>img{position:absolute;top:0;left:0}.hero.ceg>.qt,.hero.ceg>.dchips,.hero.ceg>.cgs{position:relative;background:var(--pn2)}.hero.ceg.ban>.qt{background:#1a0507}.hero.ceg.ban{background:#1a0507}.hero.ceg.ban .cap{background:linear-gradient(transparent,#1a0507 88%)}.hero.ceg.ban small{background:#b3262b;color:#fff}.qt.bom i{color:#5fd39a}.qt.bom>b{color:#5fd39a}
+.hero.ceg{display:flex;flex-direction:column;justify-content:flex-end;min-height:244px}.hero.ceg>img{position:absolute;top:0;left:0}.hero.ceg>.qt,.hero.ceg>.dchips,.hero.ceg>.cgs{position:relative;background:var(--pn2)}.hero.ceg.ban>.qt{background:#1a0507}.hero.ceg.ban{background:#1a0507}.hero.ceg.ban .cap{background:linear-gradient(transparent,#1a0507 88%)}.hero.ceg.ban small{background:#b3262b;color:#fff}
 .hero.ceg .cap{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:0;padding:40px 14px 10px;position:relative;background:linear-gradient(transparent,var(--pn2) 88%)}.hero.ceg small{display:inline-block;margin-bottom:5px;padding:3px 9px;border-radius:99px;background:linear-gradient(#e8d09a,#b8964f);color:#1a1305;font-size:11px;font-weight:700}.hero.ceg .qt,.hero.ceg>.cgs{display:block;margin:0;padding:4px 14px 14px}.hero.ceg .qtg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}.hero.ceg .cgc{justify-content:center}
 .hero.ceg>.dchips{padding:2px 14px 12px;margin:0;text-align:left}.hero.ceg .dchips{font-size:13px;gap:4px}.hero.ceg .cap .mu{font-size:12.5px}.hero.ceg .cgr{flex:none}
 .cegs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.cegs>.pn{display:flex;flex-direction:column;min-width:0;margin:0;padding:0;overflow:hidden;color:var(--tx);font:inherit;text-align:center}.cegs>button{cursor:pointer}
@@ -264,6 +264,7 @@ button.hero{display:block;width:100%;padding:0;text-align:left}.hero.ban{border-
 .hero.ceg .dbx .lin small{display:block;margin:0;padding:0;border-radius:0;background:none;font-size:11.5px;font-weight:400;color:var(--mu)}.dbx .lin i{font-size:14px}.dbx .lin .sq{flex:none;width:36px!important;height:36px!important;border:0;border-radius:50%}
 .rsm{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:7px;padding:8px;border:1px solid var(--ln);border-radius:10px;background:#070c18}
 .rsm>b{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--gd2)}.rsr,.rsi{display:flex;align-items:center;justify-content:center;gap:8px}
+.dbx.um{grid-template-columns:1fr}.dbx.um .rsm{display:grid;grid-template-columns:auto auto;justify-content:space-evenly}.dbx.um .rsm>b{grid-column:1/-1;text-align:center}.hero.ceg:has(>.dbx.um){min-height:270px}
 .rsm .mi{flex:0 0 42px}.rsm .mi.k{flex:0 0 46px}.rsm .mi.st{flex:0 0 26px}
 .hero.ceg{scroll-margin-top:12px}.cegs .wr{font-size:12.5px}.cegs .wr.nd{font-size:10px;font-weight:400;color:var(--mu);padding-left:3px;padding-right:3px}.cegs .alt>.mu,.cegs .ln{font-size:10.5px;line-height:1.1;white-space:nowrap;color:var(--mu)}.ln.up,.lin .up{color:#5fd39a!important}.ln.dn,.lin .dn{color:#ef8a8a!important}
 .cegs .qt,.cegs .lin{align-self:stretch;margin:0;padding:7px 4px 8px;border-top:1px solid var(--ln);background:#060b17}.cegs .qt>b{margin-bottom:5px;font-size:9px;font-weight:600;letter-spacing:.4px;text-align:center;white-space:nowrap;opacity:.8}.cegs .qtg{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 0;margin-top:0}.cegs .qtg .cgc{flex-direction:column;gap:2px}.cegs .qtg .cgc:last-child:nth-child(odd){grid-column:1/-1}.cegs .qtg .cgc i{font-size:10px;font-weight:500;line-height:1}
@@ -2328,11 +2329,6 @@ const quadradinho=o=>el(o.abre?"button":"div",{class:"pn"+(o.cls||""),style:o.fr
 /* Faixa de baixo com um adversário (ou aliado) por linha: rosto ou rótulo, porcentagem e uma linha menor. */
 const linhasQ=L=>el("span",{class:"lin"},L.map(x=>el("span",{class:x.n?"":"so",title:x.n||null},x.n?sq(x.n):null,
   el("span",{},x.alto?el("small",{},x.alto):null,el("i",{class:x.wr==null?"nd":x.wr>=51?"up":x.wr<=49?"dn":""},x.wr==null?"–":x.wr.toFixed(1).replace(".",",")+"%"),x.baixo?el("small",{},x.baixo):null))));
-/* Contra quem o campeão vai melhor na rota, pesando quanto cada adversário aparece (como nos Perigos). */
-function vaiBem(c,ri,fora,t){
-  const L=rowsOf(c,c.roles[ri]).filter(m=>!fora.includes(m.n)&&m.n!==c.name&&m.wr>50&&m.g>=300).sort((a,b)=>b.g*(b.wr-50)-a.g*(a.wr-50)).slice(0,4);
-  if(!L.length)return null;const q=quatro(t||"Também vai bem contra",L);q.classList.add("bom");return q;
-}
 /* Quem está do outro lado: faixa vermelha com a foto (ou uma fatia por adversário possível) e os botões embaixo. Menor que a foto da melhor escolha. */
 const BIC={troca:'<path d="M4 8h13l-3.500-3.500M20 16H7l3.500 3.500"/>',mais:'<path d="M12 5v14M5 12h14"/>',lupa:'<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
 const bic=k=>{const s=el("span",{class:"bic","aria-hidden":"true"});s.innerHTML='<svg viewBox="0 0 24 24">'+BIC[k]+"</svg>";return s};
@@ -2470,7 +2466,7 @@ function pickView(){
       const nota=solid&&gs>2?"Nenhum dos seus campeões ganha de "+e+" com folga. Se der, espere ele escolher ou bana "+e+".":!solid?"Nenhum dos seus campeões tem 300 jogos ou mais contra "+e+" nesta rota. Trate este número como palpite.":null;
       const b=heroi(best.c.name,{selo:ganha||gs===1||gs===2?"Melhor escolha":"Menos pior",abre:()=>go(best.c,best.ri,e),wr:best.m.wr,txt:fmt(best.m.wr)+"%",lado:best.m.k!=null?"lane "+fmt(best.m.k)+"%":null,
         sub:[ganha?"Ganha a lane e o jogo":gs===1?"Ganha o jogo"+(best.m.k!=null?", lane parelha":""):gs===2?"Ganha o jogo, sofre na lane":null,best.m.g?best.m.g.toLocaleString("pt-BR")+" jogos":null,inc(best)?"rota incomum":null].filter(Boolean).join(" · "),
-        baixo:vaiBem(best.c,best.ri,[e])});
+        baixo:el("span",{class:"dbx um"},resumo(best.c,best.c.roles[best.ri],e))});
       area.append(b);if(nota)area.append(el("div",{class:"note"},nota));
     } else area.append(el("div",{class:"pn"},"Não tenho estatística de nenhum dos seus campeões contra "+e+" nesta rota."));
     /* Uma grade só: a situação vai escrita em cada quadradinho, para não sobrar linha pela metade em cada grupo. */
@@ -2480,7 +2476,7 @@ function pickView(){
       const m=x.m,gq=grupoM(m),fr=!forte(x);
       if(fr&&!gf){gf=true;gr=el("div",{class:"cegs"});area.append(el("div",{class:"lbl",style:"margin-top:14px"},"Fora do ranking: pouca amostra ou estimativa"),gr)}
       gr.append(quadradinho({pos:fr?"–":(i+1)+"º",n:x.c.name,wr:m?m.wr:null,txt:!m?"sem dados":m.wr==null?"estimativa":fmt(m.wr)+"%",fraco:fr,abre:()=>m?go(x.c,x.ri,e):(location.hash=x.c.id),
-        sub:[!fr&&GT[gq]?el("span",{class:"ln "+GT[gq][1]},GT[gq][0]):null,m&&m.k!=null?el("span",{class:"ln"+(m.k>=51?" up":m.k<=49?" dn":"")},"lane "+Math.round(m.k)+"%"):null,inc(x)?"incomum":null],baixo:vaiBem(x.c,x.ri,[e],"Vai bem")}));
+        sub:[!fr&&GT[gq]?el("span",{class:"ln "+GT[gq][1]},GT[gq][0]):null,m&&m.k!=null?el("span",{class:"ln"+(m.k>=51?" up":m.k<=49?" dn":"")},"lane "+Math.round(m.k)+"%"):null,inc(x)?"incomum":null]}));
     });
   };
   const inp=el("input",{type:"search",id:"inimigo",placeholder:"Nome do adversário (ex.: Yasuo)","aria-label":"Nome do adversário",value:st.pk.q,
