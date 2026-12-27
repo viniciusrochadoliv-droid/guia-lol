@@ -91,6 +91,8 @@ details.bcard>summary{position:relative}
 details.bcard[open]>summary .bh{margin-right:44px}
 details.bcard[open]>summary .hint{display:grid;place-items:center;position:absolute;top:8px;right:8px;width:36px;height:36px;margin:0;border-radius:50%;background:var(--pn);border:1px solid var(--ln);color:var(--tx);font-size:15px}
 details.bcard[open]>summary .hint::after{content:"✕"}
+/* Build aberta fica sozinha na tela; a seta "voltar" do celular traz o resto. */
+.blist:has(>.bcard[open])>.bcard:not([open]),#app>div:has(>.blist>.bcard[open])>:not(.blist){display:none}
 .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#d3dcf0;margin:14px 0 6px}
 .tiles{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
 .tile{width:62px;text-align:center;font-size:10.5px;line-height:1.2;color:var(--tx);overflow-wrap:anywhere;hyphens:auto;min-width:0}
@@ -1809,7 +1811,7 @@ function buildCard(b,off,idx){
   sum.addEventListener("click",e=>{e.preventDefault();const a=history.state||{};
     if(d.open){if(a.b)history.back();else{st.openB=null;d.removeAttribute("open");hmark()}return}
     st.openB=b.nome;d.setAttribute("open","");if(a.b)hmark({b:1});else hist({b:1})});
-  d.addEventListener("toggle",()=>{if(d.open){st.openB=b.nome;d.parentNode.querySelectorAll("details.bcard[open]").forEach(o=>{if(o!==d)o.removeAttribute("open")});if(!VOLTOU)try{d.scrollIntoView({block:"nearest"})}catch(e){}}else if(st.openB===b.nome)st.openB=null});
+  d.addEventListener("toggle",()=>{if(d.open){st.openB=b.nome;d.parentNode.querySelectorAll("details.bcard[open]").forEach(o=>{if(o!==d)o.removeAttribute("open")});if(!VOLTOU)try{scrollTo(0,0)}catch(e){}}else if(st.openB===b.nome)st.openB=null});
   return d;
 }
 function matchView(ch,role){
@@ -2567,7 +2569,6 @@ function render(){
   else if(id==="ban"){st.champ=null;app.append(banView())}
   else{st.champ=null;app.append(home())}
 }
-document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".modal"))return;document.querySelectorAll("details.bcard[open]").forEach(d=>{if(!d.contains(e.target))d.removeAttribute("open")})});
 addEventListener("hashchange",()=>{if(VOLTOU){VOLTOU=false;return}closeInfo();st.lost=false;render();hmark();try{const o=document.querySelector(".mrow[aria-expanded=true]");if(o)o.scrollIntoView({block:"start"});else scrollTo(0,0)}catch(e){}});
 document.getElementById("sub").textContent="Patch "+PATCH+" · dados de "+COLETA;
 render();hmark();
@@ -2885,7 +2886,7 @@ function ajustes(d,controle,meu){
 
 /* ================= MEU PERFIL ================= */
 const GUARDA="guialol-perfil";
-const P={d:null,quando:0,aba:"partidas",fila:"todas",mais:20,ver:"placar",med:"dano",jog:null,det:{},buscarAte:0,indo:false};
+const P={d:null,quando:0,aba:"partidas",mais:20,ver:"placar",med:"dano",jog:null,det:{},buscarAte:0,indo:false};
 try{const g=JSON.parse(localStorage.getItem(GUARDA));if(g&&g.d){P.d=g.d;P.quando=g.quando}}catch(e){}
 async function perfilNovo(forcar){
   if(P.indo||(!forcar&&Date.now()-P.quando<4000))return;P.indo=true;
@@ -2897,7 +2898,8 @@ async function perfilNovo(forcar){
   P.indo=false;desenhar();meusCards();
 }
 const FILAS={420:"Solo/Duo",440:"Flex",400:"Normal",430:"Normal às cegas",450:"ARAM",480:"Jogo rápido",490:"Jogo rápido",700:"Clash",2400:"ARAM: Desordem"};
-const FILTRO={todas:["Todas",()=>true],solo:["Solo",p=>p.fila===420],aram:["ARAM",p=>p.fila===450],desordem:["Desordem",p=>p.fila===2400]};
+/* O foco é subir de elo: o perfil e os números dos campeões são só da ranqueada solo/duo. */
+const RANQ=p=>p.fila===420&&!p.refeita;
 const ELO={IRON:"Ferro",BRONZE:"Bronze",SILVER:"Prata",GOLD:"Ouro",PLATINUM:"Platina",EMERALD:"Esmeralda",DIAMOND:"Diamante",MASTER:"Mestre",GRANDMASTER:"Grão-Mestre",CHALLENGER:"Desafiante"};
 const pct=(v,t)=>t?Math.round(100*v/t):0,mil=n=>n>=1000?(n/1000).toFixed(1).replace(".",",")+" mil":String(n||0),kda=p=>((p.k+p.a)/Math.max(1,p.d)).toFixed(1).replace(".",",");
 const cor=w=>w>=52?" up":w<=48?" dn":"";
@@ -2908,21 +2910,20 @@ function perfilView(){
   const pintar=()=>{
     if(E.entrar&&!P.d)return trecho(corpo,"pin",entrar);
     if(!P.d)return trecho(corpo,["v",P.falha],()=>el("div",{class:"cx meio"},P.falha||"Buscando suas partidas…"));
-    trecho(corpo,[P.quando,P.aba,P.fila,P.mais,N.pronto,E.entrar],perfilCorpo);
+    trecho(corpo,[P.quando,P.aba,P.mais,N.pronto,E.entrar],perfilCorpo);
   };
   tela={no,pintar};queueMicrotask(()=>{carregar();pintar();olhar();perfilNovo(true)});
   return no;
 }
 function perfilCorpo(){
-  const p=P.d.perfil||{},todas=P.d.partidas,validas=todas.filter(x=>!x.refeita),conta={};
-  validas.forEach(x=>conta[x.campeao]=(conta[x.campeao]||0)+1);
+  const p=P.d.perfil||{},l=P.d.partidas.filter(x=>x.fila===420),lv=l.filter(RANQ),conta={};
+  lv.forEach(x=>conta[x.campeao]=(conta[x.campeao]||0)+1);
   const mais=+Object.keys(conta).sort((a,b)=>conta[b]-conta[a])[0],c=N.camp[mais];
-  const elo=(q,t)=>q?el("div",{},el("b",{},(ELO[q.elo]||q.elo)+(["MASTER","GRANDMASTER","CHALLENGER"].includes(q.elo)?"":" "+q.divisao)+" · "+q.pontos+" PdL"),el("span",{class:"mu"}," "+t+(q.v+q.d?" · "+pct(q.v,q.v+q.d)+"% em "+(q.v+q.d):""))):null;
-  const l=todas.filter(FILTRO[P.fila][1]),lv=l.filter(x=>!x.refeita),v=lv.filter(x=>x.venceu).length;
+  const elo=q=>q?el("div",{},el("b",{},(ELO[q.elo]||q.elo)+(["MASTER","GRANDMASTER","CHALLENGER"].includes(q.elo)?"":" "+q.divisao)+" · "+q.pontos+" PdL")):null;
+  const v=lv.filter(x=>x.venceu).length;
   const bar=(ops,k,cls)=>el("div",{class:"bar "+cls,role:"group"},ops.map(([a,t])=>el("button",{"aria-pressed":P[k]===a?"true":"false",onclick:()=>{P[k]=a;P.mais=20;desenhar()}},t)));
   return [E.entrar?entrar():null,
-    el("div",{class:"hero"},c?im(`${DD}/cdn/img/champion/splash/${c.id}_0.jpg`,()=>null):null,el("div",{class:"cap"},el("h2",{},p.nome||"Meu perfil"),elo(p.solo,"Solo"))),
-    bar(Object.entries(FILTRO).map(([k,x])=>[k,x[0]]),"fila","secs"),
+    el("div",{class:"hero"},c?im(`${DD}/cdn/img/champion/splash/${c.id}_0.jpg`,()=>null):null,el("div",{class:"cap"},el("h2",{},p.nome||"Meu perfil"),elo(p.solo))),
     lv.length?el("div",{class:"cx nums"},[[pct(v,lv.length)+"%","vitórias"],[v+"–"+(lv.length-v),lv.length+" partidas"],[kda(soma(lv)),"KDA"]].map(([a,b])=>el("div",{},el("b",{},a),el("span",{},b)))):null,
     bar([["partidas","Partidas"],["campeoes","Campeões"]],"aba","secs"),
     !l.length?el("div",{class:"cx meio mu"},"Nenhuma partida guardada."):P.aba==="partidas"?listaPartidas(l):listaCampeoes(lv)].flat();
@@ -3004,17 +3005,16 @@ function listaCampeoes(l){
 }
 
 function simbolo(nv){const i=im("https://raw.communitydragon.org/latest/game/assets/ux/mastery/legendarychampionmastery/masterycrest_level"+(nv<4?0:Math.min(nv,10))+".png",()=>null);if(nv<4)i.className="n0";return i}
-/* Tela inicial: no canto de cada campeão, maestria, partidas, vitórias, derrotas e taxa da conta. */
+/* Tela inicial: no canto de cada campeão, maestria, partidas, vitórias, derrotas e taxa. Conta a partir das 20 Solo/Duo que havia em 27/12/2026 e soma cada nova. */
 function meusCards(){
   if(!P.d||!N.pronto||!document.querySelector(".card"))return;
-  const m=P.d.perfil?.maestria||{},tp=P.d.perfil?.temporada||{},g={};
-  for(const x of P.d.partidas)if(!x.refeita){const y=g[x.campeao]=g[x.campeao]||[0,0];y[0]++;if(x.venceu)y[1]++}
+  const m=P.d.perfil?.maestria||{},g={};
+  for(const x of P.d.partidas)if(RANQ(x)){const y=g[x.campeao]=g[x.campeao]||[0,0];y[0]++;if(x.venceu)y[1]++}
   for(const c of CHAMPS){
     const n=N.lista.find(x=>x.id===cid(c.name))?.num,cd=document.querySelector('.card[aria-label="'+nt(c.name)+'"]');
     if(!cd||!n)continue;
     cd.querySelector(".meu")?.remove();
-    /* A temporada vem do cliente só para os mais jogados; nos outros, valem as partidas guardadas. */
-    const [t,v]=tp[n]&&tp[n][0]>=(g[n]?.[0]||0)?tp[n]:g[n]||[0,0],nv=m[n]?.[0];
+    const [t,v]=g[n]||[0,0],nv=m[n]?.[0];
     if(!nv&&!t)continue;
     cd.append(el("span",{class:"meu"},
       nv?el("div",{class:"m"},simbolo(nv),String(nv)):null,
