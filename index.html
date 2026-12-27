@@ -2252,7 +2252,9 @@ const FRG={"ornn:top":"VNN","bard:sup":"VMN","brand:bot":"AAN","brand:mid":"CAN"
 st.pk={lane:"mid",q:"",enemy:null,mais:[],add:false};
 const PARSED={};
 const rowsOf=(c,r)=>PARSED[c.id+r.role]||(PARSED[c.id+r.role]=parse(r,c.name));
+/* st.veio = última aba aberta: a página do campeão continua com ela marcada. */
 function topBar(cur){
+  st.veio=cur;
   const ic=p=>{const s=el("span",{"aria-hidden":"true"});s.innerHTML='<svg viewBox="0 0 24 24">'+p+'</svg>';return s};
   return el("div",{class:"nav",role:"group","aria-label":"Área"},
     [["meus","","Campeões",'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M12 8v8M9 11h6"/>'],
@@ -2371,18 +2373,19 @@ const quatro=(t,L)=>el("span",{class:"qt"},el("b",{},t),el("span",{class:"qtg"},
 const PG3=lane=>[["ally",lane==="sup"?"meu atirador":"meu suporte"],["adc","atirador inimigo"],["sup","suporte inimigo"]];
 const perigos3=(P,lane)=>el("span",{class:"qt pg3"},el("b",{},"Perigos"),el("span",{class:"pgc"},PG3(lane).map(([k,t])=>el("span",{},el("small",{},t),el("span",{},P[k].length?P[k].slice(0,2).map(x=>el("span",{class:"cgc",title:x.n+" "+fmt(x.wr)+"%"},sq(x.n),el("i",{},Math.round(x.wr)+"%"))):el("span",{class:"mu"},"nenhum"))))));
 const perigosQ=P=>el("span",{class:"lin"},el("b",{},"Perigos"),["ally","adc","sup"].filter(k=>P[k].length).map(k=>{const x=P[k][0];return el("span",{title:x.n},sq(x.n),el("span",{},el("small",{},k==="ally"?"com":"contra"),el("i",{class:"dn"},x.wr.toFixed(1).replace(".",",")+"%")))}));
+/* Ordem do Às cegas na rota: top = classificados, resto = pouca amostra. */
+function ordemCegas(lane){const L=cegas(lane).filter(x=>daRota(x.c,x.c.roles[x.ri])),B=L.filter(x=>x.est<40);return {top:B.length?B:L,resto:B.length?L.filter(x=>x.est>=40):[]}}
+/* Foto grande do Às cegas; a página do campeão usa a mesma quando se vem de lá, com a posição dele. */
+const heroCegas=(x,pos,lane,toque,fala)=>el("button",{class:"hero ceg",onclick:toque,...fala?{"aria-label":fala}:{}},im(`${DD}/cdn/img/champion/splash/${cid(x.c.name)}_0.jpg`,()=>null),
+  el("div",{class:"cap"},el("div",{},el("small",{},pos+"º às cegas"),el("h2",{},x.c.name),incomum(x.c,x.c.roles[x.ri])?el("div",{class:"mu"},"rota incomum"):null),
+    el("span",{class:"cgr"},el("span",{class:"wr"+(x.ex>=51?" up":x.ex<=49?" dn":"")},x.ex.toFixed(1).replace(".",",")+"%"),x.lane!=null?el("span",{class:"mu"},"lane "+Math.round(x.lane)+"%"):null)),
+  x.P?perigos3(x.P,lane):x.cs.length?quatro("Perigos",x.cs):el("span",{class:"cgs"},"Sem counter popular"));
 function cegasBox(lane,go){
-  const L=cegas(lane).filter(x=>daRota(x.c,x.c.roles[x.ri])),o=el("div",{});
-  const LB=L.filter(x=>x.est<40),LR=L.filter(x=>x.est>=40);
   /* O primeiro vai na foto grande e os outros em quadradinhos. O primeiro fica fixo: tocar em qualquer um abre a página do campeão. */
-  const top=LB.length?LB:L,resto=LB.length?LR:[],alto=el("div",{}),pc=v=>v.toFixed(1).replace(".",",")+"%",cor=v=>v>=51?" up":v<=49?" dn":"";
+  const {top,resto}=ordemCegas(lane),o=el("div",{}),alto=el("div",{}),pc=v=>v.toFixed(1).replace(".",",")+"%";
   const qd=(y,pos,abre,fraco)=>quadradinho({pos,n:y.c.name,wr:y.ex,txt:pc(y.ex),abre,fraco,sub:[incomum(y.c,y.c.roles[y.ri])?"incomum":null],baixo:y.P?perigosQ(y.P):y.cs.length?quatro("Perigos",y.cs):null});
   const abrir=x=>()=>{st.champ=x.c.id;st.role=x.ri;st.tab="meta";st.q="";st.open=null;st.sort="fac";location.hash=x.c.id};
-  if(top.length){const x=top[0];alto.append(
-    el("button",{class:"hero ceg",onclick:abrir(x)},im(`${DD}/cdn/img/champion/splash/${cid(x.c.name)}_0.jpg`,()=>null),
-      el("div",{class:"cap"},el("div",{},el("small",{},"1º às cegas"),el("h2",{},x.c.name),incomum(x.c,x.c.roles[x.ri])?el("div",{class:"mu"},"rota incomum"):null),
-        el("span",{class:"cgr"},el("span",{class:"wr"+cor(x.ex)},pc(x.ex)),x.lane!=null?el("span",{class:"mu"},"lane "+Math.round(x.lane)+"%"):null)),
-      x.P?perigos3(x.P,lane):x.cs.length?quatro("Perigos",x.cs):el("span",{class:"cgs"},"Sem counter popular")),
+  if(top.length){alto.append(heroCegas(top[0],1,lane,abrir(top[0])),
     top.length>1?el("div",{class:"cegs"},top.slice(1).map((y,i)=>qd(y,(i+2)+"º",abrir(y)))):"");o.append(alto)}
   if(resto.length)o.append(el("div",{class:"lbl",style:"margin-top:14px"},"Fora do ranking: pouca amostra"),el("div",{class:"cegs"},resto.map(y=>qd(y,"–",abrir(y),1))));
   return o;
@@ -2582,14 +2585,18 @@ function planoB(c){
   if(st.lost){body.removeAttribute("hidden");bt.setAttribute("aria-expanded","true");bt.textContent="Perdi a lane ▴"}
   return w;
 }
+/* Tocar na foto grande sai da página do campeão e volta para a tela de onde se veio, na mesma altura.
+   d = quantos passos foram dados aqui dentro (abas e builds abertas). Sem tela anterior, vai para a lista de campeões. */
+function sair(){const de=location.hash,d=(history.state||{}).d||0;history.go(-(d+1));setTimeout(()=>{if(location.hash===de)location.hash=""},500)}
 function champView(c){
   const role=c.roles[st.role]||c.roles[0];
   CUR={id:c.id,role:role.role,name:c.name,roleObj:role};
   loadAbil(c.name);
   const offs=typeof role.off==="string"?OFFS[role.off]:role.off;
   const box=el("div",{});
-  box.append(topBar("campeao"));
-  box.append(el("div",{class:"hero"},im(`${DD}/cdn/img/champion/splash/${cid(c.name)}_0.jpg`,()=>null),
+  box.append(topBar(st.veio||"meus"));
+  const oc=st.veio==="cegas"?ordemCegas(role.role).top:[],k=oc.findIndex(x=>x.c===c);
+  box.append(k>=0?heroCegas(oc[k],k+1,role.role,sair,c.name+": voltar para a página anterior"):el("button",{class:"hero","aria-label":c.name+": voltar para a página anterior",onclick:sair},im(`${DD}/cdn/img/champion/splash/${cid(c.name)}_0.jpg`,()=>null),
     el("div",{class:"cap"},el("h2",{},c.name),el("div",{class:"mu"},statCurto(role.stat)))));
   const ab=ABIL[cid(c.name)];
   if(ab&&ab.Q)box.append(el("div",{class:"abrow"},["P","Q","W","E","R"].filter(k=>ab[k]).map(k=>{const a=ab[k],n=el("div",{class:"skey pic",title:a.nome}),g=el("img",{src:a.img,alt:a.nome,loading:"lazy"});g.addEventListener("error",()=>n.remove());n.append(g,el("i",{},k));return clickable(n,a)})));
@@ -2624,13 +2631,13 @@ function confianca(m,cf){if(m.wr==null)return["est","Estimativa","quase ninguém
   if(m.g==null||m.g<300)return["baixa","Poucos jogos","o número pode mudar"];
   if(m.g>=1000&&cf)return["alta","Confiança alta","mais de 1.000 jogos e build conferida item a item"];
   return["media","Confiança média",cf?"entre 300 e 1.000 jogos, build conferida":"300 jogos ou mais, mas a build desta matchup segue regra geral, não conferência item a item"]}
-const snap=()=>JSON.stringify({champ:st.champ,role:st.role,tab:st.tab,open:st.open,openB:st.openB||null,sort:st.sort,hl:st.hl||null,pk:st.pk,duo:st.duo});
+const snap=()=>JSON.stringify({champ:st.champ,role:st.role,tab:st.tab,open:st.open,openB:st.openB||null,sort:st.sort,hl:st.hl||null,pk:st.pk,duo:st.duo,veio:st.veio||null});
 /* d = quantos passos dentro da mesma tela; bt = aba em que se entrou; b = build aberta; mo = matchup aberta */
 const hmark=f=>{try{history.replaceState(Object.assign({},history.state,{s:snap()},f),"");PASSO=history.state.d||0}catch(e){}};
 const hist=(f,bt)=>{try{const a=history.state||{};history.pushState(Object.assign({s:snap(),d:(a.d||0)+1,bt:a.bt||bt||st.tab},f),"");PASSO=history.state.d}catch(e){}};
 let VOLTOU=false,PASSO=0;
 document.addEventListener("click",()=>{try{history.replaceState(Object.assign({},history.state,{s:snap(),y:Math.round(scrollY)}),"")}catch(e){}},true);
-addEventListener("popstate",e=>{VOLTOU=false;if(!e.state||!e.state.s)return;const da=PASSO;PASSO=e.state.d||0;if(da>PASSO&&e.state.s===snap()){closeInfo();history.back();return}try{const o=JSON.parse(e.state.s);st.champ=o.champ;st.role=o.role;st.tab=o.tab;st.open=o.open;st.openB=o.openB||null;st.sort=o.sort;st.hl=o.hl||null;st.q="";Object.assign(st.pk,o.pk);st.duo.bot=o.duo.bot;st.duo.sup=o.duo.sup;st.duoOpen=null;st.lost=false;closeInfo();render();const y=e.state.y;if(y!=null){VOLTOU=true;setTimeout(()=>{VOLTOU=false},300);scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}}catch(x){}});
+addEventListener("popstate",e=>{VOLTOU=false;if(!e.state||!e.state.s)return;const da=PASSO;PASSO=e.state.d||0;if(da>PASSO&&e.state.s===snap()){closeInfo();history.back();return}try{const o=JSON.parse(e.state.s);st.champ=o.champ;st.role=o.role;st.tab=o.tab;st.open=o.open;st.openB=o.openB||null;st.sort=o.sort;st.hl=o.hl||null;st.veio=o.veio||null;st.q="";Object.assign(st.pk,o.pk);st.duo.bot=o.duo.bot;st.duo.sup=o.duo.sup;st.duoOpen=null;st.lost=false;closeInfo();render();const y=e.state.y;if(y!=null){VOLTOU=true;setTimeout(()=>{VOLTOU=false},300);scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}}catch(x){}});
 function render(){
   const app=document.getElementById("app"),id=location.hash.replace("#",""),c=CHAMPS.find(x=>x.id===id);
   app.textContent="";
