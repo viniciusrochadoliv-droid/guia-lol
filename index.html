@@ -261,7 +261,8 @@ button.hero{display:block;width:100%;padding:0;text-align:left}.hero.ban{border-
 .pil{display:block;position:relative;width:54px;height:45px;margin:0 auto}.pil img{position:absolute;top:0;left:0;margin:0;box-shadow:0 0 0 2px #0a1326}.pil img+img{left:10px}.pil img:nth-child(3){left:20px}.pil:has(img:nth-child(3)){width:64px}
 .runes.tree>div:not(.larga){display:flex;flex-direction:column}.runes.tree>div:nth-child(2)>.rgrid{margin-top:auto;margin-bottom:auto}.runes.tree>div:nth-child(2)>.rgrid>.rrow:first-child{margin-top:0}.runes.tree>div>.fq,.runes.tree>div>.fql{margin-top:auto;margin-bottom:auto}
 /* Par de quadros: o título dos dois tem a mesma altura, e os itens começam na mesma linha. */
-@supports (grid-template-rows:subgrid){.runes.tree>div.par:not(.larga){display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}.runes.tree>.par>.rtree{align-items:flex-start}.runes.tree>div.par>.fq,.runes.tree>div.par>.fql{margin-top:0}}
+@supports (grid-template-rows:subgrid){.runes.tree>div.par:not(.larga){display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}.runes.tree>div.par>.fq,.runes.tree>div.par>.fql{margin-top:0}}
+.runes.tree>.par>.rtree{white-space:nowrap;letter-spacing:.03em}
 .fql.tres{flex-wrap:nowrap;gap:1px;margin-left:-5px;margin-right:-5px;align-items:flex-start}.fql.tres .tile.big{flex:1 1 0;width:auto;max-width:52px;font-size:9px;letter-spacing:-.25px;line-height:1.2;hyphens:none;overflow-wrap:normal;min-width:min-content}.fql.tres .tile.big img{width:36px;height:36px}.fql.tres .tile .gold{font-size:8.8px;white-space:nowrap}.fql.tres .arrow{flex:none;align-self:flex-start;margin:11px 0 0;font-size:13px}.fql.tres .arrow.ou{margin-top:12px;font-size:10px;font-weight:400;color:var(--mu)}.fql.tres .pil{width:40px;height:39px}.fql.tres .pil img{width:30px;height:30px;top:3px}.fql.tres .pil img+img{left:6px}
 .fql.cmp{gap:6px 2px}.fql.cmp .tile.big{width:calc(50% - 10px)}.fql.cmp .arrow{width:12px;text-align:center;margin-top:-22px}.fql.cmp .arrow.dn{flex:0 0 100%;height:13px;margin:0;font-size:0}.fql.cmp .arrow.dn::before{content:"";display:block;width:6px;height:6px;margin:1px auto 0;border:solid var(--gd);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 /* O Android pinta de azul o que foi tocado, e a marca ficava por cima da janela da habilidade. */
@@ -1575,8 +1576,8 @@ function quadros(role,b,m,itens){
   if(m){const head=(look(s.main.split(" + ")[0])||{}).en,ot=Object.keys(SM).filter(n=>n!==head).map(n=>n+" + Health Potion");
     q("Saindo da base",feitQuad(bigTiles(s.main+(ot.length?" ou "+ot.join(" ou "):""),SM,true)));
   }else q("Saindo da base",feitQuad(bigTiles(s.main,SM)));
-  if(b.volta)q("Primeira volta à base",feitQuad(bigTiles(b.volta,{})));
-  const first=(itens||b.core).find(x=>!isBoot(x)),d=look(first),plan=compPlan(role,first,m);
+  if(b.volta)q("Primeira volta",feitQuad(bigTiles(b.volta,{})));
+  const plan=compPlan(role,(itens||b.core).find(x=>!isBoot(x)),m);
   let x;
   if(!plan)x=el("div",{class:"note"},Object.keys(ITD).length?"Este item não tem componentes listados.":"A ordem dos componentes aparece quando a página consegue falar com o servidor da Riot (abra no Chrome, com internet).");
   else{
@@ -1586,7 +1587,8 @@ function quadros(role,b,m,itens){
     const tres=L.length===3;
     x=el("div",{class:"fql "+(tres?"tres":"cmp")},L.flatMap((c,i)=>!i?[c]:[el("span",{class:"arrow"+(tres||i%2?"":" dn")},"›"),c]));
   }
-  q("Até fechar "+(d?d.pt:first),x,o.length%2?null:"larga");
+  /* Sem o nome do item: o título precisa caber sempre em uma linha. */
+  q("Até fechar o 1º item",x,o.length%2?null:"larga");
   return o;
 }
 /* Habilidades dos níveis 1 a 3 (u.gg e op.gg, patch 26.24; Swain mid: mobalytics). Por rota: a mais usada no op.gg com 30 jogos ou mais. "maokai:E" = builds que maximizam o E primeiro (dedução) */
