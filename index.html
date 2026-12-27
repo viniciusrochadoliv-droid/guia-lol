@@ -257,11 +257,15 @@ button.hero{display:block;width:100%;padding:0;text-align:left}.hero.ban{border-
 .hero.ceg{display:flex;flex-direction:column;justify-content:flex-end;min-height:244px}.hero.ceg>img{position:absolute;top:0;left:0}.hero.ceg>.qt,.hero.ceg>.dchips,.hero.ceg>.cgs{position:relative;background:var(--pn2)}.hero.ceg.ban>.qt{background:#1a0507}.hero.ceg.ban{background:#1a0507}.hero.ceg.ban .cap{background:linear-gradient(transparent,#1a0507 88%)}.hero.ceg.ban small{background:#b3262b;color:#fff}.qt.bom i{color:#5fd39a}.qt.bom>b{color:#5fd39a}
 .hero.ceg .cap{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:0;padding:40px 14px 10px;position:relative;background:linear-gradient(transparent,var(--pn2) 88%)}.hero.ceg small{display:inline-block;margin-bottom:5px;padding:3px 9px;border-radius:99px;background:linear-gradient(#e8d09a,#b8964f);color:#1a1305;font-size:11px;font-weight:700}.hero.ceg .qt,.hero.ceg>.cgs{display:block;margin:0;padding:4px 14px 14px}.hero.ceg .qtg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}.hero.ceg .cgc{justify-content:center}
 .hero.ceg>.dchips{padding:2px 14px 12px;margin:0;text-align:left}.hero.ceg .dchips{font-size:13px;gap:4px}.hero.ceg .cap .mu{font-size:12.5px}.hero.ceg .cgr{flex:none}
-.cegs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.cegs>button{display:flex;flex-direction:column;min-width:0;margin:0;padding:10px 4px;color:var(--tx);font:inherit;cursor:pointer}
-@supports (grid-template-rows:subgrid){.cegs>button{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;align-content:start}}
-.cegs .alt{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}.cegs .alt>.sq{width:52px;height:52px}.cegs .alt>b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.cegs .alt>b.longo{font-size:10.5px;letter-spacing:-.25px;line-height:16px;overflow:visible}.hero.ceg{scroll-margin-top:12px}.cegs .wr{font-size:12px}.cegs .wr.nd{font-size:10px;font-weight:400;color:var(--mu);padding-left:3px;padding-right:3px}.cegs .rk{width:auto;font-size:12px;line-height:1}.cegs .alt>.mu,.cegs .ln{margin-top:-2px;font-size:10.5px;line-height:1.1;white-space:nowrap;color:var(--mu)}.ln.up,.lin .up{color:#5fd39a!important}.ln.dn,.lin .dn{color:#ef8a8a!important}
-.cegs .qt,.cegs .lin{align-self:start;width:100%;margin-top:9px;padding-top:7px;border-top:1px solid var(--ln)}.cegs .qt>b{font-size:9.5px;letter-spacing:.4px;text-align:center;white-space:nowrap}.cegs .qtg{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 2px}.cegs .qtg .cgc{flex-direction:column;gap:2px}.cegs .qtg .cgc i{font-size:11px;line-height:1}
-.lin{display:flex;flex-direction:column;gap:6px}.lin>span{display:flex;align-items:center;justify-content:center;gap:4px}.lin>span>span:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1}.lin>.so>span{align-items:center!important}.lin .sq{flex:none;width:25px;height:25px;border-radius:7px}.lin i{font-style:normal;font-size:11px;font-weight:700;color:var(--tx)}.lin small{font-size:9px;color:var(--mu);white-space:nowrap}.lin .nd{color:var(--mu)}
+.cegs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.cegs>.pn{display:flex;flex-direction:column;min-width:0;margin:0;padding:0;overflow:hidden;color:var(--tx);font:inherit;text-align:center}.cegs>button{cursor:pointer}
+@supports (grid-template-rows:subgrid){.cegs>.pn{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;align-content:start}}
+.cegs .alt{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding-bottom:8px}
+.cegs .ft{position:relative;display:block;width:100%;height:104px;overflow:hidden;background:#0b1326}.cegs .ft img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 4%}.cegs .ft::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0a1328e6 80%,var(--pn2))}
+.cegs .ft .rk{position:absolute;z-index:1;top:5px;left:5px;width:auto;padding:2px 6px;border-radius:99px;background:#050a16c9;color:var(--gd2);font-size:11px;font-weight:700;line-height:1.2}.cegs .ft b{position:absolute;z-index:1;left:2px;right:2px;bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:17px;color:#fff;text-shadow:0 1px 3px #000}.cegs .ft b.longo{font-size:11px;letter-spacing:-.3px;overflow:visible}
+.hero.ceg{scroll-margin-top:12px}.cegs .wr{font-size:12.5px}.cegs .wr.nd{font-size:10px;font-weight:400;color:var(--mu);padding-left:3px;padding-right:3px}.cegs .alt>.mu,.cegs .ln{font-size:10.5px;line-height:1.1;white-space:nowrap;color:var(--mu)}.ln.up,.lin .up{color:#5fd39a!important}.ln.dn,.lin .dn{color:#ef8a8a!important}
+.cegs .qt,.cegs .lin{align-self:stretch;margin:0;padding:7px 4px 8px;border-top:1px solid var(--ln);background:#060b17}.cegs .qt>b{margin-bottom:5px;font-size:9px;font-weight:600;letter-spacing:.4px;text-align:center;white-space:nowrap;opacity:.8}.cegs .qtg{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 0;margin-top:0}.cegs .qtg .cgc{flex-direction:column;gap:2px}.cegs .qtg .cgc:last-child:nth-child(odd){grid-column:1/-1}.cegs .qtg .cgc i{font-size:10px;font-weight:500;line-height:1}
+.cegs .qtg .cgc .sq,.cegs .lin .sq{flex:none;width:23px!important;height:23px!important;border:0;border-radius:50%;opacity:.85}
+.lin{display:flex;flex-direction:column;gap:6px}.lin>span{display:flex;align-items:center;justify-content:center;gap:4px}.lin>span>span:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1}.lin>.so>span{align-items:center!important}.lin i{font-style:normal;font-size:11px;font-weight:700;color:var(--tx)}.lin small{font-size:9px;color:var(--mu);white-space:nowrap}.lin .nd{color:var(--mu)}
 .det>div:has(>.runes.tree),.bcard .body>div:has(>.runes.tree){margin-top:12px}.runes.tree>.larga{grid-column:1/-1}.runes.tree .hab .habrow{flex-wrap:nowrap;justify-content:center;gap:5px;margin:4px 0}.runes.tree .hab .habl{flex:0 1 128px;margin-right:auto;white-space:normal}
 .pil{display:block;position:relative;width:54px;height:45px;margin:0 auto}.pil img{position:absolute;top:0;left:0;margin:0;box-shadow:0 0 0 2px #0a1326}.pil img+img{left:10px}.pil img:nth-child(3){left:20px}.pil:has(img:nth-child(3)){width:64px}
 .runes.tree>div:not(.larga){display:flex;flex-direction:column}.runes.tree>div:nth-child(2)>.rgrid{margin-top:auto;margin-bottom:auto}.runes.tree>div:nth-child(2)>.rgrid>.rrow:first-child{margin-top:0}.runes.tree>div>.fq,.runes.tree>div>.fql{margin-top:auto;margin-bottom:auto}
@@ -2296,8 +2300,9 @@ const heroi=(n,o)=>el("button",{class:"hero ceg"+(o.ban?" ban":""),onclick:o.abr
     o.wr==null?null:el("span",{class:"cgr"},el("span",{class:"wr"+(o.wr>=51?" up":o.wr<=49?" dn":"")},o.txt),o.lado?el("span",{class:"mu"},o.lado):null)),
   o.baixo||null);
 /* Quadradinho padrão das listas (Matchups, Às cegas e Banimentos): posição, rosto, nome, porcentagem e uma faixa de baixo. */
-const quadradinho=o=>el("button",{class:"pn",style:o.fraco?"opacity:.6":"","aria-label":o.fala||o.n,onclick:o.abre},
-  el("span",{class:"alt"},el("span",{class:"rk"},o.pos),sq(o.n),el("b",{class:o.n.length>9?"longo":""},o.n),
+const quadradinho=o=>el(o.abre?"button":"div",{class:"pn"+(o.cls||""),style:o.fraco?"opacity:.6":"","aria-label":o.fala||o.n,...o.abre?{onclick:o.abre}:{}},
+  /* O campeão do quadradinho ocupa a parte de cima inteira; os rostos de baixo ficam menores e apagados. */
+  el("span",{class:"alt"},el("span",{class:"ft"},im(`${DD}/cdn/img/champion/loading/${o.id||cid(o.n)}_0.jpg`,()=>null),el("span",{class:"rk"},o.pos),el("b",{class:o.n.length>9?"longo":""},o.n)),
     o.txt?el("span",{class:"wr"+(o.cor||(o.wr==null?" nd":o.wr>=51?" up":o.wr<=49?" dn":""))},o.txt):null,
     (o.sub||[]).filter(Boolean).map(s=>typeof s==="string"?el("span",{class:"mu"},s):s)),o.baixo||null);
 /* Faixa de baixo com um adversário (ou aliado) por linha: rosto ou rótulo, porcentagem e uma linha menor. */
@@ -2674,6 +2679,7 @@ const css=`
 .pt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;padding:9px 10px;margin:6px 0;border-radius:11px;border:1px solid var(--ln);border-left:4px solid var(--mu);background:var(--pn);color:var(--tx);font:inherit;text-align:left}
 .pt.v{border-color:#3fbf80;background:linear-gradient(90deg,#1c8a55,#135c3b)}.pt.d{border-color:#e0565b;background:linear-gradient(90deg,#ab2a35,#701c26)}
 .pt.v,.pt.d{color:#fff}.pt.v .mu,.pt.d .mu,.pt.v .r,.pt.d .r{color:#ffffffd9}.pt.v .r .vit,.pt.d .r .der{color:#fff;font-weight:800;font-size:13.5px}
+.jgo.v{border-color:#3fbf80;background:#145c3e}.jgo.d{border-color:#e0565b;background:#701c26}.jgo.v .ft::after{background:linear-gradient(transparent,#145c3ee6 80%,#145c3e)}.jgo.d .ft::after{background:linear-gradient(transparent,#701c26e6 80%,#701c26)}.jgo.v .mu,.jgo.d .mu{color:#ffffffe0}.jgo .ft .rk{font-size:9.5px;font-weight:600;color:#fff}.jgo .res{font-size:12px;line-height:1.1;color:#fff}.jgo .wr{color:#fff;letter-spacing:-.2px}.jgo.v .lin,.jgo.d .lin{border-color:#ffffff30}.jgo .so{gap:5px}.jgo .so small{font-size:10px}.jgo .its{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0 2px}.jgo .its span{display:block;width:auto;height:auto;aspect-ratio:1}.ult>b{color:var(--mu)!important}.ult .vit{color:#5fd39a}.ult .der{color:#ef8a8a}
 .pt>.sq{width:46px;height:46px;border-radius:10px}.pt b{font-size:15px}.pt .r{text-align:right;font-size:12px;color:var(--mu)}
 .its{display:flex;gap:3px}.its span{width:22px;height:22px;border-radius:5px;overflow:hidden;background:#070c18;border:1px solid var(--ln)}.its img{width:100%;height:100%;display:block}
 .ar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:9px 0;border-top:1px solid var(--ln)}.ar .tt{grid-column:1/-1;font-size:12.5px;font-weight:700;color:var(--mu)}.ar.nosso .tt{color:var(--gd2)}
@@ -3097,7 +3103,7 @@ function perfilCorpo(){
     bar([["partidas","Ranqueada"],["campeoes","Campeões"],["outros","Outros modos"]],"aba","secs"),
     P.aba==="outros"?[bar([["aram","ARAM"],["arena","Arena"]],"modo","secs"),om.length?listaPartidas(om):vazio]:[
     lv.length?el("div",{class:"cx nums"},[[pct(v,lv.length)+"%","vitórias"],[v+"–"+(lv.length-v),lv.length+" partidas"],[kda(soma(lv)),"KDA"]].map(([a,b])=>el("div",{},el("b",{},a),el("span",{},b)))):null,
-    !l.length?vazio:P.aba==="partidas"?listaPartidas(l):listaCampeoes(lv)]].flat(3);
+    !l.length?vazio:P.aba==="partidas"?listaPartidas(l):el("div",{class:"cegs"},listaCampeoes(lv))]].flat(3);
 }
 const soma=l=>l.reduce((s,x)=>({k:s.k+x.k,d:s.d+x.d,a:s.a+x.a}),{k:0,d:0,a:0});
 
@@ -3107,8 +3113,16 @@ function linha(x,toque){
     el("span",{},el("b",{},x.k+"/"+x.d+"/"+x.a),el("span",{class:"mu"}," · "+(modoDe(x)==="arena"?mil(x.dano)+" dano":x.farm+" farm ("+(x.farm/min).toFixed(1).replace(".",",")+")")),itens(x.itens.slice(0,6))),
     el("span",{class:"r"},el("div",{class:x.refeita?"":x.venceu?"vit":"der"},x.refeita?"Refeita":x.lugar?x.lugar+"º lugar":x.venceu?"Vitória":"Derrota"),el("div",{},x.contra?"contra "+nomeC(x.contra):ROTA[x.rota]||nomeFila(x)),el("div",{},faz(x.quando))));
 }
+/* Partida em quadradinho, como nas listas do guia: verde na vitória, vermelho na derrota, itens embaixo. */
+function quadPartida(x){
+  const res=x.refeita?"Refeita":x.lugar?x.lugar+"º lugar":x.venceu?"Vitória":"Derrota",nome=nomeC(x.campeao),fila=nomeFila(x).replace(/^ARAM: |^Arena da /,"");
+  return quadradinho({cls:" jgo"+(x.refeita?"":x.venceu?" v":" d"),pos:faz(x.quando).replace(" há pouco",""),n:nome,id:N.camp[x.campeao]?.id,txt:x.k+"/"+x.d+"/"+x.a,cor:" ",
+    fala:nome+", "+res+", "+x.k+"/"+x.d+"/"+x.a,abre:()=>{P.veio=true;location.hash="jogo-"+x.id},
+    sub:[el("b",{class:"res"},res),modoDe(x)==="arena"?mil(x.dano)+" dano":x.farm+" farm",x.contra?null:ROTA[x.rota]||(["ARAM","Arena"].includes(fila)?null:fila)],
+    baixo:el("span",{class:"lin"},x.contra?el("span",{class:"so"},el("small",{},"contra"),quad(x.contra)):null,itens(x.itens.slice(0,6)))});
+}
 function listaPartidas(l){
-  const o=l.slice(0,P.mais).map(x=>linha(x,()=>{P.veio=true;location.hash="jogo-"+x.id}));
+  const o=[el("div",{class:"cegs"},l.slice(0,P.mais).map(quadPartida))];
   if(l.length>P.mais)o.push(el("button",{class:"acao fraca",onclick:()=>{P.mais+=20;desenhar()}},"Mostrar mais"));
   return o;
 }
@@ -3171,11 +3185,12 @@ function detalhe(j,p){
 /* Cada campeão por rota, ao lado da média que já está no guia. */
 function listaCampeoes(l){
   const g={};for(const x of l){const k=x.campeao+":"+(x.rota||"");(g[k]=g[k]||[]).push(x)}
-  return Object.values(g).sort((a,b)=>b.length-a.length).map(j=>{
+  return Object.values(g).sort((a,b)=>b.length-a.length).map((j,i)=>{
     const x=j[0],v=pct(j.filter(y=>y.venceu).length,j.length),c=doGuia(x.campeao),r=c&&c.roles.find(y=>y.role===x.rota),md=r&&(String(r.stat).match(/^([\d,]+)% de vitória/)||[])[1];
-    return el(c?"button":"div",{class:"mrow cg",onclick:c?()=>{location.hash=c.id}:()=>{}},el("span",{class:"sq"},fotoC(x.campeao)),
-      el("span",{class:"nm"},el("span",{},nomeC(x.campeao)),el("span",{class:"cgs"},[ROTA[x.rota],j.length+(j.length>1?" partidas":" partida"),"KDA "+kda(soma(j))].filter(Boolean).join(" · "))),
-      el("span",{class:"cgr"},el("span",{class:"wr"+(j.length>=10?cor(v):"")},v+"%"),md?el("span",{class:"mu"},"média "+md+"%"):null))});
+    const ad=j.filter(y=>y.contra).slice(0,4);
+    return quadradinho({pos:(i+1)+"º",n:nomeC(x.campeao),id:N.camp[x.campeao]?.id,txt:v+"%",cor:j.length>=10&&cor(v)||" ",abre:c?()=>{location.hash=c.id}:null,
+      sub:[j.length+(j.length>1?" partidas":" partida"),ROTA[x.rota],"KDA "+kda(soma(j)),md?"média "+md+"%":null],
+      baixo:ad.length?el("span",{class:"qt ult"},el("b",{},"Contra"),el("span",{class:"qtg"},ad.map(y=>el("span",{class:"cgc",title:nomeC(y.contra)},quad(y.contra),el("i",{class:y.venceu?"vit":"der"},y.venceu?"V":"D"))))):null})});
 }
 
 function simbolo(nv){const i=im("https://raw.communitydragon.org/latest/game/assets/ux/mastery/legendarychampionmastery/masterycrest_level"+(nv<4?0:Math.min(nv,10))+".png",()=>null);if(nv<4)i.className="n0";return i}
