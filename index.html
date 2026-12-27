@@ -190,7 +190,8 @@ details{margin-top:10px}summary{color:var(--mu);font-size:12.5px;cursor:pointer}
 .mrow .nm{flex:1;min-width:0;font-weight:600}
 .mrow .wr{font-variant-numeric:tabular-nums;font-weight:700;min-width:54px;text-align:right}
 .sq{width:40px;height:40px;border-radius:8px;border:1px solid var(--gd);flex:none;background:#000;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--gd);overflow:hidden}
-.sq img{width:100%;height:100%}
+/* o rosto oficial vem com moldura preta de uns 7 de 128 px: a foto é aproximada para ela ficar fora do recorte */
+.sq img{width:100%;height:100%;transform:scale(1.16)}
 .det{background:var(--pn2);border:1px solid var(--gd);border-top:0;border-radius:0 0 10px 10px;padding:12px;margin:0 0 5px}
 .det ul{margin:4px 0 8px;padding-left:18px}.det li{margin:4px 0}
 input[type=search],select{background:var(--pn);border:1px solid var(--ln);color:var(--tx);border-radius:8px;padding:9px 10px;font:inherit}
@@ -261,10 +262,10 @@ button.hero{display:block;width:100%;padding:0;text-align:left}.hero.ban{border-
 .cegs .ft .rk{position:absolute;z-index:1;top:5px;left:5px;width:auto;padding:2px 6px;border-radius:99px;background:#050a16c9;color:var(--gd2);font-size:11px;font-weight:700;line-height:1.2}.cegs .ft b{position:absolute;z-index:1;left:2px;right:2px;bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:17px;color:#fff;text-shadow:0 1px 3px #000}.cegs .ft b.longo{font-size:11px;letter-spacing:-.3px;overflow:visible}
 .dbx{position:relative;display:block;padding:6px 14px 14px;background:var(--pn2)}
 .dbx .lin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dbx .lin>span{gap:8px}.dbx .lin>span:first-child:not(.so){justify-content:flex-start}.dbx .lin>span:last-child:not(.so){justify-content:flex-end}
-.hero.ceg .dbx .lin small{display:block;margin:0;padding:0;border-radius:0;background:none;font-size:11.5px;font-weight:400;color:var(--mu)}.dbx .lin i{font-size:14px}.dbx .lin .sq{flex:none;width:36px!important;height:36px!important;border:0;border-radius:50%}
+.hero.ceg .dbx .lin small{display:block;margin:0;padding:0;border-radius:0;background:none;font-size:11.5px;font-weight:400;color:var(--mu)}.dbx .lin i{font-size:14px}.dbx .lin .sq{background:none;flex:none;width:36px!important;height:36px!important;border:0;border-radius:50%}
 .hero.ceg{scroll-margin-top:12px}.hero.ceg:has(>.cap:last-child)>img{height:100%}.cegs .wr{font-size:12.5px}.cegs .wr.nd{font-size:10px;font-weight:400;color:var(--mu);padding-left:3px;padding-right:3px}.cegs .alt>.mu,.cegs .ln{font-size:10.5px;line-height:1.1;white-space:nowrap;color:var(--mu)}.ln.up,.lin .up{color:#5fd39a!important}.ln.dn,.lin .dn{color:#ef8a8a!important}
 .cegs .qt,.cegs .lin{align-self:stretch;margin:0;padding:7px 4px 8px;border-top:1px solid var(--ln);background:#060b17}.cegs .qt>b{margin-bottom:5px;font-size:9px;font-weight:600;letter-spacing:.4px;text-align:center;white-space:nowrap;opacity:.8}.cegs .qtg{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 0;margin-top:0}.cegs .qtg .cgc{flex-direction:column;gap:2px}.cegs .qtg .cgc:last-child:nth-child(odd){grid-column:1/-1}.cegs .qtg .cgc i{font-size:10px;font-weight:500;line-height:1}
-.cegs .qtg .cgc .sq,.cegs .lin .sq{flex:none;width:23px!important;height:23px!important;border:0;border-radius:50%;opacity:.85}
+.cegs .qtg .cgc .sq,.cegs .lin .sq{background:none;flex:none;width:23px!important;height:23px!important;border:0;border-radius:50%;opacity:.85}
 .lin{display:flex;flex-direction:column;gap:6px}.lin>span{display:flex;align-items:center;justify-content:center;gap:4px}.lin>span>span:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1}.lin>.so>span{align-items:center!important}.lin i{font-style:normal;font-size:11px;font-weight:700;color:var(--tx)}.lin small{font-size:9px;color:var(--mu);white-space:nowrap}.lin .nd{color:var(--mu)}.note+.cegs{margin-top:12px}
 .det>div:has(>.runes.tree),.bcard .body>div:has(>.runes.tree){margin-top:12px}.runes.tree>.larga{grid-column:1/-1}.runes.tree .hab .habrow{flex-wrap:nowrap;justify-content:center;gap:5px;margin:4px 0}.runes.tree .hab .habl{flex:0 1 128px;margin-right:auto;white-space:normal}
 .pil{display:block;position:relative;width:54px;height:45px;margin:0 auto}.pil img{position:absolute;top:0;left:0;margin:0;box-shadow:0 0 0 2px #0a1326}.pil img+img{left:10px}.pil img:nth-child(3){left:20px}.pil:has(img:nth-child(3)){width:64px}
