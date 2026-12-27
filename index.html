@@ -227,7 +227,6 @@ input[type=search],select{background:var(--pn);border:1px solid var(--ln);color:
 .echip.mais{border-style:dashed;color:var(--gd2);padding:4px 14px}
 .ebtn{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:8px 4px;font-size:12px;text-align:center}
 .vs{display:flex;align-items:center;gap:10px;margin:8px 0}.vs>div{flex:1}
-.pn.best{border-color:var(--gd)}.bestrow{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:16px}.bestrow .sq{width:56px;height:56px}
 .rk{min-width:26px;color:var(--gd2);font-weight:700}
 .stars{color:var(--gd);letter-spacing:1px}
 .two{display:flex;gap:18px;flex-wrap:wrap}
@@ -255,8 +254,11 @@ h2{font-size:30px;line-height:1.1;letter-spacing:.5px}
 .mrow.bn{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto}.mrow.bn .qt{grid-column:3/-1;margin-top:0}.mrow.bn .qtg{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 4px}.mrow.bn>.rk,.mrow.bn>.sq{grid-row:1/3}
 button.hero{display:block;width:100%;padding:0;text-align:left}.hero.ban{border-color:#c0474c}.hero.ban .cap{background:linear-gradient(transparent,#1a0507f2 70%)}
 .hero.ban small{display:inline-block;margin-bottom:5px;padding:3px 9px;border-radius:99px;background:#b3262b;color:#fff;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}.hero.ban .mu{color:#e6dccb}
-.hero.ceg .cap{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:-96px;padding:40px 14px 10px;position:relative;background:linear-gradient(transparent,var(--pn2) 88%)}.hero.ceg small{display:inline-block;margin-bottom:5px;padding:3px 9px;border-radius:99px;background:linear-gradient(#e8d09a,#b8964f);color:#1a1305;font-size:11px;font-weight:700}.hero.ceg .qt,.hero.ceg>.cgs{display:block;margin:0;padding:4px 14px 14px}.hero.ceg .qtg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}.hero.ceg .cgc{justify-content:center}
-.cegs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.cegs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;margin:0;padding:10px 4px;color:var(--tx);font:inherit;cursor:pointer}.cegs .sq{width:52px;height:52px}.cegs b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.cegs .wr{font-size:12px}.cegs .rk{width:auto;font-size:12px;line-height:1}
+/* Mesma altura nas três abas: a foto fica atrás e o texto sobe a partir de baixo. */
+.hero.ceg{display:flex;flex-direction:column;justify-content:flex-end;min-height:244px}.hero.ceg>img{position:absolute;top:0;left:0}.hero.ceg>.qt,.hero.ceg>.dchips,.hero.ceg>.cgs{position:relative;background:var(--pn2)}.hero.ceg.ban>.qt{background:#1a0507}.hero.ceg.ban{background:#1a0507}.hero.ceg.ban .cap{background:linear-gradient(transparent,#1a0507 88%)}.hero.ceg.ban small{background:#b3262b;color:#fff}.qt.bom i{color:#5fd39a}.qt.bom>b{color:#5fd39a}
+.hero.ceg .cap{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:0;padding:40px 14px 10px;position:relative;background:linear-gradient(transparent,var(--pn2) 88%)}.hero.ceg small{display:inline-block;margin-bottom:5px;padding:3px 9px;border-radius:99px;background:linear-gradient(#e8d09a,#b8964f);color:#1a1305;font-size:11px;font-weight:700}.hero.ceg .qt,.hero.ceg>.cgs{display:block;margin:0;padding:4px 14px 14px}.hero.ceg .qtg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}.hero.ceg .cgc{justify-content:center}
+.hero.ceg>.dchips{padding:2px 14px 12px;margin:0;text-align:left}.hero.ceg .dchips{font-size:13px;gap:4px}.hero.ceg .cap .mu{font-size:12.5px}.hero.ceg .cgr{flex:none}
+.cegs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.cegs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;margin:0;padding:10px 4px;color:var(--tx);font:inherit;cursor:pointer}.cegs .sq{width:52px;height:52px}.cegs b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.cegs .wr{font-size:12px}.cegs .qt{width:100%;margin-top:3px;padding-top:7px;border-top:1px solid var(--ln)}.cegs .qt>b{max-width:none;font-size:9.5px;letter-spacing:.5px;text-align:center}.cegs .qtg{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 2px}.cegs .qtg .cgc{flex-direction:column;gap:2px}.cegs .qtg .cgc i{font-size:11px;line-height:1}.cegs .rk{width:auto;font-size:12px;line-height:1}
 .det>div:has(>.runes.tree),.bcard .body>div:has(>.runes.tree){margin-top:12px}.runes.tree>.larga{grid-column:1/-1}.runes.tree .hab .habrow{flex-wrap:nowrap;justify-content:center;gap:5px;margin:4px 0}.runes.tree .hab .habl{flex:0 1 128px;margin-right:auto;white-space:normal}
 .pil{display:block;position:relative;width:54px;height:45px;margin:0 auto}.pil img{position:absolute;top:0;left:0;margin:0;box-shadow:0 0 0 2px #0a1326}.pil img+img{left:10px}.pil img:nth-child(3){left:20px}.pil:has(img:nth-child(3)){width:64px}
 .runes.tree>div:not(.larga){display:flex;flex-direction:column}.runes.tree>div:nth-child(2)>.rgrid{margin-top:auto;margin-bottom:auto}.runes.tree>div:nth-child(2)>.rgrid>.rrow:first-child{margin-top:0}.runes.tree>div>.fq,.runes.tree>div>.fql{margin-top:auto;margin-bottom:auto}
@@ -2285,7 +2287,17 @@ function duoRank(lane){const S=st.duo[lane],out=[];
     out.push({c,ri,P,score:ok.reduce((a,p)=>a+p.wr,0)/ok.length})});
   return out.sort((a,b)=>b.score-a.score)}
 function duoOpts(lane,kind){const o={};if(lane==="sup"&&kind==="ally")for(const n in ALLYX)o[n]=1;for(const c of CHAMPS)for(const r of c.roles)if(r.role===lane){const T=duoTab(c,r,kind);for(const n in T)if(T[n][1]>=100)o[n]=1}return Object.keys(o).sort((a,b)=>a.localeCompare(b))}
-function duoBox(lane){
+/* Melhor escolha com a foto grande, como nos Banimentos e no Às cegas. */
+const heroi=(n,o)=>el("button",{class:"hero ceg"+(o.ban?" ban":""),onclick:o.abre},im(`${DD}/cdn/img/champion/splash/${cid(n)}_0.jpg`,()=>null),
+  el("div",{class:"cap"},el("div",{},el("small",{},o.selo),el("h2",{},n),o.sub?el("div",{class:"mu"},o.sub):null),
+    o.wr==null?null:el("span",{class:"cgr"},el("span",{class:"wr"+(o.wr>=51?" up":o.wr<=49?" dn":"")},o.txt),o.lado?el("span",{class:"mu"},o.lado):null)),
+  o.baixo||null);
+/* Contra quem o campeão vai melhor na rota, pesando quanto cada adversário aparece (como nos Perigos). */
+function vaiBem(c,ri,fora){
+  const L=rowsOf(c,c.roles[ri]).filter(m=>!fora.includes(m.n)&&m.n!==c.name&&m.wr>50&&m.g>=300).sort((a,b)=>b.g*(b.wr-50)-a.g*(a.wr-50)).slice(0,4);
+  if(!L.length)return null;const q=quatro("Também vai bem contra",L);q.classList.add("bom");return q;
+}
+function duoBox(lane,foto){
   const S=st.duo[lane],o=el("div",{class:"duo"});
   const lab={ally:lane==="sup"?"Meu atirador":"Meu suporte",adc:"Atirador inimigo",sup:"Suporte inimigo"};
   const sel=kind=>el("button",{class:"dsel"+(S[kind]?" on":"")+(st.duoOpen===kind?" op":""),"aria-expanded":st.duoOpen===kind?"true":"false",onclick:()=>{st.duoOpen=st.duoOpen===kind?null:kind;render()}},
@@ -2304,8 +2316,9 @@ function duoBox(lane){
     el("b",{},p.wr==null?(p.few?"pouca amostra":"sem dado"):p.wr.toFixed(1).replace(".",",")+"%"));
   const L=duoRank(lane);
   if(!L.length){o.append(el("div",{class:"pn"},"Sem dados para essa combinação."));return o}
-  L.forEach((x,i)=>{const n=lane==="sup"?S.sup:S.adc,r=x.c.roles[x.ri];
-    o.append(el("button",{class:"mrow dq",onclick:()=>{st.champ=x.c.id;st.role=x.ri;st.tab="mat";st.q="";st.open=n&&rowsOf(x.c,r).some(m=>m.n===n)?n:null;st.sort="fac";location.hash=x.c.id}},
+  L.forEach((x,i)=>{const n=lane==="sup"?S.sup:S.adc,r=x.c.roles[x.ri],abre=()=>{st.champ=x.c.id;st.role=x.ri;st.tab="mat";st.q="";st.open=n&&rowsOf(x.c,r).some(m=>m.n===n)?n:null;st.sort="fac";location.hash=x.c.id};
+    if(foto&&!i){o.append(heroi(x.c.name,{selo:"Melhor escolha",abre,wr:x.score,txt:x.score.toFixed(1).replace(".",",")+"%",baixo:el("span",{class:"dchips"},x.P.map(chip))}));return}
+    o.append(el("button",{class:"mrow dq",onclick:abre},
       el("span",{class:"rk"},(i+1)+"º"),sq(x.c.name),
       el("span",{class:"nm"},x.c.name,el("span",{class:"dchips"},x.P.map(chip))),
       el("span",{class:"wr"+(x.score>=51?" up":x.score<=49?" dn":"")},x.score.toFixed(1).replace(".",",")+"%")))});
@@ -2324,7 +2337,7 @@ function cegasBox(lane,go){
       el("div",{class:"cap"},el("div",{},el("small",{},(n+1)+"º às cegas"),el("h2",{},x.c.name),incomum(x.c,x.c.roles[x.ri])?el("div",{class:"mu"},"rota incomum"):null),
         el("span",{class:"cgr"},el("span",{class:"wr"+cor(x.ex)},pc(x.ex)),x.lane!=null?el("span",{class:"mu"},"lane "+Math.round(x.lane)+"%"):null)),
       x.cs.length?quatro("Perigos",x.cs):el("span",{class:"cgs"},"Sem counter popular")),
-    el("div",{class:"cegs"},top.map((y,i)=>i===n?null:el("button",{class:"pn","aria-label":"Ver "+y.c.name,onclick:()=>destaque(i)},el("span",{class:"rk"},(i+1)+"º"),sq(y.c.name),el("b",{},y.c.name),el("span",{class:"wr"+cor(y.ex)},pc(y.ex)))).filter(Boolean)))};
+    el("div",{class:"cegs"},top.map((y,i)=>i===n?null:el("button",{class:"pn","aria-label":"Ver "+y.c.name,onclick:()=>destaque(i)},el("span",{class:"rk"},(i+1)+"º"),sq(y.c.name),el("b",{},y.c.name),el("span",{class:"wr"+cor(y.ex)},pc(y.ex)),y.cs.length?quatro("Perigos",y.cs):null)).filter(Boolean)))};
   if(top.length){destaque(0);o.append(alto)}
   [...LB,...LR].forEach((x,i)=>{
     if(i<top.length)return;
@@ -2364,13 +2377,15 @@ function variosAdv(area,es,maisUm,go,tira,limpa){
   const best=A.find(x=>!x.inc)||A[0]||B.find(x=>!x.inc)||B[0];
   const linhas=x=>el("span",{class:"dchips"},es.map((n,i)=>{const m=x.ms[i];
     return el("span",{class:"dchip"+(!m||m.wr==null?" nd":m.wr>=51?" up":m.wr<=49?" dn":"")},"Contra "+n+": ",el("b",{},!m?"sem dados":m.wr==null?"estimativa":fmt(m.wr)+"%"),m&&m.wr!=null?el("i",{}," · lane "+(m.k!=null?fmt(m.k)+"%":"sem dado")):null)}));
-  if(best)area.append(el("div",{class:"pn best"},el("div",{class:"mu"},"Melhor escolha sem saber quem vem"),el("div",{class:"bestrow"},sq(best.c.name),el("div",{},el("b",{},best.c.name+" "+ROLE_PT[lane]),el("div",{},um(best.med)+" de vitória em média"))),
-    A.length?null:el("div",{class:"note"},"Nenhum dos seus campeões ganha a lane e o jogo contra "+(dois?"os dois":"todos eles")+". Este tem a melhor média, mas não é escolha segura.")));
+  const piorDe=x=>es.map((n,k)=>[n,x.ms[k]]).filter(q=>q[1]).sort((a,b)=>(a[1].wr??50)-(b[1].wr??50))[0],abre=x=>()=>{const p=piorDe(x);p?go(x.c,x.ri,p[0]):(location.hash=x.c.id)};
+  if(best)area.append(heroi(best.c.name,{selo:A.length?"Melhor escolha":"Melhor média",sub:best.inc?"rota incomum":null,abre:abre(best),wr:best.med,txt:um(best.med),lado:"média",
+    baixo:linhas(best)}),A.length?"":el("div",{class:"note"},"Nenhum dos seus campeões ganha a lane e o jogo contra "+(dois?"os dois":"todos eles")+". Este tem a melhor média, mas não é escolha segura."));
   else area.append(el("div",{class:"pn"},"Nenhum dos seus campeões tem 300 jogos ou mais contra "+(dois?"os dois":"todos eles")+" nesta rota."));
   let i=0;
-  const grupo=(t,G,fr)=>{if(!G.length)return;area.append(el("div",{class:"lbl",style:"margin-top:14px"},t));
-    G.forEach(x=>{const pior=es.map((n,k)=>[n,x.ms[k]]).filter(q=>q[1]).sort((a,b)=>(a[1].wr??50)-(b[1].wr??50))[0];
-      area.append(el("button",{class:"mrow",style:fr?"opacity:.6":"",onclick:()=>pior?go(x.c,x.ri,pior[0]):(location.hash=x.c.id)},
+  /* O campeão da foto não se repete na lista, mas a posição dele conta. */
+  const grupo=(t,G,fr)=>{if(G.some(x=>x!==best))area.append(el("div",{class:"lbl",style:"margin-top:14px"},t));
+    G.forEach(x=>{if(x===best){i++;return}
+      area.append(el("button",{class:"mrow",style:fr?"opacity:.6":"",onclick:abre(x)},
         el("span",{class:"rk"},fr?"–":(++i)+"º"),sq(x.c.name),
         el("span",{class:"nm"},x.c.name,x.inc?el("span",{class:"mu",style:"font-weight:400"}," · rota incomum"):null,linhas(x)),
         fr||x.med==null?null:el("span",{class:"cgr"},el("span",{class:"wr"+(x.med>=51?" up":x.med<=49?" dn":"")},um(x.med)),el("span",{class:"mu"},"média"))))})};
@@ -2380,7 +2395,7 @@ function variosAdv(area,es,maisUm,go,tira,limpa){
 }
 function pickView(){
   if(DUOL.includes(st.pk.lane))return el("div",{},topBar("contra"),
-    laneBar(),duoBox(st.pk.lane));
+    laneBar(),duoBox(st.pk.lane,true));
   const box=el("div",{}),area=el("div",{});
   const enemies=()=>{const s=new Set();for(const c of CHAMPS)for(const r of c.roles)if(r.role===st.pk.lane)rowsOf(c,r).forEach(m=>s.add(m.n));return [...s].sort((a,b)=>a.localeCompare(b))};
   const go=(c,ri,n)=>{st.champ=c.id;st.role=ri;st.tab="mat";st.q="";st.open=n;st.sort="fac";location.hash=c.id};
@@ -2414,14 +2429,16 @@ function pickView(){
     const boa=x=>grupoM(x.m)===0,ganha=list.find(x=>boa(x)&&!inc(x))||list.find(boa);
     const solid=ganha||list.find(x=>forte(x)&&!inc(x))||list.find(forte),gs=solid?grupoM(solid.m):9, best=solid||list.find(x=>x.m&&x.m.wr!=null);
     if(best){
-      const b=el("div",{class:"pn best"},el("div",{class:"mu"},ganha?"Melhor escolha: ganha a lane e o jogo":gs===1?"Melhor opção: ganha o jogo":gs===2?"Ganha o jogo, mas sofre na lane":"Menos pior"),el("div",{class:"bestrow"},sq(best.c.name),el("div",{},el("b",{},best.c.name+" "+ROLE_PT[lane]),el("div",{},fmt(best.m.wr)+"% de vitória"+(best.m.g?" em "+best.m.g.toLocaleString("pt-BR")+" jogos":"")),laneChip(best.m)?el("div",{class:"dchips"},laneChip(best.m)):null)));
-      if(solid&&!ganha)b.append(el("div",{class:"note"},gs===1?(solid.m.k!=null?"A lane é parelha":"Não achei dado de lane")+": nenhum dos seus campeões tem vantagem confirmada na lane contra "+e+".":gs===2?"Nenhum dos seus campeões ganha a lane e o jogo contra "+e+". Jogue seguro no começo: a vantagem vem depois.":"Nenhum dos seus campeões ganha de "+e+" com folga. Se der, espere ele escolher ou bana "+e+"."));
-      if(!solid)b.append(el("div",{class:"note"},"Nenhum dos seus campeões tem 300 jogos ou mais contra "+e+" nesta rota. Trate este número como palpite."));
-      area.append(b);
+      const nota=solid&&gs>2?"Nenhum dos seus campeões ganha de "+e+" com folga. Se der, espere ele escolher ou bana "+e+".":!solid?"Nenhum dos seus campeões tem 300 jogos ou mais contra "+e+" nesta rota. Trate este número como palpite.":null;
+      const b=heroi(best.c.name,{selo:ganha||gs===1||gs===2?"Melhor escolha":"Menos pior",abre:()=>go(best.c,best.ri,e),wr:best.m.wr,txt:fmt(best.m.wr)+"%",lado:best.m.k!=null?"lane "+fmt(best.m.k)+"%":null,
+        sub:[ganha?"Ganha a lane e o jogo":gs===1?"Ganha o jogo"+(best.m.k!=null?", lane parelha":""):gs===2?"Ganha o jogo, sofre na lane":null,best.m.g?best.m.g.toLocaleString("pt-BR")+" jogos":null,inc(best)?"rota incomum":null].filter(Boolean).join(" · "),
+        baixo:vaiBem(best.c,best.ri,[e])});
+      area.append(b);if(nota)area.append(el("div",{class:"note"},nota));
     } else area.append(el("div",{class:"pn"},"Não tenho estatística de nenhum dos seus campeões contra "+e+" nesta rota."));
     const nF=list.filter(forte).length;
     const GT=["Ganham a lane e o jogo","Ganham o jogo; lane parelha ou sem dado","Ganham o jogo, mas não a lane","Equilibrado: melhor evitar","Perdem: não pegue"];let ga=-1;
     list.forEach((x,i)=>{
+      if(x===best)return; /* já está na foto */
       const gq=grupoM(x.m);if(forte(x)&&gq!==ga&&GT[gq]){ga=gq;area.append(el("div",{class:"lbl",style:"margin-top:14px"},GT[gq]))}
       const m=x.m,d=m&&m.fraco?["Pouca amostra","b-est"]:null,fr=!forte(x);
       if(fr&&i===nF&&nF<list.length)area.append(el("div",{class:"lbl",style:"margin-top:14px"},"Fora do ranking: pouca amostra ou estimativa"));
@@ -2465,8 +2482,8 @@ function banView(){
   const grupo=(kind,t)=>{const L=banidos(lane,kind),top=L.find(x=>!x.meu)||L[0];
     if(t)box.append(el("div",{class:"lbl",style:"margin-top:18px"},t));
     if(!top){box.append(el("div",{class:"mu"},"Nenhum comum ganha dos seus campeões na média."));return}
-    box.append(el("button",{class:"hero ban",onclick:abre(top.n,kind)},im(`${DD}/cdn/img/champion/splash/${cid(top.n)}_0.jpg`,()=>null),
-      el("div",{class:"cap"},el("small",{},"Melhor ban"),el("h2",{},top.n),el("div",{class:"mu"},"Ganha de "+top.l+" dos seus "+top.t+" campeões · aparece em "+ap(top.p)+" dos jogos"))));
+    box.append(heroi(top.n,{ban:true,selo:"Melhor ban",sub:"Ganha de "+top.l+" dos seus "+top.t,abre:abre(top.n,kind),wr:top.wr,txt:top.wr.toFixed(1).replace(".",",")+"%",lado:"aparece "+ap(top.p),
+      baixo:top.cs.length?quatro("Quem mais sofre",top.cs.slice(0,4)):null}));
     L.filter(x=>x!==top).slice(0,7).forEach((x,i)=>box.append(el("button",{class:"mrow cg bn",onclick:abre(x.n,kind)},
       el("span",{class:"rk"},(i+2)+"º"),sq(x.n),
       el("span",{class:"nm"},el("span",{},x.n,x.meu?el("span",{class:"mu",style:"font-weight:400;font-size:12px"}," · você joga"):null),el("span",{class:"cgs"},"Ganha de "+x.l+" dos seus "+x.t)),
