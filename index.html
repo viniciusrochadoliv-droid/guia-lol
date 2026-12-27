@@ -255,6 +255,8 @@ h2{font-size:30px;line-height:1.1;letter-spacing:.5px}
 .mrow.bn{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto}.mrow.bn .qt{grid-column:3/-1;margin-top:0}.mrow.bn .qtg{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 4px}.mrow.bn>.rk,.mrow.bn>.sq{grid-row:1/3}
 button.hero{display:block;width:100%;padding:0;text-align:left}.hero.ban{border-color:#c0474c}.hero.ban .cap{background:linear-gradient(transparent,#1a0507f2 70%)}
 .hero.ban small{display:inline-block;margin-bottom:5px;padding:3px 9px;border-radius:99px;background:#b3262b;color:#fff;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}.hero.ban .mu{color:#e6dccb}
+.hero.ceg .cap{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:-96px;padding:40px 14px 10px;position:relative;background:linear-gradient(transparent,var(--pn2) 88%)}.hero.ceg small{display:inline-block;margin-bottom:5px;padding:3px 9px;border-radius:99px;background:linear-gradient(#e8d09a,#b8964f);color:#1a1305;font-size:11px;font-weight:700}.hero.ceg .qt,.hero.ceg>.cgs{display:block;margin:0;padding:4px 14px 14px}.hero.ceg .qtg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}.hero.ceg .cgc{justify-content:center}
+.cegs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.cegs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;margin:0;padding:10px 4px;color:var(--tx);font:inherit;cursor:pointer}.cegs .sq{width:52px;height:52px}.cegs b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.cegs .wr{font-size:12px}.cegs .rk{width:auto;font-size:12px;line-height:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -2298,7 +2300,18 @@ const quatro=(t,L)=>el("span",{class:"qt"},el("b",{},t),el("span",{class:"qtg"},
 function cegasBox(lane,go){
   const L=cegas(lane),o=el("div",{});
   const LB=L.filter(x=>x.est<40),LR=L.filter(x=>x.est>=40);
+  /* Os 5 primeiros: um grande com os perigos dele e os outros lado a lado. Tocar em um deles põe ele no destaque. */
+  const top=LB.length>1?LB.slice(0,5):[],alto=el("div",{}),pc=v=>v.toFixed(1).replace(".",",")+"%",cor=v=>v>=51?" up":v<=49?" dn":"";
+  const abrir=x=>()=>{st.champ=x.c.id;st.role=x.ri;st.tab="mat";st.q="";st.open=null;st.sort="fac";location.hash=x.c.id};
+  const destaque=n=>{const x=top[n];alto.replaceChildren(
+    el("button",{class:"hero ceg",onclick:abrir(x)},im(`${DD}/cdn/img/champion/splash/${cid(x.c.name)}_0.jpg`,()=>null),
+      el("div",{class:"cap"},el("div",{},el("small",{},(n+1)+"º às cegas"),el("h2",{},x.c.name),incomum(x.c,x.c.roles[x.ri])?el("div",{class:"mu"},"rota incomum"):null),
+        el("span",{class:"cgr"},el("span",{class:"wr"+cor(x.ex)},pc(x.ex)),x.lane!=null?el("span",{class:"mu"},"lane "+Math.round(x.lane)+"%"):null)),
+      x.cs.length?quatro("Perigos",x.cs):el("span",{class:"cgs"},"Sem counter popular")),
+    el("div",{class:"cegs"},top.map((y,i)=>i===n?null:el("button",{class:"pn","aria-label":"Ver "+y.c.name,onclick:()=>destaque(i)},el("span",{class:"rk"},(i+1)+"º"),sq(y.c.name),el("b",{},y.c.name),el("span",{class:"wr"+cor(y.ex)},pc(y.ex)))).filter(Boolean)))};
+  if(top.length){destaque(0);o.append(alto)}
   [...LB,...LR].forEach((x,i)=>{
+    if(i<top.length)return;
     const fraco=x.est>=40;
     if(fraco&&i===LB.length)o.append(el("div",{class:"lbl",style:"margin-top:14px"},"Fora do ranking: pouca amostra"));
     const row=el("button",{class:"mrow cg",style:fraco?"opacity:.6":"",onclick:()=>{st.champ=x.c.id;st.role=x.ri;st.tab="mat";st.q="";st.open=null;st.sort="fac";location.hash=x.c.id}},
@@ -2617,9 +2630,11 @@ const css=`
 .cg5 button[aria-pressed=true]{color:var(--gd2);font-weight:700}.cg5 button[aria-pressed=true] img{border:2px solid var(--gd);box-shadow:0 0 12px #c8aa6e66}
 .cx input{width:100%;box-sizing:border-box}
 .fila5{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.car{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -12px;padding:4px calc(50% - 86px) 8px}
-.sk{flex:none;width:172px;scroll-snap-align:center;padding:0;background:#070c18;border:1px solid var(--ln);border-radius:12px;overflow:hidden;color:var(--mu);font:inherit;font-size:13px;cursor:pointer}.sk img{display:block;width:100%;aspect-ratio:308/560;object-fit:contain}.sk span{display:block;padding:8px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sk[aria-pressed=true]{border-color:var(--gd2);box-shadow:0 0 0 2px var(--gd2);color:var(--gd2);font-weight:700}
+.sks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.sk{position:relative;min-width:0;padding:0;background:#070c18;border:1px solid var(--ln);border-radius:11px;overflow:hidden;color:var(--mu);font:inherit;font-size:11.5px;line-height:1.25;cursor:pointer}.sk img{display:block;width:100%;aspect-ratio:308/560;object-fit:cover}.sk>span:last-child{display:flex;align-items:center;justify-content:center;min-height:2.5em;padding:6px 4px}
+.sk[aria-pressed=true]{border-color:var(--gd2);box-shadow:0 0 0 2px var(--gd2);color:var(--gd2);font-weight:700}.sk .qc{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:conic-gradient(#d33528,#ffee59,#2da130,#2756ce,#9c68d7,#d33528);border:2px solid #fff;box-shadow:0 0 4px #000}
+.chs{position:relative;grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;text-align:center;font-size:13.5px;color:var(--gd2);background:#070c18;border:1px solid var(--gd);border-radius:11px}.chs::before{content:"";position:absolute;top:-6px;left:calc((var(--c) + .5)*100%/3 - 5px);width:10px;height:10px;background:#070c18;border:1px solid var(--gd);border-right:0;border-bottom:0;transform:rotate(45deg)}
+.chs .pv{flex:none;width:122px;height:140px}.chs .pv img{display:block;width:100%;height:100%;object-fit:contain}.chs .co{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:10px}.chs .co button{width:38px;height:38px;padding:0;border-radius:50%;border:2px solid var(--ln);cursor:pointer}.chs .co button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--gd)}
 .df{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:12px}.df>button{padding:10px 4px 8px;border-radius:12px;border:1px solid var(--ln);background:#070c18;color:var(--tx);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.df>button[aria-pressed=true]{border-color:var(--gd2);box-shadow:0 0 0 1px var(--gd2)}
 .df .ic{position:relative;display:block;width:60px;height:60px;margin:0 auto 7px}.df .ic img{width:100%;height:100%;border-radius:11px;display:block}.tecl{position:absolute;right:-7px;bottom:-5px;min-width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:linear-gradient(#e8d09a,#b8964f);color:#1a1305;font-size:13px;font-weight:800;box-shadow:0 1px 4px #000}
 .df>.tx{width:44px;height:44px;padding:0;border-radius:50%;font-size:20px;color:var(--gd2)}.fe{position:relative;display:block}.cg5 .fe .tecl{display:grid;right:-3px;bottom:0}.cg5.fts{grid-template-columns:repeat(4,1fr);gap:10px 12px}
@@ -2808,10 +2823,10 @@ function partidaView(){
   tela={no,pintar};queueMicrotask(()=>{carregar();pintar();olhar()});
   return no;
 }
-/* Campeão grande na tela quando alguém confirma, aliado ou inimigo. Não segura os toques. */
+/* Campeão grande na tela quando alguém confirma, aliado ou inimigo. Não segura os toques. No ARAM ele não quer. */
 let filaG=Promise.resolve();
 function mostrarGrandes(d){
-  if(!N.pronto)return;
+  if(!N.pronto||d.banco||d.opcoes?.length)return;
   const l=[...d.aliados.map(j=>[j,""]),...d.inimigos.map(j=>[j," ini"])].filter(([j])=>j.campeao&&d.travados.includes(j.cel));
   if(!S.vistos){S.vistos=new Set(l.map(([j])=>j.cel));return}
   for(const [j,lado] of l){
@@ -2923,9 +2938,17 @@ function ajustes(d,controle,meu){
   if(S.aba==="skin"){
     const c=N.camp[meu.campeao],arte=n=>`${DD}/cdn/img/champion/loading/${c.id}_${n}.jpg`;
     if(!c||!(d.skins||[]).length)return [abas,el("div",{class:"cx mu"},"Carregando as skins…")];
-    const car=el("div",{class:"car"},d.skins.map(s=>el("button",{class:"sk","aria-pressed":d.skin===s.id?"true":"false",disabled:!controle,onclick:()=>mandar("skin",{id:s.id})},im(arte(s.id%1000),()=>im(arte(0),()=>null)),el("span",{},s.nome))));
-    setTimeout(()=>{const a=car.querySelector("[aria-pressed=true]");if(a)car.scrollLeft=a.offsetLeft-(car.clientWidth-a.offsetWidth)/2},0);
-    return [abas,el("div",{class:"cx",style:"overflow:hidden"},car)];
+    /* O escolhido pode ser um chroma: a skin dele continua marcada. */
+    const minha=d.skins.find(s=>s.id===d.skin||(s.chromas||[]).some(x=>x.id===d.skin)),ch=minha?.chromas||[],cor=ch.find(x=>x.id===d.skin),usa=id=>()=>mandar("skin",{id});
+    const bola=(id,nome,fundo)=>el("button",{"aria-label":nome,title:nome,"aria-pressed":d.skin===id?"true":"false",disabled:!controle,style:"background:"+fundo,onclick:usa(id)});
+    const lista=d.skins.map(s=>el("button",{class:"sk","aria-pressed":s===minha?"true":"false",disabled:!controle,onclick:()=>{if(s!==minha)mandar("skin",{id:s.id})}},im(arte(s.id%1000),()=>im(arte(0),()=>null)),(s.chromas||[]).length?el("span",{class:"qc"}):null,el("span",{},s.nome)));
+    /* Logo abaixo da fileira da skin escolhida, com a seta apontando para ela: o boneco e as cores que a pessoa tem. */
+    const modelo=(cor||minha)?.img,cura=n=>(String(n).match(/\(([^()]+)\)\s*$/)||[])[1]||n;
+    if(modelo||ch.length){const n=d.skins.indexOf(minha);
+      lista.splice(Math.min(lista.length,(Math.floor(n/3)+1)*3),0,el("div",{class:"chs",style:"--c:"+n%3},
+        modelo?el("div",{class:"pv"},im("https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/"+modelo.replace(/^\/lol-game-data\/assets\//i,"").toLowerCase(),()=>null)):null,
+        ch.length?el("div",{},el("b",{},cor?cura(cor.nome):"Original"),el("div",{class:"co"},bola(minha.id,"Original","linear-gradient(135deg,#e8d09a,#8a6d35)"),ch.map(x=>bola(x.id,cura(x.nome),`linear-gradient(135deg,${x.cores[0]||"#888"} 50%,${x.cores[1]||x.cores[0]||"#888"} 50%)`)))):null))}
+    return [abas,el("div",{class:"cx sks"},lista)];
   }
   return [abas,...runasView(d,controle,meu)];
 }
