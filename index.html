@@ -2730,7 +2730,7 @@ async function olhar(){
     E.x=await pc("estado");E.erro=null;E.entrar=false;E.quando=Date.now();E.resta=E.x.draft?.resta??null;
     if(!["Matchmaking","ReadyCheck","ChampSelect"].includes(E.x.fase))espera=noDraft()?2500:5000;
     const v=E.x.draft?.vez,k=E.x.fase==="ReadyCheck"&&E.x.pronta?.resposta==="None"?"pronta":v?"vez"+v.id:"";
-    if(k&&k!==avisado){chamar();if(!noDraft())aviso(k==="pronta"?"Partida encontrada! Abra a aba Partida.":"Sua vez na seleção! Abra a aba Partida.")}
+    if(k&&k!==avisado){chamar();if(!noDraft())aviso(k==="pronta"?"Partida encontrada! Abra a aba Controle.":"Sua vez na seleção! Abra a aba Controle.")}
     avisado=k;
     if(antes&&antes!==E.x.fase&&["WaitingForStats","PreEndOfGame","EndOfGame"].includes(E.x.fase))P.buscarAte=Date.now()+180000;
     antes=E.x.fase;
@@ -3021,7 +3021,7 @@ const topoG=topBar,renderG=render;
 topBar=function(cur){
   const n=topoG(cur),ic=p=>{const s=el("span",{"aria-hidden":"true"});s.innerHTML='<svg viewBox="0 0 24 24">'+p+"</svg>";return s};
   n.classList.add("seis");
-  [["partida","Partida",'<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2M10 9l2 2 3-3.500"/>'],["perfil","Meu perfil",'<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.500 4-7 8-7s7.400 2.500 8 7"/>']]
+  [["partida","Controle",'<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2M10 9l2 2 3-3.500"/>'],["perfil","Meu perfil",'<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.500 4-7 8-7s7.400 2.500 8 7"/>']]
     .forEach(([k,t,p])=>n.append(el("button",{"aria-pressed":cur===k?"true":"false",onclick:()=>{location.hash=k}},ic(p),t)));
   return n;
 };
