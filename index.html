@@ -2374,17 +2374,16 @@ const perigosQ=P=>el("span",{class:"lin"},el("b",{},"Perigos"),["ally","adc","su
 function cegasBox(lane,go){
   const L=cegas(lane).filter(x=>daRota(x.c,x.c.roles[x.ri])),o=el("div",{});
   const LB=L.filter(x=>x.est<40),LR=L.filter(x=>x.est>=40);
-  /* O primeiro vai na foto grande e os outros em quadradinhos. Tocar em um deles põe ele na foto. */
+  /* O primeiro vai na foto grande e os outros em quadradinhos. O primeiro fica fixo: tocar em qualquer um abre a página do campeão. */
   const top=LB.length?LB:L,resto=LB.length?LR:[],alto=el("div",{}),pc=v=>v.toFixed(1).replace(".",",")+"%",cor=v=>v>=51?" up":v<=49?" dn":"";
   const qd=(y,pos,abre,fraco)=>quadradinho({pos,n:y.c.name,wr:y.ex,txt:pc(y.ex),abre,fraco,sub:[incomum(y.c,y.c.roles[y.ri])?"incomum":null],baixo:y.P?perigosQ(y.P):y.cs.length?quatro("Perigos",y.cs):null});
-  const abrir=x=>()=>{st.champ=x.c.id;st.role=x.ri;st.tab="mat";st.q="";st.open=null;st.sort="fac";location.hash=x.c.id};
-  const destaque=n=>{const x=top[n];alto.replaceChildren(
+  const abrir=x=>()=>{st.champ=x.c.id;st.role=x.ri;st.tab="meta";st.q="";st.open=null;st.sort="fac";location.hash=x.c.id};
+  if(top.length){const x=top[0];alto.append(
     el("button",{class:"hero ceg",onclick:abrir(x)},im(`${DD}/cdn/img/champion/splash/${cid(x.c.name)}_0.jpg`,()=>null),
-      el("div",{class:"cap"},el("div",{},el("small",{},(n+1)+"º às cegas"),el("h2",{},x.c.name),incomum(x.c,x.c.roles[x.ri])?el("div",{class:"mu"},"rota incomum"):null),
+      el("div",{class:"cap"},el("div",{},el("small",{},"1º às cegas"),el("h2",{},x.c.name),incomum(x.c,x.c.roles[x.ri])?el("div",{class:"mu"},"rota incomum"):null),
         el("span",{class:"cgr"},el("span",{class:"wr"+cor(x.ex)},pc(x.ex)),x.lane!=null?el("span",{class:"mu"},"lane "+Math.round(x.lane)+"%"):null)),
       x.P?perigos3(x.P,lane):x.cs.length?quatro("Perigos",x.cs):el("span",{class:"cgs"},"Sem counter popular")),
-    top.length>1?el("div",{class:"cegs"},top.map((y,i)=>i===n?null:qd(y,(i+1)+"º",()=>{destaque(i);alto.firstChild.scrollIntoView({block:"nearest",behavior:"smooth"})})).filter(Boolean)):"")};
-  if(top.length){destaque(0);o.append(alto)}
+    top.length>1?el("div",{class:"cegs"},top.slice(1).map((y,i)=>qd(y,(i+2)+"º",abrir(y)))):"");o.append(alto)}
   if(resto.length)o.append(el("div",{class:"lbl",style:"margin-top:14px"},"Fora do ranking: pouca amostra"),el("div",{class:"cegs"},resto.map(y=>qd(y,"–",abrir(y),1))));
   return o;
 }
