@@ -2680,8 +2680,14 @@ const css=`
 .tempo{font-size:38px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--gd2)}
 .dtopo{display:flex;align-items:center;justify-content:space-between;gap:10px}.dtopo h2{margin:0;font-size:19px}
 /* Os dois times de cima para baixo, como no cliente: aliados na esquerda, inimigos na direita e espelhados. */
-.somx .dois button,.somx .tq button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:6px;border-radius:11px;border:1px solid var(--ln);background:#070c18;color:var(--tx);font:inherit;font-size:14px;font-weight:600;cursor:pointer}.somx button[aria-pressed=true]{border-color:var(--gd2);color:var(--gd2);box-shadow:0 0 0 1px var(--gd2)}
+.somx .tq button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:6px;border-radius:11px;border:1px solid var(--ln);background:#070c18;color:var(--tx);font:inherit;font-size:14px;font-weight:600;cursor:pointer}.somx button[aria-pressed=true]{border-color:var(--gd2);color:var(--gd2);box-shadow:0 0 0 1px var(--gd2)}
 .somx .tq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}.somx .tq .todo{grid-column:1/-1}.somx .lbl{margin-top:14px;text-align:center}.somx input[type=range]{display:block;width:100%;height:34px;margin:4px 0 8px;padding:0;border:0;background:none;box-shadow:none;accent-color:#c8aa6e}
+/* Configurações: botão no topo e uma linha por opção, com a chave na direita. */
+header{position:relative}.eng{position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--ln);border-radius:12px;background:var(--pn);color:var(--gd2);cursor:pointer}.eng svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}.eng[aria-pressed=true]{border-color:var(--gd);background:linear-gradient(#24365f,#152444);box-shadow:0 0 12px #c8aa6e33}
+.cfg h2{font-size:19px;text-align:center;margin:0 0 4px}.cfg .tq:last-child{margin-bottom:0}.cfg input:last-child{margin-bottom:-6px}
+.chv{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:6px 0;border:0;border-top:1px solid var(--ln);background:none;color:var(--tx);font:inherit;font-size:15px;text-align:left;cursor:pointer}h2+.chv{border-top:0}.chv i{position:relative;flex:none;width:48px;height:28px;border-radius:99px;background:#070c18;border:1px solid var(--ln);box-sizing:border-box;transition:background .15s}.chv i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mu);transition:transform .15s}.chv[aria-checked=true] i{background:#8d7237;border-color:var(--gd2)}.chv[aria-checked=true] i::after{transform:translateX(20px);background:#fff}
+/* Carregamento da partida. */
+.carr{height:14px;margin:16px 0 10px;border:1px solid var(--gd);border-radius:99px;background:#070c18;overflow:hidden}.carr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8d7237,#f0d9a0);transition:width .3s linear}
 .isom{display:block;width:22px;height:22px}.isom svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .dtopo .dir{display:flex;align-items:center;gap:12px}.mudo{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--gd);background:var(--pn2);color:var(--gd2);cursor:pointer}.mudo.off{border-color:var(--ln);color:var(--mu)}
 .tcab{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:34px;margin-bottom:8px;font-size:14px;font-weight:700;color:#5fd39a}.tcab>:last-child{grid-column:3;text-align:right;color:#ff7385}.tcab.um{grid-template-columns:1fr auto}.tcab.um>:last-child{grid-column:auto}.tcab.um>:first-child{text-align:left;color:#5fd39a}
@@ -2695,11 +2701,15 @@ const css=`
 .cs .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.2}.cs b,.cs small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cs b{font-size:13.5px}.cs small{font-size:11px;color:var(--mu)}
 .cs.pego{border-color:#2fd98a;background:linear-gradient(90deg,#0b5c39,#07251c);box-shadow:0 0 12px 1px #2fd98a80}.cs.pego .ro{box-shadow:0 0 0 2px #2fd98a}
 .ini .cs.pego{border-color:#ff3b57;background:linear-gradient(270deg,#7a1424,#2a0a12);box-shadow:0 0 12px 1px #ff3b5780}.ini .cs.pego .ro{box-shadow:0 0 0 2px #ff3b57}.cs.pego small{color:#ffffffb8}
-.cs.eu{border:2px solid var(--gd2)!important}.cs.eu b{color:var(--gd2)}.cs.pensa .ft{opacity:.45}
+.cs.pensa .ft{opacity:.45}
 .cs.bane{border-color:var(--gd)}.cs.bane small{color:var(--gd2)}
 /* Quem está escolhendo agora: maior, dourado e pulsando. Cresce por cima, sem empurrar os outros. */
 .cs.vez{z-index:2;border:2px solid var(--gd2);background:linear-gradient(90deg,#6b5320,#1c1709);transform:scale(1.06);animation:vez .9s ease-in-out infinite alternate}.ini .cs.vez{background:linear-gradient(270deg,#6b5320,#1c1709)}
 .cs.vez .ro{width:46px;height:46px;box-shadow:0 0 0 2px var(--gd2)}.cs.vez b{font-size:14.5px;color:#fff}.cs.vez small{color:var(--gd2);font-weight:700}@keyframes vez{from{box-shadow:0 0 8px 1px #f0d9a077}to{box-shadow:0 0 22px 5px #f0d9a0dd}}
+/* Você: o único quadro claro da seleção, com a etiqueta na borda, em qualquer momento (banindo, escolhendo ou já confirmado). */
+.cs.eu{z-index:3;border:2px solid #fff;background:linear-gradient(180deg,#ffe9b0,#cfa550);color:#1a1305}.cs.eu b,.cs.eu.vez b{color:#1a1305;font-size:15px;font-weight:800}.cs.eu small,.cs.eu.vez small,.cs.eu.bane small{color:#4a3610;font-weight:700}.cs.eu .ro{box-shadow:0 0 0 2px #1a1305}.cs.eu:not(.vez):not(.pego){box-shadow:0 0 14px 2px #f0d9a099}
+.cs.eu.pego{border-color:#2fd98a;box-shadow:0 0 16px 4px #2fd98acc}.cs.eu.pego .ro{box-shadow:0 0 0 2px #0b5c39}
+.cs .vc{position:absolute;top:-8px;right:9px;padding:1px 8px 2px;border-radius:99px;background:#fff;color:#1a1305;font-size:10.5px;font-weight:800;line-height:1.25;letter-spacing:.3px;box-shadow:0 1px 4px #000a}
 /* Adversário marcado: contorno branco e a etiqueta no lugar da linha de baixo. */
 .ini .cs.marc{border:2px solid #fff;box-shadow:0 0 16px 3px #ff3b57}.cs .fx{align-self:flex-end;padding:1px 8px 2px;border-radius:99px;background:#fff;color:#a3142b;font-size:10.5px;font-weight:700;line-height:1.25}
 .ordl{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:10px 0 12px;padding:4px;border:1px solid var(--ln);border-radius:12px;background:#0b1326}.ordl button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px;padding:4px 6px;border:0;border-radius:9px;background:none;color:var(--mu);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
@@ -2864,15 +2874,19 @@ const noDraft=()=>location.hash==="#partida";
 /* Os sons e as falas são os do próprio cliente do LoL. Sem internet para eles, toca o bipe. */
 const CDS="https://raw.communitydragon.org/latest/plugins/",CSS_=CDS+"rcp-fe-lol-champ-select/global/default/sounds/sfx-cs-";
 const SLOL={pronta:CDS+"rcp-be-lol-game-data/global/default/content/src/leagueclient/gamemodeassets/classic_sru/sound/sfx-readycheck-sr-portal.ogg",pick:CSS_+"draft-notif-yourpick.ogg",ban:CSS_+"draft-notif-yourban.ogg",troca:CSS_+"notif-swaprequest-rcvd.ogg"};
-const falaDe=n=>CDS+"rcp-be-lol-game-data/global/pt_br/v1/champion-choose-vo/"+n+".ogg";
+const falaDe=(n,ban)=>CDS+"rcp-be-lol-game-data/global/pt_br/v1/champion-"+(ban?"ban":"choose")+"-vo/"+n+".ogg";
 /* Toques feitos na hora: [nota em Hz, começo, duração]. */
 const TOQUES={lol:{nome:"LoL"},sino:{nome:"Sino",onda:"sine",n:[[1047,0,.9],[1568,.16,.9],[2093,.32,1.2]]},jogo:{nome:"Fliperama",onda:"square",n:[[523,0,.09],[659,.1,.09],[784,.2,.09],[1047,.3,.25]]},bipe:{nome:"Bipe",onda:"sine",n:[[880,0,.15],[880,.25,.15]]}};
 /* Música de fundo: as do cliente do LoL. g iguala o volume delas; as sem nome só entram no "Acompanha o jogo". */
 const GMA=CDS+"rcp-be-lol-game-data/global/default/content/src/leagueclient/gamemodeassets/";
 const MUSICAS={auto:{nome:"Acompanha o jogo"},rift:{nome:"Summoner's Rift",u:GMA+"classic_sru/sound/music-inqueue-loop-summonersrift.ogg",g:4.5},abismo:{nome:"Howling Abyss",u:GMA+"aram/sound/music-inqueue-loop-howlingabyss.ogg",g:5},arena:{nome:"Arena",u:GMA+"cherry/sound/music-inqueue-loop-cherry.ogg",g:4},
   ban:{u:CDS+"rcp-fe-lol-champ-select/global/default/sounds/music-cs-draft-ban-base-layer-01.ogg",g:1.1},pick:{u:CDS+"rcp-fe-lol-champ-select/global/default/sounds/music-cs-draft-pick-base-layer-01.ogg",g:1},aramcs:{u:GMA+"aram/sound/music-cs-allrandom-howlingabyss.ogg",g:1.8}};
-const SOM={mudo:false,vol:.8,tema:"lol",falas:true,fora:true,musica:true,mtema:"auto",mvol:.5},AU={c:null,g:null,buf:new Map(),aviso:null,fala:null,na:0,nf:0,ev:"",aberto:false,vig:0,mg:null,mus:null,mk:null,nm:0,mb:{},mpos:{},mfalha:0};
+const SOM={mudo:false,vol:.8,tema:"lol",falas:true,fora:true,musica:true,mtema:"auto",mvol:.5},AU={c:null,g:null,buf:new Map(),aviso:null,fala:null,na:0,nf:0,ev:"",vig:0,mg:null,mus:null,mk:null,nm:0,mb:{},mpos:{},mfalha:0};
 try{const g=JSON.parse(localStorage.getItem("guialol-som"))||{};if(typeof g.mudo==="boolean")SOM.mudo=g.mudo;if(typeof g.falas==="boolean")SOM.falas=g.falas;if(typeof g.fora==="boolean")SOM.fora=g.fora;if(typeof g.musica==="boolean")SOM.musica=g.musica;if(MUSICAS[g.mtema])SOM.mtema=g.mtema;if(g.mvol>=0&&g.mvol<=1)SOM.mvol=g.mvol;if(g.vol>=0&&g.vol<=1)SOM.vol=g.vol;if(TOQUES[g.tema])SOM.tema=g.tema}catch(e){}
+/* Outras opções da tela de configurações. */
+const CONF={rota:"",abre:"",ir:false,grande:true,vibra:true},ABRE={"":"Campeões",contra:"Matchups",cegas:"Às cegas",ban:"Banimentos",partida:"Controle",perfil:"Meu perfil"};
+try{const g=JSON.parse(localStorage.getItem("guialol-conf"))||{};for(const k of ["ir","grande","vibra"])if(typeof g[k]==="boolean")CONF[k]=g[k];if(["top","mid","bot","sup"].includes(g.rota))CONF.rota=g.rota;if(Object.hasOwn(ABRE,g.abre))CONF.abre=g.abre}catch(e){}
+function mudarConf(x){Object.assign(CONF,x);try{localStorage.setItem("guialol-conf",JSON.stringify(CONF))}catch(e){}desenhar()}
 /* Aviso com o aplicativo fora da tela: quem faz é o Android (Vigia.java). Só existe no APK de 27/12/2026 em diante. */
 const temVigia=()=>typeof window.Ponte?.vigiar==="function";
 function vigiar(x){if(temVigia())try{Ponte.vigiar(JSON.stringify({ligado:SOM.fora,mudo:SOM.mudo,tema:SOM.tema,vol:SOM.vol,...x}))}catch(e){}}
@@ -2920,41 +2934,69 @@ async function tocarAviso(ev){
   let b=null;if(SOM.tema==="lol")try{b=await baixarSom(SLOL[ev])}catch(e){}
   if(n===AU.na)soar("aviso",c,b?tocarArq(c,b):tocarNotas(c,TOQUES[SOM.tema].n?TOQUES[SOM.tema]:TOQUES.bipe));
 }
-async function tocarFala(num){
+async function tocarFala(num,ban){
   calar("fala");if(SOM.mudo||!SOM.falas)return;const n=AU.nf;
-  try{const c=await audioPronto();if(!c||n!==AU.nf)return;const b=await baixarSom(falaDe(num));if(n===AU.nf)soar("fala",c,tocarArq(c,b))}catch(e){}
+  try{const c=await audioPronto();if(!c||n!==AU.nf)return;const b=await baixarSom(falaDe(num,ban));if(n===AU.nf)soar("fala",c,tocarArq(c,b))}catch(e){}
 }
 const adiantarSons=()=>{if(!SOM.mudo&&SOM.tema==="lol")Object.values(SLOL).forEach(u=>baixarSom(u).catch(()=>{}))};
 const icSom=()=>{const s=el("span",{class:"isom","aria-hidden":"true"});s.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/>'+(SOM.mudo?'<path d="M16 9.500l5 5M21 9.500l-5 5"/>':'<path d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>')+"</svg>";return s};
 const trocaMudo=()=>{mudarSom({mudo:!SOM.mudo});if(!SOM.mudo){tocarAviso("troca");adiantarSons()}desenhar()};
 const botaoMudo=()=>el("button",{class:"mudo"+(SOM.mudo?" off":""),"aria-label":SOM.mudo?"Ligar o som":"Desligar o som",onclick:trocaMudo},icSom());
-function painelSom(){
-  const o=[el("div",{class:"dois"},el("button",{"aria-pressed":SOM.mudo?"false":"true",onclick:trocaMudo},icSom(),SOM.mudo?"Sem som":"Som ligado"),el("button",{"aria-expanded":AU.aberto?"true":"false",onclick:()=>{AU.aberto=!AU.aberto;desenhar()}},"Trocar som"))];
-  if(AU.aberto){
-    const vol=el("input",{type:"range",min:"0",max:"100",step:"5",value:String(Math.round(SOM.vol*100)),"aria-label":"Volume",oninput:()=>mudarSom({vol:vol.value/100}),onchange:()=>tocarAviso("pick")});
-    const mvol=el("input",{type:"range",min:"0",max:"100",step:"5",value:String(Math.round(SOM.mvol*100)),"aria-label":"Volume da música",oninput:()=>mudarSom({mvol:mvol.value/100})});
-    o.push(lbl("Toque"),el("div",{class:"tq"},Object.entries(TOQUES).map(([k,x])=>el("button",{"aria-pressed":SOM.tema===k?"true":"false",onclick:()=>{mudarSom({tema:k,mudo:false});tocarAviso("pick");adiantarSons();desenhar()}},x.nome))),
-      lbl("Volume dos avisos"),vol,lbl("Música de fundo"),el("div",{class:"tq"},Object.entries(MUSICAS).filter(([,x])=>x.nome).map(([k,x])=>el("button",{"aria-pressed":SOM.musica&&SOM.mtema===k?"true":"false",onclick:()=>{AU.mfalha=0;mudarSom({musica:true,mtema:k,mudo:false});desenhar()}},x.nome)),el("button",{class:"todo","aria-pressed":SOM.musica?"false":"true",onclick:()=>{mudarSom({musica:false});desenhar()}},"Sem música")),
-      ...(SOM.musica?[lbl("Volume da música"),mvol]:[]),lbl("Quando alguém confirma"),el("div",{class:"tq",style:"margin-bottom:0"},el("button",{class:"todo","aria-pressed":SOM.falas?"true":"false",onclick:()=>{mudarSom({falas:!SOM.falas});if(SOM.falas)tocarFala(910);desenhar()}},SOM.falas?"Fala do campeão: ligada":"Fala do campeão: desligada")));
-    if(temVigia()){const pode=podeAvisar();o.push(lbl("Com o aplicativo fechado"),el("div",{class:"tq",style:"margin-bottom:0"},el("button",{class:"todo","aria-pressed":SOM.fora&&pode?"true":"false",onclick:()=>{AU.vig=2;if(SOM.fora&&!pode)vigiar({pedir:true,ajustes:true});else{mudarSom({fora:!SOM.fora});if(SOM.fora&&!pode)vigiar({pedir:true,ajustes:true})}desenhar()}},!SOM.fora?"Notificação: desligada":pode?"Notificação: ligada":"Permitir notificação")))}
-  }
-  return el("div",{class:"cx somx"},o);
+const chave=(txt,on,f)=>el("button",{class:"chv",role:"switch","aria-checked":on?"true":"false",onclick:f},el("span",{},txt),el("i",{"aria-hidden":"true"}));
+const tiras=(l,cur,f,extra)=>el("div",{class:"tq"+(extra||"")},l.map(([k,n])=>el("button",{"aria-pressed":cur===k?"true":"false",onclick:()=>f(k)},n)));
+const faixa=(nome,v,f,solta)=>{const r=el("input",{type:"range",min:"0",max:"100",step:"5",value:String(Math.round(v*100)),"aria-label":nome,oninput:()=>f(r.value/100),onchange:()=>solta&&solta()});return r};
+function configView(){
+  const corpo=el("div",{class:"cfg"}),veio=st.veio,topo=topBar("config"),no=el("div",{},topo,corpo);st.veio=veio;
+  const pintar=()=>trecho(corpo,[SOM.mudo,SOM.tema,SOM.falas,SOM.fora,SOM.musica,SOM.mtema,CONF,temVigia()&&podeAvisar()],()=>{
+    const cx=(tit,...k)=>el("div",{class:"cx somx"},el("h2",{},tit),...k.flat(Infinity).filter(Boolean)),muda=x=>()=>{mudarSom(x);desenhar()},pode=temVigia()&&podeAvisar();
+    return [
+      cx("Som",chave("Som do aplicativo",!SOM.mudo,trocaMudo),
+        SOM.mudo?null:[chave("Fala do campeão ao escolher e banir",SOM.falas,()=>{mudarSom({falas:!SOM.falas});if(SOM.falas)tocarFala(910);desenhar()}),
+        lbl("Toque dos avisos"),tiras(Object.entries(TOQUES).map(([k,x])=>[k,x.nome]),SOM.tema,k=>{mudarSom({tema:k});tocarAviso("pick");adiantarSons();desenhar()}),
+        lbl("Volume dos avisos"),faixa("Volume dos avisos",SOM.vol,v=>mudarSom({vol:v}),()=>tocarAviso("pick"))]),
+      SOM.mudo?null:cx("Música de fundo",chave("Tocar música",SOM.musica,()=>{AU.mfalha=0;muda({musica:!SOM.musica})()}),
+        SOM.musica?[tiras(Object.entries(MUSICAS).filter(([,x])=>x.nome).map(([k,x])=>[k,x.nome]),SOM.mtema,k=>{AU.mfalha=0;mudarSom({mtema:k});desenhar()}),
+        lbl("Volume da música"),faixa("Volume da música",SOM.mvol,v=>mudarSom({mvol:v}))]:null),
+      cx("Avisos do Controle",temVigia()?chave("Avisar com o aplicativo fechado",SOM.fora&&pode,()=>{AU.vig=2;if(SOM.fora&&pode)mudarSom({fora:false});else{if(!SOM.fora)mudarSom({fora:true});if(!pode)vigiar({pedir:true,ajustes:true})}desenhar()}):null,
+        chave("Vibrar com o aplicativo aberto",CONF.vibra,()=>{mudarConf({vibra:!CONF.vibra});vibrar()}),
+        chave("Abrir o Controle ao achar partida",CONF.ir,()=>mudarConf({ir:!CONF.ir})),
+        chave("Foto grande ao confirmar",CONF.grande,()=>mudarConf({grande:!CONF.grande}))),
+      cx("Guia",lbl("Minha rota"),tiras([["top","Top"],["mid","Mid"],["bot","Bot"],["sup","Suporte"]],CONF.rota,k=>{const r=CONF.rota===k?"":k;st.hl=r||null;if(r)rotaDoGuia(r);mudarConf({rota:r})}),
+        lbl("Abrir o aplicativo em"),tiras(Object.entries(ABRE),CONF.abre,k=>mudarConf({abre:k})))];
+  });
+  tela={no,pintar};queueMicrotask(()=>{pintar();olhar()});
+  return no;
 }
-function chamar(ev){try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}tocarAviso(ev)}
+/* A rota marcada vale para a lista de campeões, Matchups, Às cegas e Bans. */
+function rotaDoGuia(r){st.hl=r;if(st.pk.lane!==r)Object.assign(st.pk,{lane:r,enemy:null,mais:[],add:false,q:""})}
+const vibrar=()=>{try{CONF.vibra&&navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}};
+function chamar(ev){vibrar();tocarAviso(ev)}
+/* Fala do campeão que você baniu, pelo celular ou pelo PC. meuBan vem do programa do PC; na versão anterior dele, vale o que estava marcado quando a vez acabou. */
+let meuBan=null;
+function falarBan(x){
+  const d=x.fase==="ChampSelect"?x.draft:null,v=d?.vez?.tipo==="ban"?d.vez:null,a=meuBan;
+  if(v&&v.campeao&&!SOM.mudo&&SOM.falas)baixarSom(falaDe(v.campeao,true)).catch(()=>{});
+  meuBan=v?{id:v.id,n:v.campeao}:null;
+  if(!d||!a||v&&v.id===a.id||!noDraft())return;
+  const n=d.meuBan!==undefined?d.meuBan:d.bansAliados.includes(a.n)?a.n:0;
+  if(n)tocarFala(n,true);
+}
 let olhando=false;
 async function olhar(){
   if(olhando||document.hidden)return;olhando=true;clearTimeout(laco);
   let espera=noDraft()?1000:2500;
   try{
-    E.x=await pc("estado");E.erro=null;E.entrar=false;acertarTempo(E.x.draft);
+    E.x=await pc("estado");E.erro=null;E.entrar=false;acertarTempo(E.x.draft);acertarCarga(E.x);falarBan(E.x);
     /* Com o LoL aberto, deixa o vigia pronto. A permissão só é pedida dentro do Controle. */
     const kv=noDraft()?2:1;if(E.x.aberto&&AU.vig<kv){AU.vig=kv;vigiar({pedir:kv===2&&SOM.fora})}
-    if(!["Matchmaking","ReadyCheck","ChampSelect"].includes(E.x.fase))espera=noDraft()?2500:5000;
+    if(!["Matchmaking","ReadyCheck","ChampSelect"].includes(E.x.fase))espera=!noDraft()?5000:E.carga?1000:2500;
     /* A vez manda: um pedido de troca parado na tela não pode esconder a hora de escolher. */
     const v=E.x.draft?.vez,pe=(E.x.draft?.trocas||[]).find(t=>t.estado==="RECEIVED"),pr=E.x.fase==="ReadyCheck"&&E.x.pronta?.resposta==="None",kz=pr?"pronta":v?"vez"+v.id:"",kt=pe?"troca"+pe.tipo+pe.id:"";
     if(AU.ev==="pronta"&&!pr)calar("aviso");
     const nz=kz&&kz!==avisado.vez,nt=kt&&kt!==avisado.troca;avisado={vez:kz,troca:kt};
     if(nz||nt){chamar(!nz?"troca":pr?"pronta":v.tipo==="ban"?"ban":"pick");if(!noDraft())aviso((!nz?"Um aliado quer trocar com você!":pr?"Partida encontrada!":"Sua vez na seleção!")+" Abra a aba Controle.")}
+    /* Só troca de aba na hora em que a partida aparece: depois dá para sair do Controle à vontade. */
+    if(CONF.ir&&!noDraft()&&antes&&(E.x.fase==="ReadyCheck"&&antes!=="ReadyCheck"||E.x.fase==="ChampSelect"&&!["ReadyCheck","ChampSelect"].includes(antes)))location.hash="partida";
     if(antes&&antes!==E.x.fase&&["WaitingForStats","PreEndOfGame","EndOfGame"].includes(E.x.fase))P.buscarAte=Date.now()+180000;
     antes=E.x.fase;
   }catch(e){if(AU.ev==="pronta")calar("aviso");E.x=null;E.erro=e;E.entrar=e.cod===401;espera=E.entrar?0:8000}
@@ -2981,15 +3023,14 @@ function entrar(){
 }
 
 /* ================= PARTIDA ================= */
-const S={sel:0,pre:0,q:"",aba:"runas",tecla:0,vez:null,menu:null,vistos:null,rn:null,rk:"",mexeu:false,adv:{},cego:false,advR:null};
+const S={sel:0,pre:0,q:"",aba:"runas",tecla:0,vez:null,menu:null,vistos:null,rn:null,rk:"",mexeu:false,adv:{},casa:{},cego:false,advR:null};
 /* Tocar fora do quadro fecha as opções de troca. */
 document.addEventListener("click",e=>{if(S.menu!=null&&!e.target.closest?.(".cs")){S.menu=null;desenhar()}});
 function partidaView(){
-  const cab=el("div"),som=el("div"),times=el("div"),troca=el("div"),banco=el("div"),acao=el("div"),no=el("div",{},topBar("partida"),cab,som,troca,times,banco,acao);
+  const cab=el("div"),times=el("div"),troca=el("div"),banco=el("div"),acao=el("div"),no=el("div",{},topBar("partida"),cab,troca,times,banco,acao);
   const pintar=()=>{
     const x=E.x,d=x&&x.fase==="ChampSelect"?x.draft:null;
-    if(!d){[times,troca,banco,acao].forEach(n=>trecho(n,0,()=>[]));Object.assign(S,{vez:null,runa:null,pre:0,sel:0,menu:null,vistos:null,rn:null,rk:"",mexeu:false,adv:{},cego:false,advR:null});pintarFora(cab,x);trecho(som,E.entrar?0:["s",SOM.mudo,SOM.tema,SOM.falas,SOM.fora,SOM.musica,SOM.mtema,temVigia()&&podeAvisar(),AU.aberto],()=>E.entrar?[]:painelSom());return}
-    trecho(som,0,()=>[]);
+    if(!d){[times,troca,banco,acao].forEach(n=>trecho(n,0,()=>[]));Object.assign(S,{vez:null,runa:null,pre:0,sel:0,menu:null,vistos:null,rn:null,rk:"",mexeu:false,adv:{},casa:{},cego:false,advR:null});pintarFora(cab,x);return}
     d.trocas=d.trocas||[]; /* programa do PC ainda na versão anterior */
     const c=x.controle,meu=(d.aliados.find(j=>j.eu)||{}),cartas=d.vez&&d.opcoes?.length,pega=!cartas&&(d.vez||d.intencao!=null),ban=d.vez?.tipo==="ban";
     /* A busca e o campeão marcado antes da vez continuam ali quando a vez chega. */
@@ -2998,7 +3039,7 @@ function partidaView(){
     const tit=d.vez?(ban?"Banir":"Escolher"):d.planejando?"Mostre o que quer jogar":d.escolhido?"Runas, feitiços e skin":"Aguarde sua vez";
     trecho(cab,["d",tit,d.nomeFila,SOM.mudo],()=>el("div",{class:"cx dtopo"},el("div",{},el("h2",{},tit),d.nomeFila?el("div",{class:"mu"},d.nomeFila):null),el("div",{class:"dir"},botaoMudo(),el("span",{class:"tempo"}))));
     relogio();mostrarGrandes(d);conferirAdv(d);
-    trecho(times,[d.trocas,S.menu,c,d.aliados,d.inimigos,d.abertas,d.travados,d.bansAliados,d.bansInimigos,!!d.banco,d.escolhido,S.adv,N.pronto],()=>quadro(d,c));
+    trecho(times,[d.trocas,S.menu,c,d.aliados,d.inimigos,d.abertas,d.travados,d.bansAliados,d.bansInimigos,!!d.banco,d.escolhido,S.adv,S.casa,N.pronto],()=>quadro(d,c));
     trecho(troca,[d.trocas,d.aliados,c,N.pronto],()=>trocas(d,c,meu));
     if(d.banco&&d.escolhido)trecho(banco,["b",d.banco,d.sorteios,meu.campeao,c,N.pronto],()=>doBanco(d,c,meu));else trecho(banco,0,()=>[]);
     if(cartas)return trecho(acao,["o",d.opcoes,S.sel,d.vez.id,c,N.pronto],()=>opcoes(d,c));
@@ -3023,7 +3064,7 @@ function mostrarGrandes(d){
     if(S.vistos.has(j.cel))continue;S.vistos.add(j.cel);
     const c=N.camp[j.campeao];if(!c)continue;
     const g=im(`${DD}/cdn/img/champion/splash/${c.id}_0.jpg`,()=>null);g.loading="eager";if(!SOM.mudo&&SOM.falas)baixarSom(falaDe(j.campeao)).catch(()=>{});
-    filaG=filaG.then(()=>new Promise(r=>{if(!noDraft()||document.hidden)return r();tocarFala(j.campeao);const n=el("div",{class:"grande"+lado+(E.x?.draft?.vez?" topo":""),"aria-hidden":"true"},g,el("b",{},c.nome));document.body.append(n);setTimeout(()=>{n.remove();r()},2100)}));
+    filaG=filaG.then(()=>new Promise(r=>{if(!noDraft()||document.hidden)return r();tocarFala(j.campeao);if(!CONF.grande)return setTimeout(r,2100);const n=el("div",{class:"grande"+lado+(E.x?.draft?.vez?" topo":""),"aria-hidden":"true"},g,el("b",{},c.nome));document.body.append(n);setTimeout(()=>{n.remove();r()},2100)}));
   }
 }
 /* Trocas com aliado: quem pediu aparece na hora; o resto fica no menu. */
@@ -3046,23 +3087,43 @@ function acertarTempo(d){
   E.fk=k;
 }
 function relogio(){const t=tela?.no.querySelector(".dtopo .tempo");if(t)t.textContent=E.fim==null?"":String(Math.max(0,Math.ceil((E.fim-Date.now())/1000)))}
-setInterval(()=>{if(noDraft()&&!document.hidden)relogio()},250);
+/* Carregamento: as etapas vêm do registro do LoL. O tamanho da barra é pelo tempo que costuma levar, e só enche quando a partida começa. */
+const EMJOGO=["GameStart","InProgress","Reconnect"];
+function acertarCarga(x){
+  const c=EMJOGO.includes(x.fase)?x.carga:null;
+  if(!c){E.carga=null;return}
+  if(c.etapa==="comecou"){if(E.carga&&!E.carga.fim)E.carga={...E.carga,etapa:"comecou",fim:Date.now()+4000};else if(E.carga&&Date.now()>E.carga.fim)E.carga=null;return}
+  const de=c.t==null?null:Date.now()-c.t*1000,a=E.carga&&!E.carga.fim?E.carga:null;
+  E.carga={etapa:c.etapa,normal:c.normal||50,de:a&&a.de!=null&&de!=null&&Math.abs(a.de-de)<1500?a.de:de,p:a?a.p:0};
+}
+function barra(){
+  const n=tela?.no.querySelector(".carr"),c=E.carga;if(!n||!c)return;
+  const s=c.de==null?0:Math.max(0,(Date.now()-c.de)/1000),q=s/c.normal;
+  if(!c.fim)c.p=Math.max(c.p,2,q<1?85*q:85+12*(1-Math.exp(1-q)));
+  n.firstChild.style.width=(c.fim?100:c.p).toFixed(1)+"%";
+  const t=tela.no.querySelector(".cseg");if(t&&!c.fim)t.textContent=relog(Math.floor(s));
+}
+setInterval(()=>{if(noDraft()&&!document.hidden){relogio();barra()}},250);
 
 function pintarFora(cab,x){
   if(E.entrar)return trecho(cab,"pin",entrar);
   if(!x)return trecho(cab,["erro",E.erro?.message],()=>el("div",{class:"cx meio"},E.erro?E.erro.message:"Procurando o PC…"));
   const c=x.controle,bt=(t,n,cl)=>el("button",{class:"acao "+(cl||""),disabled:!c,onclick:()=>mandar(n)},t);
-  const chave=[x.aberto,x.fase,c,x.pronta?.resposta,x.sala,x.fase==="Matchmaking"&&Math.floor((x.busca?.tempo||0))];
+  const chave=[x.aberto,x.fase,c,x.pronta?.resposta,x.sala,x.fase==="Matchmaking"&&Math.floor((x.busca?.tempo||0)),E.carga?.etapa];
   trecho(cab,chave,()=>{
     const cx=(...k)=>el("div",{class:"cx meio"},k);
     if(!x.aberto)return cx("O LoL está fechado no PC.");
     if(x.fase==="ReadyCheck")return x.pronta?.resposta==="None"?cx(el("h2",{},"Partida encontrada"),bt("Aceitar","aceitar"),bt("Recusar","recusar","fraca")):cx(el("h2",{},x.pronta?.resposta==="Accepted"?"Aceita. Esperando os outros…":"Recusada"));
     if(x.fase==="Matchmaking"){const t=Math.floor(x.busca?.tempo||0);return cx(el("div",{class:"mu"},"Procurando partida"),el("div",{class:"tempo"},relog(t)),x.busca?.estimado?el("div",{class:"mu",style:"margin-bottom:14px"},"estimado "+relog(x.busca.estimado)):null,bt("Sair da fila","parar","fraca"))}
     if(x.fase==="Lobby")return cx(el("h2",{},FILAS[x.sala?.fila]||"Sala aberta"),x.sala?.lider?bt("Procurar partida","buscar"):el("div",{class:"mu"},"Quem criou a sala inicia a fila."));
-    if(["GameStart","InProgress","Reconnect"].includes(x.fase))return cx(el("h2",{},"Em partida"));
+    if(E.carga)return cx(el("h2",{},{abrindo:"Abrindo o jogo",carregando:"Carregando a partida",esperando:"Esperando os outros jogadores",comecou:"A partida começou"}[E.carga.etapa]),
+      E.carga.fim?null:el("div",{class:"tempo cseg"},"0:00"),el("div",{class:"carr",role:"img","aria-label":"Carregamento da partida"},el("i",{style:"width:"+(E.carga.fim?100:E.carga.p)+"%"})),
+      E.carga.fim?null:el("div",{class:"mu"},"costuma levar "+relog(E.carga.normal)));
+    if(EMJOGO.includes(x.fase))return cx(el("h2",{},"Em partida"));
     if(["WaitingForStats","PreEndOfGame","EndOfGame"].includes(x.fase))return cx(el("h2",{},"Partida encerrada"),el("button",{class:"acao",onclick:()=>{location.hash="perfil"}},"Ver no Meu perfil"));
     return cx("Abra uma sala no LoL para procurar partida.");
   });
+  barra();
 }
 const relog=s=>{s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 
@@ -3077,25 +3138,31 @@ function doBanco(d,controle,meu){
     l.length?[lbl("Trocar por"),el("div",{class:"cg5 g4"},l.map(n=>el("button",{class:doGuia(n)?"seu":"",disabled:!controle,onclick:e=>{e.currentTarget.disabled=true;mandar("banco",{campeao:n})}},fotoC(n),el("span",{},nomeC(n)))))].flat():null);
 }
 /* ---------- adversário marcado e ordem dos seus campeões ---------- */
-/* S.adv: solo = adversário do top e do mid; adc e sup = os dois do bot. Guarda o número do campeão, então acompanha se eles trocarem entre si. */
+/* S.adv: solo = adversário do top e do mid; adc e sup = os dois do bot. Guarda o número do campeão, então acompanha se eles trocarem entre si.
+   S.casa: marcado antes de confirmar. Segue o quadro dele, e o campeão entra na conta assim que o LoL mostrar. */
 const duplaR=r=>r==="bot"||r==="sup";
 const rotaGuia=d=>{const r=(d.aliados.find(j=>j.eu)||{}).rota;return noRift(d)&&["top","mid","bot","sup"].includes(r)?r:null};
 /* No bot e no suporte o parceiro entra sozinho na conta quando confirma. */
 const aliadoDupla=d=>{const r=rotaGuia(d);if(!duplaR(r))return 0;const j=d.aliados.find(j=>!j.eu&&j.rota===(r==="bot"?"sup":"bot"));return j&&j.campeao&&d.travados.includes(j.cel)?j.campeao:0};
+const campDe=j=>j.campeao||j.intencao||0;
 function conferirAdv(d){
-  const r=rotaGuia(d);if(S.advR!==r){S.advR=r;S.adv={};S.cego=false}
-  for(const k in S.adv)if(!d.inimigos.some(j=>j.campeao===S.adv[k])){S.adv={...S.adv};delete S.adv[k]}
+  const r=rotaGuia(d);if(S.advR!==r){S.advR=r;S.adv={};S.casa={};S.cego=false}
+  const a={...S.adv},h={...S.casa};
+  for(const k in h){const j=d.inimigos.find(j=>j.cel===h[k]),n=j?campDe(j):0;if(n)a[k]=n;else delete a[k];if(!j||n&&d.travados.includes(j.cel))delete h[k]}
+  for(const k in a)if(!d.inimigos.some(j=>campDe(j)===a[k]))delete a[k];
+  S.adv=a;S.casa=h;
 }
+const marcaDe=j=>["solo","adc","sup"].find(k=>S.casa[k]!=null?S.casa[k]===j.cel:S.adv[k]&&S.adv[k]===campDe(j));
 /* Top e mid: um toque marca, outro desmarca. Bot e suporte: atirador, suporte e desmarcado, começando pelo mais provável. */
-function marcarAdv(n,r){
-  const a={...S.adv};
-  if(!duplaR(r)){if(a.solo===n)delete a.solo;else a.solo=n}
+function marcarAdv(j,r,certo){
+  const n=campDe(j),a={...S.adv},h={...S.casa},era=marcaDe(j),cheio=k=>a[k]||h[k]!=null,tira=k=>{delete a[k];delete h[k]},poe=k=>{tira(k);if(n)a[k]=n;if(!certo)h[k]=j.cel};
+  if(era)tira(era);
+  if(!duplaR(r)){if(!era)poe("solo")}
   else{
-    const p=ADCS.some(x=>cid(x)===N.camp[n]?.id)?"adc":"sup",o=p==="adc"?"sup":"adc",k=a.adc===n?"adc":a.sup===n?"sup":null;
-    if(k)delete a[k];
-    if(!k)a[a[p]&&!a[o]?o:p]=n;else if(k===p&&!a[o])a[o]=n;
+    const p=!n||ADCS.some(x=>cid(x)===N.camp[n]?.id)?"adc":"sup",o=p==="adc"?"sup":"adc";
+    if(!era)poe(cheio(p)&&!cheio(o)?o:p);else if(era===p&&!cheio(o))poe(o);
   }
-  S.adv=a;S.cego=false;desenhar();
+  S.adv=a;S.casa=h;S.cego=false;desenhar();
 }
 /* Mesma conta das abas Matchups e Às cegas: devolve {num,wr,tag,cor} na ordem, só com os seus campeões daquela rota. */
 function ordemDraft(r,adv,ali,cego){
@@ -3121,7 +3188,7 @@ function quadro(d,controle){
   const minhaR=rotaGuia(d);
   const banindo=d.abertas.length>2&&!d.banco&&!d.opcoes?.length;
   const casa=j=>{const n=j.campeao||j.intencao,c=N.camp[n],certo=d.travados.includes(j.cel)||d.banco&&j.campeao,vez=d.abertas.includes(j.cel);
-    const ini=d.inimigos.includes(j),toca=ini&&minhaR&&c&&certo&&!d.escolhido,k=ini&&c&&["solo","adc","sup"].find(k=>S.adv[k]===j.campeao),rota=ROTA[j.rota]||"",ordem=j.ordem&&!d.banco?j.ordem+"º a escolher":"";
+    const ini=d.inimigos.includes(j),toca=ini&&minhaR&&!banindo&&!d.planejando&&!d.escolhido,k=ini&&marcaDe(j),rota=ROTA[j.rota]||"",ordem=j.ordem&&!d.banco?j.ordem+"º a escolher":"";
     /* Aliado com troca disponível: um toque abre as opções ali mesmo; tocar na foto fecha. */
     const tz=ini||j.eu||!controle?[]:d.trocas.filter(t=>t.cel===j.cel&&t.estado!=="RECEIVED"),env=tz.find(t=>t.estado==="SENT"),ab=tz.length&&S.menu===j.cel;
     const rosto=(tag,x)=>el(tag,{class:"ro",...x},c?el("span",{class:"ft"},fotoC(n)):null,j.rota?iconeRota(j.rota):null);
@@ -3131,8 +3198,8 @@ function quadro(d,controle){
         l.map(t=>env?el("button",{onclick:vai(t,"cancelar")},"Cancelar"):el("button",{onclick:vai(t,"pedir","Pedido enviado")},TROCA[t.tipo][0])));
     }
     const nome=c?c.nome:rota||(vez?banindo?"Banindo":"Escolhendo":ordem?j.ordem+"º":""),baixo=env?"Esperando a troca":certo&&c?rota:vez?banindo?"Banindo":"Escolhendo":c||rota?ordem:ordem?"a escolher":"";
-    return el(toca||tz.length?"button":"span",{class:"cs"+(j.eu?" eu":"")+(vez?banindo?" bane":" vez":"")+(n&&!certo?" pensa":"")+(c&&certo?" pego":"")+(k?" marc":""),...toca?{"aria-pressed":k?"true":"false","aria-label":c.nome+(k?", adversário marcado":", marcar como adversário"),onclick:()=>marcarAdv(j.campeao,minhaR)}:tz.length?{"aria-expanded":"false","aria-label":"Trocar com "+(c?c.nome:rota||"aliado"),onclick:()=>{S.menu=j.cel;desenhar()}}:{}},
-      rosto("span"),
+    return el(toca||tz.length?"button":"span",{class:"cs"+(j.eu?" eu":"")+(vez?banindo?" bane":" vez":"")+(n&&!certo?" pensa":"")+(c&&certo?" pego":"")+(k?" marc":""),...toca?{"aria-pressed":k?"true":"false","aria-label":(c?c.nome:"Inimigo")+(k?", adversário marcado":", marcar como adversário"),onclick:()=>marcarAdv(j,minhaR,certo)}:tz.length?{"aria-expanded":"false","aria-label":"Trocar com "+(c?c.nome:rota||"aliado"),onclick:()=>{S.menu=j.cel;desenhar()}}:{}},
+      rosto("span"),j.eu?el("span",{class:"vc"},"Você"):null,
       el("span",{class:"tx"},el("b",{},nome),k?el("span",{class:"fx"},{solo:"Adversário",adc:"Atirador",sup:"Suporte"}[k]):baixo&&baixo!==nome?el("small",{},baixo):null),tz.length&&!env?el("span",{class:"tz","aria-hidden":"true"},"⇄"):null)};
   const bans=l=>el("span",{class:"bans"},l.map(n=>el("span",{title:nomeC(n)},fotoC(n)))),temBan=d.bansAliados.length||d.bansInimigos.length,um=!d.inimigos.length,
     lado=(l,b,cl)=>el("div",{class:cl},temBan?bans(b):null,l.map(casa));
@@ -3437,11 +3504,18 @@ topBar=function(cur){
     .forEach(([k,t,p])=>n.append(el("button",{"aria-pressed":cur===k?"true":"false",onclick:()=>{location.hash=k}},ic(p),t)));
   return n;
 };
+/* Engrenagem no topo: abre as configurações, e de novo volta para onde estava. */
+const eng=el("button",{class:"eng","aria-label":"Configurações",onclick:()=>{if(location.hash!=="#config"){P.cfg=true;location.hash="config"}else if(P.cfg){P.cfg=false;history.back()}else location.hash=""}});
+eng.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path d="M10.300 2.800h3.400l.5 2.700 1.900.8 2.300-1.600 2.400 2.400-1.600 2.300.8 1.900 2.700.5v3.400l-2.700.5-.8 1.900 1.600 2.300-2.400 2.400-2.300-1.600-1.900.8-.5 2.700h-3.400l-.5-2.700-1.900-.8-2.300 1.600-2.400-2.400 1.600-2.300-.8-1.900-2.700-.5v-3.400l2.700-.5.8-1.900-1.600-2.300 2.400-2.400 2.300 1.600 1.900-.8z" transform="translate(12 12) scale(.88) translate(-12 -13)"/></svg>';
+document.querySelector("header").append(eng);
 render=function(){
-  const id=location.hash.slice(1),jogo=id.match(/^jogo-(\d+)$/),v=jogo?()=>jogoView(jogo[1]):{partida:partidaView,perfil:perfilView}[id];
+  const id=location.hash.slice(1),jogo=id.match(/^jogo-(\d+)$/),v=jogo?()=>jogoView(jogo[1]):{partida:partidaView,perfil:perfilView,config:configView}[id];
+  eng.setAttribute("aria-pressed",id==="config"?"true":"false");
   if(!v){tela=null;renderG();if(N.pronto)meusCards();return}
   st.champ=null;document.getElementById("app").replaceChildren(v());
 };
+/* Ao abrir: a rota e a tela escolhidas. Quem chega por um endereço próprio (a notificação, por exemplo) fica nele. */
+if(!(history.state||{}).cfg){if(CONF.rota)rotaDoGuia(CONF.rota);if(CONF.abre&&!location.hash)history.replaceState(history.state,"","#"+CONF.abre);hmark({cfg:1})}
 render();carregar();olhar();perfilNovo();
 })();
 </script><!--/CONTROLE-->
