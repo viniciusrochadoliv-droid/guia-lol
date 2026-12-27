@@ -2343,7 +2343,7 @@ function duoBox(lane){
 /* Campeões em grade (rosto e porcentagem), com o título em cima: 4 em 2x2 no Às cegas, 6 em 3x2 nos Banimentos */
 const quatro=(t,L)=>el("span",{class:"qt"},el("b",{},t),el("span",{class:"qtg"},L.map(k=>el("span",{class:"cgc",title:k.n+" "+fmt(k.wr)+"%"},sq(k.n),el("i",{},Math.round(k.wr)+"%")))));
 function cegasBox(lane,go){
-  const L=cegas(lane),o=el("div",{});
+  const L=cegas(lane).filter(x=>daRota(x.c,x.c.roles[x.ri])),o=el("div",{});
   const LB=L.filter(x=>x.est<40),LR=L.filter(x=>x.est>=40);
   /* O primeiro vai na foto grande e os outros em quadradinhos. Tocar em um deles põe ele na foto. */
   const top=LB.length?LB:L,resto=LB.length?LR:[],alto=el("div",{}),pc=v=>v.toFixed(1).replace(".",",")+"%",cor=v=>v>=51?" up":v<=49?" dn":"";
@@ -2461,10 +2461,10 @@ function pickView(){
 
 /* ===== Banimentos: quem mais atrapalha os seus campeões na rota =====
    Nota do ban = quanto você perde, em média, contra ele (abaixo do normal de cada campeão seu, com desconto para poucos jogos) x frequência com que ele aparece.
-   Só entram adversários contra quem a média dos seus campeões fica abaixo de 50%. Rotas incomuns suas não contam. Números: lolalytics, todos os elos. */
+   Só entram adversários contra quem a média dos seus campeões fica abaixo de 50%. Só contam os seus campeões que são de fato da rota (daRota). Números: lolalytics, todos os elos. */
 function banidos(lane,kind){
   const R=[],pop={},o={};
-  for(const c of CHAMPS)c.roles.forEach(r=>{if(r.role!==lane||incomum(c,r))return;
+  for(const c of CHAMPS)c.roles.forEach(r=>{if(r.role!==lane||!daRota(c,r))return;
     const T={};if(kind)Object.assign(T,duoTab(c,r,kind));else rowsOf(c,r).forEach(m=>{if(m.wr!=null&&m.g)T[m.n]=[m.wr,m.g]});
     let g=0,x=0;for(const n in T){g+=T[n][1];x+=T[n][0]*T[n][1]}if(g)R.push({c,T,g,base:x/g})});
   const F=R.some(x=>x.g>=60000)?R.filter(x=>x.g>=60000):R;
@@ -2593,6 +2593,12 @@ function champView(c){
 const INCP={};
 function incomum(c,r){const k=c.id+r.role;if(INCP[k]!==undefined)return INCP[k];if(c.roles[0]===r)return INCP[k]=false;
   const t=rowsOf(c,r).reduce((a,m)=>a+(m.src!=="m"&&m.g?m.g:0),0);return INCP[k]=t<30000}
+/* Campeão "de fato" da rota: é a rota principal dele no guia, ou pelo menos 20% das partidas dele são nela. No top e no mid, os outros
+   (Sion, Sett, Cho'Gath mid...) só entram para counterar: ficam nas Matchups, mas não pesam nos Banimentos nem aparecem no Às cegas. */
+const ROTAP={};
+function daRota(c,r){const k=c.id+r.role;if(ROTAP[k]!==undefined)return ROTAP[k];
+  const g=x=>rowsOf(c,x).reduce((a,m)=>a+(m.g||0),0),s=c.roles.reduce((a,x)=>a+g(x),0);
+  return ROTAP[k]=c.roles[0]===r||!incomum(c,r)&&(g(r)>=.2*s||r.role==="bot"||r.role==="sup")}
 function confianca(m,cf){if(m.wr==null)return["est","Estimativa","quase ninguém joga esta matchup"];
   if(m.g==null||m.g<300)return["baixa","Poucos jogos","o número pode mudar"];
   if(m.g>=1000&&cf)return["alta","Confiança alta","mais de 1.000 jogos e build conferida item a item"];
