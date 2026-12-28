@@ -293,6 +293,7 @@ button.hero{display:block;width:100%;padding:0;text-align:left}.hero.ban{border-
 .pet{padding:10px}.ptg{display:flex;gap:12px;align-items:center;margin:8px 0 10px}.pti{flex:none;display:block;width:76px;height:76px;border:2px solid var(--gd);border-radius:12px;overflow:hidden;background:#070c18}.pti img{display:block;width:100%;height:100%}.ptg>div{display:flex;flex-direction:column;gap:4px;min-width:0}.ptg b{font-size:17px;color:var(--gd2,#f0d9a0);line-height:1.2}.ptg span{font-size:14px;line-height:1.35}.ptg small{display:flex;align-items:center;gap:6px;font-size:13px;opacity:.85}.ptg small img{width:22px;height:22px;border-radius:5px}
 .pto{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--ln);padding-top:10px}.pto>div{display:flex;gap:8px;align-items:center;opacity:.72;min-width:0}.pto .pti{width:38px;height:38px;border:1px solid var(--ln);border-radius:8px}.pto span:last-child{display:flex;flex-direction:column;font-size:12px;line-height:1.25;min-width:0}.pto b{font-size:12px}.pet .note{margin-top:10px}
 .dbs{display:flex;gap:8px}.dbs .lost{flex:1 1 0;margin:0}.lost.dica{border-color:var(--gd);color:var(--gd);background:#16264a}.dcw{margin:10px 0 4px}.dcw .lost{width:100%}.dcs{display:grid;gap:10px;margin:8px 0}.dcs>div{border-left:3px solid var(--gd);padding:1px 0 1px 10px}.dcs b{display:block;font-size:13px;color:var(--gd);margin-bottom:2px}.dcs p{margin:0;font-size:14.5px;line-height:1.5}.dch{display:block;font-size:15px;margin:14px 0 2px}.pbody>div:first-child>.dch:first-child{margin-top:4px}
+.card .meu .m img{margin:0 -3px}.card .wrg{position:absolute;right:5px;top:9px;font-size:12.5px;line-height:18px;font-weight:800;letter-spacing:-.4px;text-shadow:0 0 3px #000,0 1px 3px #000,0 0 6px #000}.wrg.up{color:#5fd39a}.wrg.dn{color:#ff8d8d}
 </style>
 </head>
 <body>
@@ -2552,11 +2553,17 @@ function banView(){
 }
 /* Rota escolhida na tela inicial (st.hl): mostra só os campeões dela e já abre o campeão nessa rota. Tocar de novo mostra todos. */
 const homeLanes=()=>el("div",{class:"bar lbar",role:"group","aria-label":"Filtrar por rota"},["top","jg","mid","bot","sup"].map(l=>el("button",{"aria-pressed":st.hl===l?"true":"false","aria-label":ROLE_PT[l],title:ROLE_PT[l],onclick:()=>{st.hl=st.hl===l?null:l;hist();render()}},laneIc(l),ROLE_PT[l])));
+/* Taxa geral do campeão: a da rota filtrada; sem filtro, a da rota em que ele é mais jogado. */
+function wrGeral(c){
+  const L=c.roles.map(r=>{const m=String(r.stat).match(/^([\d,]+)% de vitória em ([\d,.]+) (milhão|milhões|mil)?/);return m&&{r:r.role,v:+m[1].replace(",","."),g:+m[2].replace(/\./g,"").replace(",",".")*(m[3]?m[3]==="mil"?1e3:1e6:1)}}).filter(Boolean);
+  return L.find(x=>x.r===st.hl)||(st.hl?null:L.sort((a,b)=>b.g-a.g)[0])||null;
+}
 function home(){
   const g=el("div",{class:"grid"});
   for(const c of CHAMPS.filter(c=>!st.hl||c.roles.some(r=>r.role===st.hl)).sort((x,y)=>x.name.localeCompare(y.name,"pt"))){
-    const b=el("button",{class:"card","aria-label":c.name,onclick:()=>{st.champ=null;st.openB=null;location.hash=c.id}},
+    const w=wrGeral(c),b=el("button",{class:"card","aria-label":c.name+(w?", "+w.v.toFixed(1).replace(".",",")+"% de vitória":""),onclick:()=>{st.champ=null;st.openB=null;location.hash=c.id}},
       im(`${DD}/cdn/img/champion/loading/${cid(c.name)}_0.jpg`,()=>el("span",{class:"ph"},ini(c.name))),
+      w?el("span",{class:"wrg "+(w.v>=50?"up":"dn")},w.v.toFixed(1).replace(".",",")+"%"):null,
       el("span",{class:"cap"},el("b",{},c.name),c.roles.map(r=>el("span",{class:"tag"},ROLE_PT[r.role]))));
     g.append(b);
   }
