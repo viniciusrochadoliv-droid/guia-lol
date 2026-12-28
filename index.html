@@ -2689,7 +2689,8 @@ header{position:relative}.eng{position:absolute;top:0;right:0;display:grid;place
 .cfg h2{font-size:19px;text-align:center;margin:0 0 4px}.cfg .tq:last-child{margin-bottom:0}.cfg input:last-child{margin-bottom:-6px}
 .chv{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:6px 0;border:0;border-top:1px solid var(--ln);background:none;color:var(--tx);font:inherit;font-size:15px;text-align:left;cursor:pointer}h2+.chv{border-top:0}.chv i{position:relative;flex:none;width:48px;height:28px;border-radius:99px;background:#070c18;border:1px solid var(--ln);box-sizing:border-box;transition:background .15s}.chv i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mu);transition:transform .15s}.chv[aria-checked=true] i{background:#8d7237;border-color:var(--gd2)}.chv[aria-checked=true] i::after{transform:translateX(20px);background:#fff}
 /* Carregamento da partida. */
-.carr{height:14px;margin:16px 0 10px;border:1px solid var(--gd);border-radius:99px;background:#070c18;overflow:hidden}.carr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8d7237,#f0d9a0);transition:width .3s linear}
+.carr{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:14px 0 2px}.carr i{height:10px;border-radius:99px;background:#1b2743}.carr .ok{background:linear-gradient(90deg,#8d7237,#f0d9a0)}.carr .vai{background:#f0d9a0;animation:vai 1s ease-in-out infinite alternate}@keyframes vai{from{opacity:.35}to{opacity:1}}.cseg:empty{display:none}
+.cqt{font-size:19px;margin:0 0 12px;text-align:center}.cqn{text-align:center;margin:-6px 0 12px}.cq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.cqb{display:block;min-width:0;padding:0;border:0;background:none;color:var(--tx);font:inherit;text-align:center}button.cqb{cursor:pointer}.cqb img{display:block;width:100%;aspect-ratio:1;box-sizing:border-box;border:1px solid var(--gd);border-radius:10px;margin-bottom:5px}.cqb b,.cqb small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}.cqb b{font-size:11.5px}.cqb small{font-size:10.5px;color:var(--mu)}.cqb.lane img{border:2px solid #ff3b57;box-shadow:0 0 14px 2px #ff3b5799}.cqb.lane small{color:#ff8a99;font-weight:700}.cqb.sem{opacity:.45}
 .isom{display:block;width:22px;height:22px}.isom svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .dtopo .dir{display:flex;align-items:center;gap:12px}.mudo{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--gd);background:var(--pn2);color:var(--gd2);cursor:pointer}.mudo.off{border-color:var(--ln);color:var(--mu)}
 .tcab{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:34px;margin-bottom:8px;font-size:14px;font-weight:700;color:#5fd39a}.tcab>:last-child{grid-column:3;text-align:right;color:#ff7385}.tcab.um{grid-template-columns:1fr auto}.tcab.um>:last-child{grid-column:auto}.tcab.um>:first-child{text-align:left;color:#5fd39a}
@@ -3116,21 +3117,42 @@ function acertarTempo(d){
   E.fk=k;
 }
 function relogio(){const t=tela?.no.querySelector(".dtopo .tempo");if(!t)return;const s=E.fim==null?null:Math.max(0,Math.ceil((E.fim-Date.now())/1000)),m=contagem();t.textContent=s==null?"":String(s);t.classList.toggle("acaba",m?.u==="forte"&&s<=m.ate)}
-/* Carregamento: as etapas vêm do registro do LoL. O tamanho da barra é pelo tempo que costuma levar, e só enche quando a partida começa. */
-const EMJOGO=["GameStart","InProgress","Reconnect"];
+/* Carregamento: etapas e tempo vêm do registro do LoL, sem estimativa. O relógio conta desde que a tela de carregamento abriu no jogo.
+   A barra anda por etapa: a porcentagem de cada jogador o LoL não informa. */
+const EMJOGO=["GameStart","InProgress","Reconnect"],ETAPA={abrindo:["Abrindo o jogo",1],carregando:["Carregando a partida",2],esperando:["Esperando os outros",3],comecou:["A partida começou",4]};
 function acertarCarga(x){
-  const c=EMJOGO.includes(x.fase)?x.carga:null;
+  const c=EMJOGO.includes(x.fase)?x.carga:null;guardarTimes(x);
   if(!c){E.carga=null;return}
-  if(c.etapa==="comecou"){if(E.carga&&!E.carga.fim)E.carga={...E.carga,etapa:"comecou",fim:Date.now()+4000};else if(E.carga&&Date.now()>E.carga.fim)E.carga=null;return}
+  if(c.etapa==="comecou"){if(E.carga&&!E.carga.fim)E.carga={...E.carga,etapa:"comecou",durou:c.durou,fim:Date.now()+4000};else if(E.carga&&Date.now()>E.carga.fim)E.carga=null;return}
   const de=c.t==null?null:Date.now()-c.t*1000,a=E.carga&&!E.carga.fim?E.carga:null;
-  E.carga={etapa:c.etapa,normal:c.normal||50,de:a&&a.de!=null&&de!=null&&Math.abs(a.de-de)<1500?a.de:de,p:a?a.p:0};
+  E.carga={etapa:c.etapa,de:a&&a.de!=null&&de!=null&&Math.abs(a.de-de)<1500?a.de:de};
 }
 function barra(){
-  const n=tela?.no.querySelector(".carr"),c=E.carga;if(!n||!c)return;
-  const s=c.de==null?0:Math.max(0,(Date.now()-c.de)/1000),q=s/c.normal;
-  if(!c.fim)c.p=Math.max(c.p,2,q<1?85*q:85+12*(1-Math.exp(1-q)));
-  n.firstChild.style.width=(c.fim?100:c.p).toFixed(1)+"%";
-  const t=tela.no.querySelector(".cseg");if(t&&!c.fim)t.textContent=relog(Math.floor(s));
+  const c=E.carga,t=tela?.no.querySelector(".cseg");if(!c||!t)return;
+  t.textContent=c.fim?c.durou!=null?relog(c.durou):"":c.de==null?"":relog(Math.floor(Math.max(0,Date.now()-c.de)/1000));
+}
+/* Os inimigos da partida: do registro do jogo, com a rota de verdade; antes de ele abrir, o que ficou da seleção, com a rota mais provável. */
+let idC=null;const doRegistro=n=>{if(!idC){idC=new Map(N.lista.map(c=>[c.id.toLowerCase(),c.num]))}return idC.get(String(n).toLowerCase())||0};
+function guardarTimes(x){
+  const d=x.fase==="ChampSelect"?x.draft:null;
+  if(d){
+    const eu=d.aliados.find(j=>j.eu),r=rotaGuia(d),l=d.inimigos.map(j=>j.campeao).filter(Boolean);
+    if(!r||!eu.campeao||!l.length||!N.pronto){E.times=null;return}
+    const rot=rotasIni(l,r,S.adv);E.times={eu:eu.campeao,r,l:l.map((n,i)=>[n,ROTASI[rot[i]]])};return;
+  }
+  if(!EMJOGO.includes(x.fase)){E.times=null;return}
+  const g=x.carga?.times;if(!g||!N.pronto)return;
+  E.times=["top","mid","bot","sup"].includes(g.eu.rota)?{eu:doRegistro(g.eu.campeao),r:g.eu.rota,l:g.inimigos.map(j=>[doRegistro(j.campeao),j.rota]).filter(q=>q[0])}:null;
+}
+/* Toca no inimigo: abre a matchup do seu campeão contra ele. */
+function contraQuem(){
+  const T=E.times;if(!T||!N.camp[T.eu])return null;
+  const c=CHAMPS.find(c=>cid(c.name)===N.camp[T.eu].id);let ri=c?c.roles.findIndex(x=>x.role===T.r):-1;if(c&&ri<0)ri=0;
+  const L=[...T.l].sort((a,b)=>ROTASI.indexOf(a[1])-ROTASI.indexOf(b[1]));
+  return el("div",{class:"cx"},el("h2",{class:"cqt"},c?"Como jogar contra":"Time inimigo"),c?null:el("div",{class:"mu cqn"},nomeC(T.eu)+" ainda não está no guia."),
+    el("div",{class:"cq"},L.map(([n,r])=>{const m=c&&rowsOf(c,c.roles[ri]).find(m=>cid(m.n)===N.camp[n].id),l=r===T.r;
+      return el(m?"button":"span",{class:"cqb"+(l?" lane":"")+(m?"":" sem"),"aria-label":m?"Matchup de "+nomeC(T.eu)+" contra "+nomeC(n):nomeC(n),...m?{onclick:()=>{st.veio="partida";st.champ=c.id;st.role=ri;st.tab="mat";st.q="";st.open=m.n;st.openB=null;st.sort="fac";location.hash=c.id}}:{}},
+        fotoC(n),el("b",{},nomeC(n)),el("small",{},l?"Sua lane":ROTA[r]||""))})));
 }
 setInterval(()=>{if(document.hidden)return;tique();if(noDraft()){relogio();barra()}},250);
 
@@ -3138,17 +3160,15 @@ function pintarFora(cab,x){
   if(E.entrar)return trecho(cab,"pin",entrar);
   if(!x)return trecho(cab,["erro",E.erro?.message],()=>el("div",{class:"cx meio"},E.erro?E.erro.message:"Procurando o PC…"));
   const c=x.controle,bt=(t,n,cl)=>el("button",{class:"acao "+(cl||""),disabled:!c,onclick:()=>mandar(n)},t);
-  const chave=[x.aberto,x.fase,c,x.pronta?.resposta,x.sala,x.fase==="Matchmaking"&&Math.floor((x.busca?.tempo||0)),E.carga?.etapa];
+  const chave=[x.aberto,x.fase,c,x.pronta?.resposta,x.sala,x.fase==="Matchmaking"&&Math.floor((x.busca?.tempo||0)),E.carga?.etapa,E.carga?.durou,E.times,N.pronto];
   trecho(cab,chave,()=>{
     const cx=(...k)=>el("div",{class:"cx meio"},k);
     if(!x.aberto)return cx("O LoL está fechado no PC.");
     if(x.fase==="ReadyCheck")return x.pronta?.resposta==="None"?cx(el("h2",{},"Partida encontrada"),bt("Aceitar","aceitar"),bt("Recusar","recusar","fraca")):cx(el("h2",{},x.pronta?.resposta==="Accepted"?"Aceita. Esperando os outros…":"Recusada"));
     if(x.fase==="Matchmaking"){const t=Math.floor(x.busca?.tempo||0);return cx(el("div",{class:"mu"},"Procurando partida"),el("div",{class:"tempo"},relog(t)),x.busca?.estimado?el("div",{class:"mu",style:"margin-bottom:14px"},"estimado "+relog(x.busca.estimado)):null,bt("Sair da fila","parar","fraca"))}
     if(x.fase==="Lobby")return cx(el("h2",{},FILAS[x.sala?.fila]||"Sala aberta"),x.sala?.lider?bt("Procurar partida","buscar"):el("div",{class:"mu"},"Quem criou a sala inicia a fila."));
-    if(E.carga)return cx(el("h2",{},{abrindo:"Abrindo o jogo",carregando:"Carregando a partida",esperando:"Esperando os outros jogadores",comecou:"A partida começou"}[E.carga.etapa]),
-      E.carga.fim?null:el("div",{class:"tempo cseg"},"0:00"),el("div",{class:"carr",role:"img","aria-label":"Carregamento da partida"},el("i",{style:"width:"+(E.carga.fim?100:E.carga.p)+"%"})),
-      E.carga.fim?null:el("div",{class:"mu"},"costuma levar "+relog(E.carga.normal)));
-    if(EMJOGO.includes(x.fase))return cx(el("h2",{},"Em partida"));
+    if(E.carga){const [q,k]=ETAPA[E.carga.etapa];return[cx(el("h2",{},q),el("div",{class:"tempo cseg"}),el("div",{class:"carr",role:"img","aria-label":"Etapa "+k+" de 4"},[1,2,3,4].map(i=>el("i",{class:i<k||k===4?"ok":i===k?"vai":""})))),contraQuem()]}
+    if(EMJOGO.includes(x.fase))return[cx(el("h2",{},"Em partida")),contraQuem()];
     if(["WaitingForStats","PreEndOfGame","EndOfGame"].includes(x.fase))return cx(el("h2",{},"Partida encerrada"),el("button",{class:"acao",onclick:()=>{location.hash="perfil"}},"Ver no Meu perfil"));
     return cx("Abra uma sala no LoL para procurar partida.");
   });
