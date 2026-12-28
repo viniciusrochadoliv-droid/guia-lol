@@ -2965,7 +2965,7 @@ Object.assign(T,{
   comecar(){let g=null;try{g=JSON.parse(localStorage.getItem("guialol-teste"))}catch(e){}
     if(!g||!TR5.includes(g.p1)||!TR5.includes(g.p2)||g.p1===g.p2){const p=TR5.includes(CONF.rota)?CONF.rota:"mid";g={p1:p,p2:p==="mid"?"top":"mid"}}
     Object.assign(T,{on:true,p1:g.p1,p2:g.p2,pos:Array.isArray(g.pos)?g.pos.filter(x=>x>=1&&x<=10):[],pag:[{id:1,nome:"Minha página",atual:true,arvore:8200,sub:8400,runas:[8229,8226,8210,8237,8444,8451,5008,5008,5001]}],feit:[12,4],pele:{}});T.ir("Lobby");T.mostrar()},
-  sair(){T.on=false;T.a=null;antes=null;avisado={vez:"",troca:""};meuBan=null;E.x=E.erro=E.carga=E.times=null;calar("aviso");desenhar();olhar()},
+  sair(){T.on=false;T.a=null;antes=null;avisado={vez:"",troca:""};meuBan=null;E.x=E.erro=E.carga=E.times=null;calar("aviso");calar("fala");desenhar();olhar()},
   mostrar(){E.x=T.estado();E.erro=null;E.entrar=false;desenhar();olhar()},
   ir(f){T.fase=f;T.t0=Date.now()},
   seg:()=>(Date.now()-T.t0)/1000,
@@ -3148,9 +3148,9 @@ function audio(){if(!AU.c){const C=window.AudioContext||window.webkitAudioContex
 async function audioPronto(){const c=audio();if(!c)return null;if(c.state!=="running")await Promise.race([c.resume().catch(()=>{}),new Promise(r=>setTimeout(r,400))]);return c.state==="running"?c:null}
 const baixarSom=u=>{if(!AU.buf.has(u))AU.buf.set(u,fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.arrayBuffer()}).then(b=>audio().decodeAudioData(b)).catch(e=>{AU.buf.delete(u);throw e}));return AU.buf.get(u)};
 function calar(k){AU[k==="aviso"?"na":"nf"]++;if(k==="aviso")AU.ev="";const x=AU[k];AU[k]=null;if(x){x.v.gain.setTargetAtTime(0,AU.c.currentTime,.06);setTimeout(()=>x.s.forEach(s=>{try{s.stop()}catch(e){}}),300)}}
-function soar(k,c,fazer){const v=c.createGain();v.connect(AU.g);AU[k]={v,s:fazer(v)};
+function soar(k,c,fazer,dura=2.6){const v=c.createGain();v.connect(AU.g);AU[k]={v,s:fazer(v)};
   /* A música abaixa enquanto o aviso ou a fala toca. */
-  if(AU.mus){const g=AU.mus.v.gain,q=c.currentTime;g.cancelScheduledValues(q);g.setTargetAtTime(AU.mus.g*.25,q,.08);g.setTargetAtTime(AU.mus.g,q+2.6,.6)}}
+  if(AU.mus){const g=AU.mus.v.gain,q=c.currentTime;g.cancelScheduledValues(q);g.setTargetAtTime(AU.mus.g*.25,q,.08);g.setTargetAtTime(AU.mus.g,q+dura,.6)}}
 /* Qual música toca agora. Na partida fica quieta. Se o PC sumiu por um instante, segue a que estava. */
 function qualMusica(){
   const x=E.x;if(x&&["GameStart","InProgress","Reconnect"].includes(x.fase))return null;
@@ -3185,7 +3185,13 @@ async function tocarAviso(ev){
 }
 async function tocarFala(num,ban){
   calar("fala");if(SOM.mudo||!SOM.falas)return;const n=AU.nf;
-  try{const c=await audioPronto();if(!c||n!==AU.nf)return;const b=await baixarSom(falaDe(num,ban));if(n===AU.nf)soar("fala",c,tocarArq(c,b))}catch(e){}
+  try{const c=await audioPronto();if(!c||n!==AU.nf)return;const b=await baixarSom(falaDe(num,ban));if(n===AU.nf){soar("fala",c,tocarArq(c,b),b.duration);return b.duration}}catch(e){}
+}
+/* Toca a fala e só devolve quando ela acaba (ou é calada). Se demorar mais de 4 s para baixar, desiste de esperar. */
+const dorme=m=>new Promise(r=>setTimeout(r,m));
+async function falaInteira(num,ban){
+  const s=await Promise.race([tocarFala(num,ban),dorme(4000)]);if(!s)return;
+  const fim=Date.now()+s*1000+150,n=AU.nf;while(Date.now()<fim&&AU.nf===n)await dorme(80);
 }
 const adiantarSons=()=>{if(!SOM.mudo&&SOM.tique)Object.values(TIQUE).forEach(u=>baixarSom(u).catch(()=>{}));if(!SOM.mudo&&SOM.tema==="lol")Object.values(SLOL).forEach(u=>baixarSom(u).catch(()=>{}))};
 /* Contagem dos segundos finais, com a regra do LoL: forte nos 10 últimos da sua vez; fraca nos 10 da preparação e nos 5 de mostrar o campeão ou das cartas do ARAM. */
@@ -3252,7 +3258,7 @@ function falarBan(x){
   meuBan=v?{id:v.id,n:v.campeao}:null;
   if(!d||!a||v&&v.id===a.id||!noDraft())return;
   const n=d.meuBan!==undefined?d.meuBan:d.bansAliados.includes(a.n)?a.n:0;
-  if(n)tocarFala(n,true);
+  if(n)filaG=filaG.then(()=>noDraft()&&!document.hidden?falaInteira(n,true):0);
 }
 let olhando=false;
 async function olhar(){
@@ -3343,7 +3349,7 @@ function mostrarGrandes(d){
     if(S.vistos.has(j.cel))continue;S.vistos.add(j.cel);
     const c=N.camp[j.campeao];if(!c)continue;
     const g=im(`${DD}/cdn/img/champion/splash/${c.id}_0.jpg`,()=>null);g.loading="eager";if(!SOM.mudo&&SOM.falas)baixarSom(falaDe(j.campeao)).catch(()=>{});
-    filaG=filaG.then(()=>new Promise(r=>{if(!noDraft()||document.hidden)return r();tocarFala(j.campeao);if(!CONF.grande)return setTimeout(r,2100);const n=el("div",{class:"grande"+lado+(E.x?.draft?.vez?" topo":""),"aria-hidden":"true"},g,el("b",{},c.nome));document.body.append(n);setTimeout(()=>{n.remove();r()},2100)}));
+    const pediu=Date.now();filaG=filaG.then(async()=>{if(!noDraft()||document.hidden||E.x?.fase!=="ChampSelect"||Date.now()-pediu>12000)return;const fala=falaInteira(j.campeao);if(CONF.grande){const n=el("div",{class:"grande"+lado+(E.x?.draft?.vez?" topo":""),"aria-hidden":"true"},g,el("b",{},c.nome));document.body.append(n);await dorme(2100);n.remove()}await fala}).catch(()=>{});
   }
 }
 /* Trocas com aliado: quem pediu aparece na hora; o resto fica no menu. */
