@@ -2764,11 +2764,11 @@ header{position:relative}.eng{position:absolute;top:0;right:0;display:grid;place
 .ed .rrow{gap:2px;margin-top:7px}.ed .rrow.ks{margin-top:0}.ed .rnc{max-width:38px;padding:0;font:inherit;opacity:.62}.ed .rrow.ks .rnc{max-width:42px}.ed .rnc.on{opacity:1}.ed .frg{margin-top:10px;padding-top:4px;border-top:1px solid var(--ln)}.ed .frg .rnc{max-width:30px}
 .rn{display:flex;align-items:center;gap:8px;width:100%;padding:8px;margin:6px 0;background:#070c18;border:1px solid var(--ln);border-radius:10px;color:var(--tx);font:inherit;font-size:13px;text-align:left}
 .rn .minis{margin:0;flex:1}.rn[aria-pressed=true]{border-color:var(--gd)}
-.pt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;padding:9px 10px;margin:6px 0;border-radius:11px;border:1px solid var(--ln);border-left:4px solid var(--mu);background:var(--pn);color:var(--tx);font:inherit;text-align:left}
+.pt{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:4px 8px;align-items:center;width:100%;padding:9px 10px;margin:6px 0;border-radius:11px;border:1px solid var(--ln);border-left:4px solid var(--mu);background:var(--pn);color:var(--tx);font:inherit;text-align:left}
 .pt.v{border-color:#3fbf80;background:linear-gradient(90deg,#1c8a55,#135c3b)}.pt.d{border-color:#e0565b;background:linear-gradient(90deg,#ab2a35,#701c26)}
 .pt.v,.pt.d{color:#fff}.pt.v .mu,.pt.d .mu,.pt.v .r,.pt.d .r{color:#ffffffd9}.pt.v .r .vit,.pt.d .r .der{color:#fff;font-weight:800;font-size:13.5px}
 .jgo.v{border-color:#3fbf80;background:#145c3e}.jgo.d{border-color:#e0565b;background:#701c26}.jgo.v .ft::after{background:linear-gradient(transparent,#145c3ee6 80%,#145c3e)}.jgo.d .ft::after{background:linear-gradient(transparent,#701c26e6 80%,#701c26)}.jgo.v .mu,.jgo.d .mu{color:#ffffffe0}.jgo .ft .rk{font-size:9.5px;font-weight:600;color:#fff}.jgo .res{font-size:12px;line-height:1.1;color:#fff}.jgo .wr{color:#fff;letter-spacing:-.2px}.jgo.v .lin,.jgo.d .lin{border-color:#ffffff30}.jgo .so{gap:5px}.jgo .so small{font-size:10px}.jgo .its{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0 2px}.jgo .its span{display:block;width:auto;height:auto;aspect-ratio:1}.ult>b{color:var(--mu)!important}.ult .vit{color:#5fd39a}.ult .der{color:#ef8a8a}
-.pt>.sq{width:46px;height:46px;border-radius:10px}.pt b{font-size:15px}.pt .r{text-align:right;font-size:12px;color:var(--mu)}
+.pt>.sq{width:50px;height:50px;border-radius:10px}.fr2{display:flex;gap:3px}.fr2 .its{flex-direction:column;gap:4px}.fr2 .its span{width:23px;height:23px}.fr2 .run span{border-radius:50%}.fr2 .run img{object-fit:contain}.fr2 .run .arv img{transform:scale(.72)}.mei{display:grid;justify-items:start;gap:3px;min-width:0;line-height:1.15;white-space:nowrap}.mei .mu{font-size:12px;letter-spacing:-.2px}.mei .its{gap:2px}.mei .its span{width:19px;height:19px}.ctr{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin:3px 0}.ctr .sq{width:22px!important;height:22px!important;border-radius:50%}.pt b{font-size:15px}.pt .r{text-align:right;font-size:12px;color:var(--mu)}
 .its{display:flex;gap:3px}.its span{width:22px;height:22px;border-radius:5px;overflow:hidden;background:#070c18;border:1px solid var(--ln)}.its img{width:100%;height:100%;display:block}
 .ar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:9px 0;border-top:1px solid var(--ln)}.ar .tt{grid-column:1/-1;font-size:12.5px;font-weight:700;color:var(--mu)}.ar.nosso .tt{color:var(--gd2)}
 .hero.pf .cap{top:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:14px;background:linear-gradient(90deg,#050a16f2,#050a16b8 45%,transparent 85%)}.hero.pf .el{font-size:16px}.elr{display:flex;align-items:center;gap:8px;margin:2px 0 0 -4px}.elr .sb{width:54px;height:42px}.hero.pf .sb{object-fit:contain}.velo{position:absolute;right:12px;bottom:14px;padding:9px 13px;border:1px solid var(--gd);border-radius:99px;background:#050a16d9;color:var(--gd2);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
@@ -3450,13 +3450,25 @@ function runasView(d,controle,meu){
 const GUARDA="guialol-perfil";
 const P={d:null,quando:0,aba:"partidas",modo:"aram",mais:20,ver:"placar",med:"dano",jog:null,det:{},buscarAte:0,indo:false};
 try{const g=JSON.parse(localStorage.getItem(GUARDA));if(g&&g.d){P.d=g.d;P.quando=g.quando}}catch(e){}
+/* Partidas inteiras guardadas no celular (as 100 mais novas), para abrir longe do PC. */
+const GDET="guialol-partidas";let baixando=false;
+try{P.det=JSON.parse(localStorage.getItem(GDET))||{}}catch(e){}
+function guardaDet(){
+  const ids=(P.d?.partidas||[]).map(x=>String(x.id)).filter(i=>P.det[i]);
+  for(let n=Math.min(100,ids.length);n>0;n=n>>1){try{localStorage.setItem(GDET,JSON.stringify(Object.fromEntries(ids.slice(0,n).map(i=>[i,P.det[i]]))));return}catch(e){}}
+}
+async function buscaDet(){
+  if(baixando||!P.d)return;baixando=true;let n=0;
+  try{for(const x of P.d.partidas.slice(0,100)){if(P.det[x.id])continue;P.det[x.id]=await pc("partida?id="+encodeURIComponent(x.id));if(++n%10===0)guardaDet()}}catch(e){}
+  if(n)guardaDet();baixando=false;
+}
 async function perfilNovo(forcar){
   if(P.indo||(!forcar&&Date.now()-P.quando<4000))return;P.indo=true;
   try{const d=await pc("perfil");
     if(!d.perfil&&P.d)d.perfil=P.d.perfil;
     /* Na ranqueada os PdL podem chegar depois da partida: só para quando os dois mudarem. */
     const u=d.partidas[0],b=P.base;if(b&&u&&u.id!==b.id&&(!RANQ(u)||JSON.stringify(d.perfil?.solo||null)!==b.solo)){P.buscarAte=0;P.base=null}
-    P.d=d;P.quando=Date.now();try{localStorage.setItem(GUARDA,JSON.stringify({d,quando:P.quando}))}catch(e){}
+    P.d=d;P.quando=Date.now();try{localStorage.setItem(GUARDA,JSON.stringify({d,quando:P.quando}))}catch(e){}buscaDet();
   }catch(e){if(e.cod===401)E.entrar=true;P.falha=e.message}
   P.indo=false;desenhar();meusCards();
 }
@@ -3559,9 +3571,11 @@ const soma=l=>l.reduce((s,x)=>({k:s.k+x.k,d:s.d+x.d,a:s.a+x.a}),{k:0,d:0,a:0});
 
 function linha(x,toque){
   const min=Math.max(1,x.duracao/60);
+  const f=(x.feiticos||[]).map(n=>el("span",{},fotoF(n))),r=[x.runa,x.arvore].filter(Boolean).map((n,i)=>el("span",{class:i?"arv":""},fotoR(n)));
   return el(toque?"button":"div",{class:"pt "+(x.refeita?"":x.venceu?"v":"d"),...toque?{onclick:toque}:{}},quad(x.campeao),
-    el("span",{},el("b",{},x.k+"/"+x.d+"/"+x.a),el("span",{class:"mu"}," · "+(modoDe(x)==="arena"?mil(x.dano)+" dano":x.farm+" farm ("+(x.farm/min).toFixed(1).replace(".",",")+")")),itens(x.itens.slice(0,6))),
-    el("span",{class:"r"},el("div",{class:x.refeita?"":x.venceu?"vit":"der"},x.refeita?"Refeita":x.lugar?x.lugar+"º lugar":x.venceu?"Vitória":"Derrota"),el("div",{},x.contra?"contra "+nomeC(x.contra):ROTA[x.rota]||nomeFila(x)),el("div",{},faz(x.quando))));
+    el("span",{class:"fr2"},f.length?el("span",{class:"its"},f):null,r.length?el("span",{class:"its run"},r):null),
+    el("span",{class:"mei"},el("b",{},x.k+"/"+x.d+"/"+x.a),el("span",{class:"mu"},modoDe(x)==="arena"?mil(x.dano)+" dano":x.farm+" farm · "+(x.farm/min).toFixed(1).replace(".",",")+" por min"),itens(x.itens.slice(0,6))),
+    el("span",{class:"r"},el("div",{class:x.refeita?"":x.venceu?"vit":"der"},x.refeita?"Refeita":x.lugar?x.lugar+"º lugar":x.venceu?"Vitória":"Derrota"),x.contra?el("div",{class:"ctr",title:"contra "+nomeC(x.contra)},"contra",quad(x.contra)):el("div",{},ROTA[x.rota]||nomeFila(x)),el("div",{},faz(x.quando))));
 }
 /* Partida em quadradinho, como nas listas do guia: verde na vitória, vermelho na derrota, itens embaixo. */
 function quadPartida(x){
@@ -3615,7 +3629,7 @@ function jogoView(id){
   };
   P.jog=null;P.ver="placar";tela={no,pintar};
   queueMicrotask(async()=>{carregar();pintar();olhar();if(P.det[id])return;
-    try{P.det[id]=await pc("partida?id="+encodeURIComponent(id))}catch(e){erro=e.message}
+    try{P.det[id]=await pc("partida?id="+encodeURIComponent(id));guardaDet()}catch(e){erro=e.message}
     desenhar()});
   return no;
 }
