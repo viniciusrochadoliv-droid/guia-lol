@@ -3602,14 +3602,14 @@ let NM=null;
 function mediaDe(c,r){if(!NM){NM={};NMED.split(",").forEach(l=>{const v=l.split(":");NM[v[0]]=Object.fromEntries(NC.map((k,i)=>[k,+v[i+1]]))})}
   return NM[c+r]||ORD.map(x=>NM[c+x]).filter(Boolean).sort((a,b)=>b.n-a.n)[0]||null}
 function notaDe(j,p){
-  const w0=NCAL.peso[j.rota];if(p.modo!=="CLASSIC"||p.refeita||p.duracao<600||!w0||j.torres==null||j.cura==null)return null;
+  const w0=NCAL.peso[j.rota];if(p.modo!=="CLASSIC"||p.refeita||p.duracao<600||!w0)return null;
   const b=mediaDe(j.campeao,j.rota);if(!b)return null;
-  const mi=p.duracao/60,E={k:1.5,d:1.5,ka:2,farm:10},w={...w0};if(b.esp&1)w.sofrido=.12;if(b.esp&2)w.cura=.1;
+  const mi=p.duracao/60,E={k:1.5,d:1.5,ka:2,farm:10},w={...w0},falta=j.torres==null||j.cura==null,[M,D]=falta?[-.0642,.5759]:[NCAL.m,NCAL.d];if(falta){delete w.torres;delete w.objetivos}if(b.esp&1)w.sofrido=.12;if(b.esp&2&&!falta)w.cura=.1;
   let s=0,q=0;const L=[];
   for(const c in w){const eu=c==="ka"?j.k+j.a:j[c],rm=NCAL.rm[j.rota][c],e=E[c]||0;
     let z=rm?(eu/mi-rm[0])/rm[1]:Math.log((eu*b.min/mi+e+1e-9)/(b[c]+e))/NCAL.sd[c];if(c==="d")z=-z;
     z=Math.max(-2.5,Math.min(2.5,z));s+=w[c]*z;q+=w[c];L.push({c,eu,z,med:(rm?rm[0]:b[c]/b.min)*mi,p:w[c]})}
-  return {n:Math.max(0,Math.min(10,5+2*(s/q-NCAL.m)/NCAL.d)),L:L.sort((x,y)=>y.p-x.p)};
+  return {n:Math.max(0,Math.min(10,5+2*(s/q-M)/D)),L:L.sort((x,y)=>y.p-x.p)};
 }
 const umaC=n=>n.toFixed(1).replace(".",","),corN=n=>n>=8?" oz":n>=6?" up":n<4?" dn":"";
 function notaView(j,p){
