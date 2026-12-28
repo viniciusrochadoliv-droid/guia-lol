@@ -2720,7 +2720,7 @@ header{position:relative}.eng{position:absolute;top:0;right:0;display:grid;place
 .ordl{display:grid;grid-template-columns:.8fr 1.1fr 1.1fr;gap:4px;margin:10px 0 12px;padding:4px;border:1px solid var(--ln);border-radius:12px;background:#0b1326}.ordl button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px;padding:4px 6px;border:0;border-radius:9px;background:none;color:var(--mu);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .ordl button[aria-pressed=true]{background:linear-gradient(#e8d09a,#b8964f);color:#1a1305;font-weight:700}.ordl .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ordl .t2{font-size:12px;line-height:1.2}.ordl .tmi{flex-direction:column;gap:0;line-height:1.2}.ordl small{font-size:11px;font-weight:400}.ordl button:disabled{cursor:default}.ordl .ro{flex:none;width:28px;height:28px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #ff3b57}.ordl .ro.al{box-shadow:0 0 0 2px #2fd98a}.ordl .ro img{display:block;width:100%;height:100%;transform:scale(1.16)}
-.cg5 .pc{display:block;margin-top:2px;font-size:13px;font-weight:700;font-style:normal;line-height:1.2;color:var(--tx)}.cg5 .pc.up,.cg5 .tg.up{color:#5fd39a}.cg5 .pc.dn,.cg5 .tg.dn{color:#ef8a8a}.cg5 .tg{font-size:10px;font-weight:400;line-height:1.25;color:var(--mu)}
+.cg5.g4{align-items:start}.cg5 .pc{display:block;margin-top:2px;font-size:13px;font-weight:700;font-style:normal;line-height:1.2;color:var(--tx)}.cg5 .pc.up,.cg5 .tg.up{color:#5fd39a}.cg5 .pc.dn,.cg5 .tg.dn{color:#ef8a8a}.cg5 .tg{font-size:10px;font-weight:400;line-height:1.25;color:var(--mu)}
 /* Última fileira incompleta no meio; o corte tira a borda preta que já vem no ícone do jogo. */
 .cg5.g4{grid-template-columns:repeat(8,minmax(0,1fr))!important}.cg5.g4>*{grid-column:span 2}.cg5.g4>:nth-last-child(1):nth-child(4n+1){grid-column:4/span 2}.cg5.g4>:nth-last-child(2):nth-child(4n+1){grid-column:3/span 2}.cg5.g4>:nth-last-child(3):nth-child(4n+1){grid-column:2/span 2}
 .cg5:not(.fts) button img{object-fit:cover;object-view-box:inset(7%)}
@@ -3191,7 +3191,7 @@ function marcarAdv(j,r,certo){
     const p=!n||ADCS.some(x=>cid(x)===N.camp[n]?.id)?"adc":"sup",o=p==="adc"?"sup":"adc";
     if(!era)poe(cheio(p)&&!cheio(o)?o:p);else if(era===p&&!cheio(o))poe(o);
   }
-  S.adv=a;S.casa=h;S.cego=S.time=false;desenhar();
+  S.adv=a;S.casa=h;S.cego=false;desenhar();
 }
 /* Contra o time: entram os inimigos que já confirmaram e o que você marcou. */
 const timeIni=d=>d.inimigos.filter(j=>campDe(j)&&(d.travados.includes(j.cel)||marcaDe(j))).map(campDe);
@@ -3201,12 +3201,12 @@ function rotasIni(l,r,adv){
   const fixa={[adv.solo]:ROTASI.indexOf(r),[adv.adc]:3,[adv.sup]:4},C=l.map(n=>{const i=TIX.get(N.camp[n]?.id);return[0,1,2,3,4].map(k=>fixa[n]!=null?fixa[n]===k?0:-99:i==null?0:Math.log(TA.indexOf(TR[i*5+k])/(TA.length-1)+.004))});
   let bom=null,m=-1e9;const v=(i,us,s,o)=>{if(i===l.length){if(s>m){m=s;bom=o}return}for(let k=0;k<5;k++)if(!(us>>k&1))v(i+1,us|1<<k,s+C[i][k],[...o,k])};v(0,0,0,[]);return bom;
 }
-/* Força do campeão na rota + o que ele ganha ou perde com cada inimigo, na rota de cada um. No bot e no suporte, também com o seu parceiro. */
+/* Força do campeão na rota + o que ele ganha ou perde com cada inimigo, na rota de cada um. O seu adversário marcado pesa o dobro de cada um dos outros. No bot e no suporte, também com o seu parceiro. */
 function ordemTime(r,l,adv,ali){
-  const rot=rotasIni(l,r,adv),eu=ROTASI.indexOf(r),o=[];
+  const rot=rotasIni(l,r,adv),eu=ROTASI.indexOf(r),o=[],pb=l.map(n=>Object.values(adv).includes(n)?2:1),ps=pb.reduce((a,b)=>a+b,0)/l.length;
   for(const c of CHAMPS)c.roles.forEach((x,ri)=>{
     if(x.role!==r)return;const T=TIME[c.id+":"+r];if(!T)return;let wr=T[0];
-    l.forEach((n,i)=>{const q=TIX.get(N.camp[n]?.id),k=q==null?"!":T[1+rot[i]][q];if(k!=="!")wr+=(TA.indexOf(k)-TM0)*TP});
+    l.forEach((n,i)=>{const q=TIX.get(N.camp[n]?.id),k=q==null?"!":T[1+rot[i]][q];if(k!=="!")wr+=(TA.indexOf(k)-TM0)*TP*pb[i]/ps});
     if(ali){const S=duoTab(c,x,"ally"),m=duoAvg(S),nm=Object.keys(S).find(n=>cid(n)===N.camp[ali]?.id);if(nm&&m!=null)wr+=(S[nm][0]-m)*S[nm][1]/(S[nm][1]+1000)}
     /* Quem vai mal contra o adversário direto leva o aviso, mesmo indo bem contra o resto. */
     const di=l.find((n,i)=>rot[i]===eu),g=di&&!duplaR(r)?grupoM(rowsOf(c,x).find(m=>cid(m.n)===N.camp[di]?.id)):9,ok=daRota(c,x);
