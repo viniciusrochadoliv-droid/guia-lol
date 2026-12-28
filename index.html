@@ -2564,7 +2564,7 @@ function home(){
     const w=wrGeral(c),b=el("button",{class:"card","aria-label":c.name,onclick:()=>{st.champ=null;st.openB=null;location.hash=c.id}},
       im(`${DD}/cdn/img/champion/loading/${cid(c.name)}_0.jpg`,()=>el("span",{class:"ph"},ini(c.name))),
       w?el("span",{class:"wrg "+(w.v>=50?"up":"dn")},w.v.toFixed(1).replace(".",",")+"%"):null,
-      el("span",{class:"cap"},el("b",{},c.name),c.roles.map(r=>el("span",{class:"tag"},ROLE_PT[r.role]))));
+      el("span",{class:"cap"},el("b",{},c.name)));
     g.append(b);
   }
   return el("div",{},topBar("meus"),homeLanes(),g);
