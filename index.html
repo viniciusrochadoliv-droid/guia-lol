@@ -293,7 +293,7 @@ button.hero{display:block;width:100%;padding:0;text-align:left}.hero.ban{border-
 .pet{padding:10px}.ptg{display:flex;gap:12px;align-items:center;margin:8px 0 10px}.pti{flex:none;display:block;width:76px;height:76px;border:2px solid var(--gd);border-radius:12px;overflow:hidden;background:#070c18}.pti img{display:block;width:100%;height:100%}.ptg>div{display:flex;flex-direction:column;gap:4px;min-width:0}.ptg b{font-size:17px;color:var(--gd2,#f0d9a0);line-height:1.2}.ptg span{font-size:14px;line-height:1.35}.ptg small{display:flex;align-items:center;gap:6px;font-size:13px;opacity:.85}.ptg small img{width:22px;height:22px;border-radius:5px}
 .pto{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--ln);padding-top:10px}.pto>div{display:flex;gap:8px;align-items:center;opacity:.72;min-width:0}.pto .pti{width:38px;height:38px;border:1px solid var(--ln);border-radius:8px}.pto span:last-child{display:flex;flex-direction:column;font-size:12px;line-height:1.25;min-width:0}.pto b{font-size:12px}.pet .note{margin-top:10px}
 .dbs{display:flex;gap:8px}.dbs .lost{flex:1 1 0;margin:0}.lost.dica{border-color:var(--gd);color:var(--gd);background:#16264a}.dcw{margin:10px 0 4px}.dcw .lost{width:100%}.dcs{display:grid;gap:9px;margin:8px 0}.dcs>div{border-left:3px solid var(--gd);padding:1px 0 1px 10px}.dcs b{display:block;font-size:13px;color:var(--gd);margin-bottom:2px}.dcs p{margin:0;font-size:14.5px;line-height:1.5}.dch{display:block;font-size:15px;margin:14px 0 2px}.pbody>div:first-child>.dch:first-child{margin-top:4px}
-.card .meu .m img{margin:0 -3px}.card .rts{display:flex;justify-content:center;gap:6px;margin-top:5px}.card .rts>span{display:block;flex:none;width:18px;height:18px}.card .rts img,.card .rts svg{display:block;position:static;width:18px;height:18px;margin:0;object-fit:contain;filter:drop-shadow(0 0 2px #000) drop-shadow(0 1px 2px #000)}.card .wrg{position:absolute;right:5px;top:9px;font-size:12.5px;line-height:18px;font-weight:800;letter-spacing:-.4px;text-shadow:0 0 3px #000,0 1px 3px #000,0 0 6px #000}.wrg.up{color:#5fd39a}.wrg.dn{color:#ff8d8d}
+.ords{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:4px 4px 4px 14px;background:#0a1326;border:1px solid var(--ln);border-radius:14px;color:var(--mu);font-size:13px;font-weight:600}.ords select{flex:1;min-width:0;border:0;background:none;color:var(--gd2);font-weight:700;font-size:14px;padding:9px 8px;text-align:right;text-align-last:right}.ords option{background:#0a1326;color:var(--tx)}.card .meu .m img{margin:0 -3px}.card .rts{display:flex;justify-content:center;gap:6px;margin-top:5px}.card .rts>span{display:block;flex:none;width:18px;height:18px}.card .rts img,.card .rts svg{display:block;position:static;width:18px;height:18px;margin:0;object-fit:contain;filter:drop-shadow(0 0 2px #000) drop-shadow(0 1px 2px #000)}.card .wrg{position:absolute;right:5px;top:9px;font-size:12.5px;line-height:18px;font-weight:800;letter-spacing:-.4px;text-shadow:0 0 3px #000,0 1px 3px #000,0 0 6px #000}.wrg.up{color:#5fd39a}.wrg.dn{color:#ff8d8d}
 </style>
 </head>
 <body>
@@ -2542,20 +2542,38 @@ function banView(){
 /* Rota escolhida na tela inicial (st.hl): mostra só os campeões dela e já abre o campeão nessa rota. Tocar de novo mostra todos. */
 const homeLanes=()=>el("div",{class:"bar lbar",role:"group","aria-label":"Filtrar por rota"},["top","jg","mid","bot","sup"].map(l=>el("button",{"aria-pressed":st.hl===l?"true":"false","aria-label":ROLE_PT[l],title:ROLE_PT[l],onclick:()=>{st.hl=st.hl===l?null:l;hist();render()}},laneIc(l),ROLE_PT[l])));
 /* Taxa geral do campeão: a da rota filtrada; sem filtro, a da rota em que ele é mais jogado. */
+const jogaEm=(c,r)=>POPN[c.id]?.[1+["top","jg","mid","bot","sup"].indexOf(r)]||0;
 function wrGeral(c){
   const L=c.roles.map(r=>{const m=String(r.stat).match(/^([\d,]+)% de vitória em ([\d,.]+) (milhão|milhões|mil)?/);return m&&{r:r.role,v:+m[1].replace(",","."),g:+m[2].replace(/\./g,"").replace(",",".")*(m[3]?m[3]==="mil"?1e3:1e6:1)}}).filter(Boolean);
-  return L.find(x=>x.r===st.hl)||(st.hl?null:L.sort((a,b)=>b.g-a.g)[0])||null;
+  return L.find(x=>x.r===st.hl)||(st.hl?null:L.sort((a,b)=>jogaEm(c,b.r)-jogaEm(c,a.r)||b.g-a.g)[0])||null;
+}
+/* Ordem da tela inicial. MEUS vem do Meu perfil (maestria e Solo/Duo) e só existe no aparelho da pessoa. */
+const MEUS={};let ORDS=null;
+const POPN={"bard":[562,2,1,2,1,556],"brand":[1203,75,51,206,91,779],"chogath":[1881,642,1040,107,17,73],"drmundo":[1056,802,207,21,5,21],"galio":[1287,64,6,892,4,319],"hwei":[904,17,1,612,139,135],"karma":[1107,34,0,29,2,1042],"lissandra":[973,74,1,849,9,40],"malzahar":[1570,141,6,1329,55,38],"maokai":[646,105,102,5,1,434],"mel":[1158,17,0,645,263,233],"nasus":[1070,884,65,104,4,13],"neeko":[720,30,22,97,12,560],"ornn":[608,566,9,11,1,21],"rell":[633,3,1,1,1,628],"ryze":[522,109,2,401,7,3],"sejuani":[543,42,470,8,1,21],"senna":[1275,15,0,8,89,1163],"sett":[1799,1630,29,54,13,74],"shen":[791,527,72,13,3,175],"shyvana":[948,31,911,4,1,2],"sion":[1651,624,812,129,17,68],"skarner":[218,22,166,2,0,27],"smolder":[1663,77,0,118,1462,5],"swain":[1432,122,1,139,185,985],"syndra":[1259,18,0,1113,91,38],"tahm":[1246,497,10,19,29,693],"taliyah":[745,9,328,316,57,34],"twistedfate":[1057,47,7,910,40,52],"veigar":[1653,53,2,1192,240,169],"velkoz":[1162,27,1,235,135,766],"viktor":[1412,40,0,1206,155,11],"yorick":[986,895,33,43,5,11],"zaahen":[957,679,254,13,3,8]};/* mil jogos em 30 dias (lolalytics, todos os elos): total, top, selva, mid, bot, suporte */
+const ORDN=[["nome","Nome (A a Z)"],["wr","Maior win rate"],["pop","Mais populares"],["ma","Maior maestria",1],["jog","Mais jogados por você",1],["meu","Seu melhor win rate",1],["ult","Jogados por último",1]];
+function ordAtual(){if(ORDS==null){try{ORDS=localStorage.getItem("guialol-ordem")||"nome"}catch(e){ORDS="nome"}}const o=ORDN.find(x=>x[0]===ORDS);return!o||o[2]&&!Object.keys(MEUS).length?"nome":ORDS}
+function ordena(L){
+  const o=ordAtual(),k={nome:()=>[0],wr:c=>[wrGeral(c)?.v||0],pop:c=>[POPN[c.id]?.[1+["top","jg","mid","bot","sup"].indexOf(st.hl)]||0],ma:(c,m)=>[m.pt||0,m.nv||0],jog:(c,m)=>[m.t||0,m.v||0],meu:(c,m)=>m.t?[m.v/m.t,m.t]:[-1,0],ult:(c,m)=>[m.ult||0]}[o];
+  return L.map(c=>[c,k(c,MEUS[c.id]||{})]).sort((a,b)=>{for(let i=0;i<a[1].length;i++)if(a[1][i]!==b[1][i])return b[1][i]-a[1][i];return nt(a[0].name).localeCompare(nt(b[0].name),"pt")}).map(x=>x[0]);
+}
+const barraOrd=()=>el("label",{class:"ords"},el("span",{},"Ordenar"),el("select",{"aria-label":"Ordenar campeões",onchange:e=>{ORDS=e.target.value;try{localStorage.setItem("guialol-ordem",ORDS)}catch(x){}render()}},
+  ORDN.filter(x=>!x[2]||Object.keys(MEUS).length).map(([v,n])=>el("option",{value:v,...ordAtual()===v?{selected:""}:{}},n))));
+/* Quando os dados do perfil chegam ou mudam: troca só a posição dos quadros. */
+function reordena(){
+  const g=document.querySelector(".grid .card")?.parentElement;if(!g)return;document.querySelector(".ords")?.replaceWith(barraOrd());
+  const q=new Map([...g.children].map(x=>[x.getAttribute("aria-label"),x])),n=ordena(CHAMPS.filter(c=>q.has(nt(c.name)))).map(c=>q.get(nt(c.name)));
+  if(n.some((x,i)=>x!==g.children[i]))g.append(...n);
 }
 function home(){
   const g=el("div",{class:"grid"});
-  for(const c of CHAMPS.filter(c=>!st.hl||c.roles.some(r=>r.role===st.hl)).sort((x,y)=>x.name.localeCompare(y.name,"pt"))){
+  for(const c of ordena(CHAMPS.filter(c=>!st.hl||c.roles.some(r=>r.role===st.hl)))){
     const w=wrGeral(c),b=el("button",{class:"card","aria-label":c.name,onclick:()=>{st.champ=null;st.openB=null;location.hash=c.id}},
       im(`${DD}/cdn/img/champion/loading/${cid(c.name)}_0.jpg`,()=>el("span",{class:"ph"},ini(c.name))),
       w?el("span",{class:"wrg "+(w.v>=50?"up":"dn")},w.v.toFixed(1).replace(".",",")+"%"):null,
       el("span",{class:"cap"},el("b",{},c.name),el("span",{class:"rts"},["top","jg","mid","bot","sup"].filter(l=>c.roles.some(r=>r.role===l)).map(l=>el("span",{role:"img","aria-label":ROLE_PT[l],title:ROLE_PT[l]},laneIc(l))))));
     g.append(b);
   }
-  return el("div",{},topBar("meus"),homeLanes(),g);
+  return el("div",{},topBar("meus"),homeLanes(),barraOrd(),g);
 }
 /* ===== Plano B: o que fazer se perder a lane. Regra minha (conhecimento geral do jogo), não estatística. ===== */
 const PBT={time:["Seu campeão continua útil mesmo atrás.","Largue o item de dano e vire tanque ou utilidade para o time."],escala:["Seu campeão volta sozinho com itens.","Mantenha a build, farme com segurança e antecipe só um item defensivo."],cedo:["Seu campeão depende de ganhar cedo: este é o pior caso.","Pare de duelar e vire linha de frente ou controle para o time."]};
@@ -3764,7 +3782,9 @@ const contaDe=(t,v)=>[el("div",{},t+(t>1?" partidas":" partida")),el("div",{clas
 function meusCards(){
   if(!P.d||!N.pronto||!document.querySelector(".card,.hw"))return;
   const m=P.d.perfil?.maestria||{},g={};
-  for(const x of P.d.partidas)if(RANQ(x)){const y=g[x.campeao]=g[x.campeao]||[0,0];y[0]++;if(x.venceu)y[1]++}
+  for(const x of P.d.partidas)if(RANQ(x)){const y=g[x.campeao]=g[x.campeao]||[0,0,0];y[0]++;if(x.venceu)y[1]++;y[2]=Math.max(y[2],+new Date(x.quando)||0)}
+  for(const c of CHAMPS){const n=N.lista.find(x=>x.id===cid(c.name))?.num,j=g[n]||[0,0,0],q=m[n]||[];if(q[0]||j[0])MEUS[c.id]={nv:q[0],pt:q[1],t:j[0],v:j[1],ult:j[2]};else delete MEUS[c.id]}
+  reordena();
   /* Página do campeão: partidas, vitórias, derrotas e taxa no canto da foto. */
   const hw=document.querySelector(".hw"),h=hw&&CHAMPS.find(x=>x.id===st.champ);
   if(h){hw.querySelector(".meu")?.remove();const [t,v]=g[N.lista.find(x=>x.id===cid(h.name))?.num]||[0,0];if(t)hw.append(el("span",{class:"meu"},...contaDe(t,v)))}
