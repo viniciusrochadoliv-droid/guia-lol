@@ -2610,6 +2610,7 @@ function champView(c){
   const oc=st.veio==="cegas"?ordemCegas(role.role).top:[],k=oc.findIndex(x=>x.c===c);
   box.append(k>=0?heroCegas(oc[k],k+1,role.role,sair,c.name+": voltar para a página anterior"):el("button",{class:"hero","aria-label":c.name+": voltar para a página anterior",onclick:sair},im(`${DD}/cdn/img/champion/splash/${cid(c.name)}_0.jpg`,()=>null),
     el("div",{class:"cap"},el("h2",{},c.name),el("div",{class:"mu"},statCurto(role.stat)))));
+  if(window.abreHist){const h=box.lastChild,w=el("div",{class:"hw"});h.replaceWith(w);w.append(h,el("button",{class:"velo",onclick:()=>window.abreHist(c)},"Histórico ›"))}
   const ab=ABIL[cid(c.name)];
   if(ab&&ab.Q)box.append(el("div",{class:"abrow"},["P","Q","W","E","R"].filter(k=>ab[k]).map(k=>{const a=ab[k],n=el("div",{class:"skey pic",title:a.nome}),g=el("img",{src:a.img,alt:a.nome,loading:"lazy"});g.addEventListener("error",()=>n.remove());n.append(g,el("i",{},k));return clickable(n,a)})));
   if(c.roles.length>1)box.append(el("div",{class:"bar lbar",role:"group","aria-label":"Rota"},c.roles.map((r,i)=>[r,i]).sort((x,y)=>["top","mid","bot","sup"].indexOf(x[0].role)-["top","mid","bot","sup"].indexOf(y[0].role)).map(([r,i])=>el("button",{"aria-pressed":i===st.role?"true":"false","aria-label":c.name+" "+ROLE_PT[r.role],title:ROLE_PT[r.role],onclick:()=>{if(st.role!==i){st.role=i;st.open=null;st.openB=null;st.q="";hmark({b:0,mo:0})}render()}},laneIc(r.role),ROLE_PT[r.role]))));
@@ -2791,6 +2792,10 @@ header{position:relative}.eng{position:absolute;top:0;right:0;display:grid;place
 .gr{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center;width:100%;padding:3px 4px 3px 0;border:0;background:none;color:var(--tx);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .gr .sq{width:34px;height:34px;border-radius:50%;border:2px solid #1ba3b8}.gr.ini .sq{border-color:#ea2a47}.gr.eu .sq{border-color:#f5c542}.gr.vao{margin-top:16px}
 .gr .tr{position:relative;height:22px}.gr .tr i{position:absolute;inset:0 auto 0 0;background:#1ba3b8;border-radius:0 4px 4px 0}.gr.ini .tr i{background:#ea2a47}.gr .tr b{position:absolute;top:0;line-height:22px;white-space:nowrap;text-shadow:0 0 3px #000,0 1px 2px #000}.gr[aria-expanded=true] .sq{box-shadow:0 0 0 2px var(--gd2)}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);gap:4px;align-items:center;padding:4px 0}.fr .lic{width:18px;height:18px}
+.fr .gr{grid-template-columns:minmax(0,1fr) 36px;gap:6px;padding:0;font-size:11.5px}.fr .gr.ini{grid-template-columns:36px minmax(0,1fr)}.fr .gr:not(.ini) .tr i{inset:0 0 0 auto;border-radius:4px 0 0 4px}
+.gft{display:grid;grid-template-columns:1fr 1fr;margin:12px 0 4px;font-size:13px;font-weight:700;color:#5fd3e4}.gft span+span{text-align:right;color:#ff7a90}
+.hw{position:relative}.hw .velo{bottom:14px}.hw .meu{top:10px;left:10px;padding:7px 11px;border-radius:10px;background:#050a16c4;font-size:13px;pointer-events:none}.hw .meu .t{font-size:15px}.hw .ceg+.velo{top:12px;bottom:auto}
 .gf .dj{position:relative}.volt{margin:0 0 10px}div.pt{margin-bottom:10px}
 .meu{position:absolute;top:6px;left:6px;text-align:left;font-size:11.5px;line-height:1.3;font-weight:800;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000,0 0 7px #000}
 .meu .m{display:flex;align-items:center;gap:3px;height:24px;margin-bottom:2px;font-size:14px;line-height:1;color:var(--gd2)}
@@ -3033,7 +3038,8 @@ async function olhar(){
     if(nz||nt){chamar(!nz?"troca":pr?"pronta":v.tipo==="ban"?"ban":"pick");if(!noDraft())aviso((!nz?"Um aliado quer trocar com você!":pr?"Partida encontrada!":"Sua vez na seleção!")+" Abra a aba Controle.")}
     /* Só troca de aba na hora em que a partida aparece: depois dá para sair do Controle à vontade. */
     if(CONF.ir&&!noDraft()&&antes&&(E.x.fase==="ReadyCheck"&&antes!=="ReadyCheck"||E.x.fase==="ChampSelect"&&!["ReadyCheck","ChampSelect"].includes(antes)))location.hash="partida";
-    if(antes&&antes!==E.x.fase&&["WaitingForStats","PreEndOfGame","EndOfGame"].includes(E.x.fase))P.buscarAte=Date.now()+180000;
+    /* Saiu da partida, passando ou não pela tela de resultado: busca até a partida e os PdL novos chegarem. */
+    if(antes&&EMJOGO.includes(antes)&&!EMJOGO.includes(E.x.fase)){P.buscarAte=Date.now()+180000;P.base={id:P.d?.partidas?.[0]?.id,solo:JSON.stringify(P.d?.perfil?.solo||null)}}
     antes=E.x.fase;
   }catch(e){if(AU.ev==="pronta")calar("aviso");E.x=null;E.erro=e;E.entrar=e.cod===401;espera=E.entrar?0:8000}
   musica();
@@ -3442,9 +3448,10 @@ const P={d:null,quando:0,aba:"partidas",modo:"aram",mais:20,ver:"placar",med:"da
 try{const g=JSON.parse(localStorage.getItem(GUARDA));if(g&&g.d){P.d=g.d;P.quando=g.quando}}catch(e){}
 async function perfilNovo(forcar){
   if(P.indo||(!forcar&&Date.now()-P.quando<4000))return;P.indo=true;
-  try{const d=await pc("perfil"),qt=P.d?.partidas?.length||0;
+  try{const d=await pc("perfil");
     if(!d.perfil&&P.d)d.perfil=P.d.perfil;
-    if(d.partidas.length>qt&&qt)P.buscarAte=0;
+    /* Na ranqueada os PdL podem chegar depois da partida: só para quando os dois mudarem. */
+    const u=d.partidas[0],b=P.base;if(b&&u&&u.id!==b.id&&(!RANQ(u)||JSON.stringify(d.perfil?.solo||null)!==b.solo)){P.buscarAte=0;P.base=null}
     P.d=d;P.quando=Date.now();try{localStorage.setItem(GUARDA,JSON.stringify({d,quando:P.quando}))}catch(e){}
   }catch(e){if(e.cod===401)E.entrar=true;P.falha=e.message}
   P.indo=false;desenhar();meusCards();
@@ -3519,15 +3526,31 @@ function perfilCorpo(){
   const p=P.d.perfil||{},l=P.d.partidas.filter(x=>x.fila===420),lv=l.filter(RANQ),conta={};
   lv.forEach(x=>conta[x.campeao]=(conta[x.campeao]||0)+1);
   const mais=+Object.keys(conta).sort((a,b)=>conta[b]-conta[a])[0],c=N.camp[mais];
-  const v=lv.filter(x=>x.venceu).length,om=P.d.partidas.filter(x=>modoDe(x)===P.modo),vazio=el("div",{class:"cx meio mu"},"Nenhuma partida guardada.");
+  const om=P.d.partidas.filter(x=>modoDe(x)===P.modo),vazio=el("div",{class:"cx meio mu"},"Nenhuma partida guardada.");
   const bar=(ops,k,cls)=>el("div",{class:"bar "+cls,role:"group"},ops.map(([a,t])=>el("button",{"aria-pressed":P[k]===a?"true":"false",onclick:()=>{P[k]=a;P.mais=20;desenhar()}},t)));
   return [E.entrar?entrar():null,
     el("div",{class:"hero pf"},c?im(`${DD}/cdn/img/champion/splash/${c.id}_0.jpg`,()=>null):null,el("div",{class:"cap"},el("div",{},el("h2",{},p.nome||"Meu perfil"),p.solo?el("div",{class:"elr"},simb(p.solo.elo),el("b",{class:"el"},nomeElo(p.solo))):null),anel(p.solo)),el("button",{class:"velo",onclick:()=>{P.velo=true;location.hash="elos"}},"Todos os elos ›")),
     bar([["partidas","Ranqueada"],["campeoes","Campeões"],["outros","Outros modos"]],"aba","secs"),
     P.aba==="outros"?[bar([["aram","ARAM"],["arena","Arena"]],"modo","secs"),om.length?listaPartidas(om):vazio]:[
-    lv.length?el("div",{class:"cx nums"},[[pct(v,lv.length)+"%","vitórias"],[v+"–"+(lv.length-v),lv.length+" partidas"],[kda(soma(lv)),"KDA"]].map(([a,b])=>el("div",{},el("b",{},a),el("span",{},b)))):null,
+    lv.length?numeros(lv):null,
     !l.length?vazio:P.aba==="partidas"?listaPartidas(l):el("div",{class:"cegs"},listaCampeoes(lv))]].flat(3);
 }
+/* Minhas partidas com um campeão só: os mesmos números e a mesma lista do perfil. */
+function histDe(c){
+  const no=el("div"),pintar=()=>{
+    if(E.entrar&&!P.d)return trecho(no,"pin",entrar);
+    if(!P.d||!N.pronto)return trecho(no,["v",P.falha],()=>el("div",{class:"cx meio"},P.falha||"Buscando suas partidas…"));
+    trecho(no,[P.quando,P.mais],()=>{const n=N.lista.find(x=>x.id===cid(c.name))?.num,l=P.d.partidas.filter(x=>x.fila===420&&x.campeao===n),lv=l.filter(RANQ);
+      return l.length?[lv.length?numeros(lv):null,listaPartidas(l)].flat(3):el("div",{class:"cx meio mu"},"Nenhuma partida de "+c.name+" na ranqueada.")})};
+  P.mais=20;tela={no,pintar};queueMicrotask(()=>{carregar();pintar();olhar();perfilNovo(true)});
+  return no;
+}
+window.abreHist=c=>{P.vh=true;location.hash="hist-"+c.id};
+function histView(c){
+  return el("div",{},topBar(st.veio||"meus"),el("div",{class:"hero"},im(`${DD}/cdn/img/champion/splash/${cid(c.name)}_0.jpg`,()=>null),el("div",{class:"cap"},el("h2",{},c.name),el("div",{class:"mu"},"Suas partidas na ranqueada"))),
+    el("button",{class:"back volt",onclick:()=>{if(P.vh)history.back();else location.hash=c.id}},"‹ Voltar"),histDe(c));
+}
+const numeros=lv=>{const v=lv.filter(x=>x.venceu).length;return el("div",{class:"cx nums"},[[pct(v,lv.length)+"%","vitórias"],[v+"–"+(lv.length-v),lv.length+(lv.length>1?" partidas":" partida")],[kda(soma(lv)),"KDA"]].map(([a,b])=>el("div",{},el("b",{},a),el("span",{},b))))};
 const soma=l=>l.reduce((s,x)=>({k:s.k+x.k,d:s.d+x.d,a:s.a+x.a}),{k:0,d:0,a:0});
 
 function linha(x,toque){
@@ -3569,9 +3592,11 @@ const iconeRota=r=>{const i=im("https://raw.communitydragon.org/latest/plugins/r
 const MED=[["Dano","dano"],["Físico","danoF"],["Mágico","danoM"],["Verdadeiro","danoV"],["Torres","torres"],["Objetivos","objetivos"],["Cura","cura"],["Recebido","sofrido"],["Mitigado","mitigado"],["Ouro","ouro"],["Farm","farm"],["Visão","visao"],["Controle","controle"]];
 const valor=(k,n)=>k==="controle"?n+" s":mil(n);
 const ORD=["top","jg","mid","bot","sup"];
+/* Se o jogo só informou a rota de um dos dois, vale a dele. */
+const certa=new WeakMap(),rotaDe=(x,y)=>{const a=certa.get(x),b=certa.get(y);return x&&y&&(a===b||!a||!b)?a||b||null:null};
 /* Seu time sempre na esquerda, seja qual for o lado do mapa, e cada rota de frente para a mesma rota. */
 function placar(p){
-  const lado=al=>{const l=p.jogadores.filter(j=>j.aliado===al);return ORD.every(r=>l.some(j=>j.rota===r))?ORD.map(r=>l.find(j=>j.rota===r)):l};
+  const lado=al=>{const l=p.jogadores.filter(j=>j.aliado===al);if(l.length!==5)return l;const v=ORD.map(r=>l.find(j=>j.rota===r)),s=l.filter(j=>!v.includes(j));v.forEach((j,i)=>{j=j||(s.length===1?s[0]:null);if(j)certa.set(j,ORD[i])});return v.map(j=>j||s.shift())};
   const meus=lado(true),deles=lado(false),mx=k=>Math.max(1,...p.jogadores.map(j=>j[k]));
   const bar=(ops,k,cls)=>el("div",{class:"bar "+cls,role:"group"},ops.map(([a,t])=>el("button",{"aria-pressed":P[k]===a?"true":"false",onclick:()=>{P[k]=a;desenhar()}},t)));
   const toca=j=>{const n=p.jogadores.indexOf(j);return {"aria-expanded":P.jog===n?"true":"false",onclick:()=>{P.jog=P.jog===n?null:n;desenhar()}}};
@@ -3586,6 +3611,14 @@ function placar(p){
       for(let n=0;n<=m;n+=passo)marcas.push(n);
       const barra=(j,i)=>{const w=100*j[k]/m;return [el("button",{class:"gr"+(j.aliado?"":" ini"+(i?"":" vao"))+(j.eu?" eu":""),"aria-label":nomeC(j.campeao)+": "+valor(k,j[k]),...toca(j)},quad(j.campeao),
         el("span",{class:"tr"},el("i",{style:"width:"+w+"%"}),el("b",{style:w>75?"right:calc("+(100-w)+"% + 6px)":"left:calc("+w+"% + 6px)"},valor(k,j[k])))),aberto([j])]};
+      /* Frente a frente: as duas barras saem do meio, cada rota contra a mesma rota. A Arena tem vários times e segue em lista. */
+      if(p.modo!=="CHERRY"){
+        const meia=j=>{if(!j)return el("span");const w=100*j[k]/m,d=j.aliado?"right":"left",f=j.aliado?"left":"right",foto=quad(j.campeao),
+          tr=el("span",{class:"tr"},el("i",{style:"width:"+w+"%"}),el("b",{style:w>62?f+":calc("+(100-w)+"% + 5px)":w>40?d+":4px":d+":calc("+w+"% + 5px)"},valor(k,j[k])));
+          return el("button",{class:"gr"+(j.aliado?"":" ini")+(j.eu?" eu":""),"aria-label":nomeC(j.campeao)+": "+valor(k,j[k]),...toca(j)},j.aliado?[tr,foto]:[foto,tr])};
+        return [bar(MED.map(([t,c])=>[c,t]),"med","med"),el("div",{class:"gft"},el("span",{},"Seu time"),el("span",{},"Inimigos")),
+          Array.from({length:Math.max(meus.length,deles.length)},(_,i)=>{const x=meus[i],y=deles[i],r=rotaDe(x,y);
+            return [el("div",{class:"fr"},meia(x),r?iconeRota(r):el("span"),meia(y)),aberto([x,y])]})]}
       return [bar(MED.map(([t,c])=>[c,t]),"med","med"),el("div",{class:"gf"},el("div",{class:"gl","aria-hidden":"true"},marcas.map(n=>[el("i",{style:"left:"+100*n/m+"%"}),el("span",{style:"left:"+100*n/m+"%"},n>=1000?String(n/1000).replace(".",",")+" mil":String(n))]).flat()),meus.flatMap(barra),deles.flatMap(barra))];
     }
     /* Arena: um bloco por time, na ordem em que terminaram. */
@@ -3594,7 +3627,7 @@ function placar(p){
     const a=p.times.find(t=>t.aliado)||{},b=p.times.find(t=>!t.aliado)||{},ab=l=>soma(l).k;
     return [el("div",{class:"pcr"},el("div",{class:"g"},"Seu time"),el("span"),el("div",{class:"g ini"},"Inimigos"),
         [["Abates",ab(meus),ab(deles)],["Torres",a.torres,b.torres],...(p.modo==="CLASSIC"?[["Dragões",a.dragoes,b.dragoes],["Barões",a.baroes,b.baroes]]:[])].map(([t,x,y])=>[el("div",{},String(x||0)),el("span",{},t),el("div",{},String(y||0))]).flat()),
-      Array.from({length:Math.max(meus.length,deles.length)},(_,i)=>{const x=meus[i],y=deles[i],r=x?.rota&&x.rota===y?.rota?x.rota:null;
+      Array.from({length:Math.max(meus.length,deles.length)},(_,i)=>{const x=meus[i],y=deles[i],r=rotaDe(x,y);
         return [el("div",{class:"du"},jogador(x),r?iconeRota(r):el("span"),jogador(y)),aberto([x,y])]})];
   };
   return el("div",{class:"cx"},el("div",{class:"mu"},nomeFila(p)+" · "+relog(p.duracao)),bar([["placar","Placar"],["grafico","Gráfico"]],"ver","secs"),corpo().flat(9));
@@ -3618,10 +3651,14 @@ function listaCampeoes(l){
 
 function simbolo(nv){const i=im("https://raw.communitydragon.org/latest/game/assets/ux/mastery/legendarychampionmastery/masterycrest_level"+(nv<4?0:Math.min(nv,10))+".png",()=>null);if(nv<4)i.className="n0";return i}
 /* Tela inicial: no canto de cada campeão, maestria, partidas, vitórias, derrotas e taxa. Conta a partir das 20 Solo/Duo que havia em 27/12/2026 e soma cada nova. */
+const contaDe=(t,v)=>[el("div",{},t+(t>1?" partidas":" partida")),el("div",{class:"t"},el("span",{class:"vit"},v+"V")," ",el("span",{class:"der"},t-v+"D")),el("div",{class:"t"},pct(v,t)+"%")];
 function meusCards(){
-  if(!P.d||!N.pronto||!document.querySelector(".card"))return;
+  if(!P.d||!N.pronto||!document.querySelector(".card,.hw"))return;
   const m=P.d.perfil?.maestria||{},g={};
   for(const x of P.d.partidas)if(RANQ(x)){const y=g[x.campeao]=g[x.campeao]||[0,0];y[0]++;if(x.venceu)y[1]++}
+  /* Página do campeão: partidas, vitórias, derrotas e taxa no canto da foto. */
+  const hw=document.querySelector(".hw"),h=hw&&CHAMPS.find(x=>x.id===st.champ);
+  if(h){hw.querySelector(".meu")?.remove();const [t,v]=g[N.lista.find(x=>x.id===cid(h.name))?.num]||[0,0];if(t)hw.append(el("span",{class:"meu"},...contaDe(t,v)))}
   for(const c of CHAMPS){
     const n=N.lista.find(x=>x.id===cid(c.name))?.num,cd=document.querySelector('.card[aria-label="'+nt(c.name)+'"]');
     if(!cd||!n)continue;
@@ -3630,7 +3667,7 @@ function meusCards(){
     if(!nv&&!t)continue;
     cd.append(el("span",{class:"meu"},
       nv?el("div",{class:"m"},simbolo(nv),String(nv)):null,
-      t?[el("div",{},t+(t>1?" partidas":" partida")),el("div",{class:"t"},el("span",{class:"vit"},v+"V")," ",el("span",{class:"der"},t-v+"D")),el("div",{class:"t"},pct(v,t)+"%")]:null));
+      t?contaDe(t,v):null));
   }
 }
 
@@ -3648,7 +3685,7 @@ const eng=el("button",{class:"eng","aria-label":"Configurações",onclick:()=>{i
 eng.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path d="M10.300 2.800h3.400l.5 2.700 1.900.8 2.300-1.600 2.400 2.400-1.600 2.300.8 1.900 2.700.5v3.400l-2.700.5-.8 1.900 1.600 2.300-2.400 2.400-2.300-1.600-1.900.8-.5 2.700h-3.400l-.5-2.700-1.900-.8-2.300 1.600-2.400-2.400 1.600-2.300-.8-1.900-2.700-.5v-3.400l2.700-.5.8-1.900-1.600-2.300 2.400-2.400 2.300 1.600 1.900-.8z" transform="translate(12 12) scale(.88) translate(-12 -13)"/></svg>';
 document.querySelector("header").append(eng);
 render=function(){
-  const id=location.hash.slice(1),jogo=id.match(/^jogo-(\d+)$/),v=jogo?()=>jogoView(jogo[1]):{partida:partidaView,perfil:perfilView,config:configView,elos:elosView}[id];
+  const id=location.hash.slice(1),jogo=id.match(/^jogo-(\d+)$/),hc=id.startsWith("hist-")&&CHAMPS.find(x=>x.id===id.slice(5)),v=hc?()=>histView(hc):jogo?()=>jogoView(jogo[1]):{partida:partidaView,perfil:perfilView,config:configView,elos:elosView}[id];
   eng.setAttribute("aria-pressed",id==="config"?"true":"false");
   if(!v){tela=null;renderG();if(N.pronto)meusCards();return}
   st.champ=null;document.getElementById("app").replaceChildren(v());
