@@ -2839,7 +2839,7 @@ header{position:relative}.eng{position:absolute;top:0;right:0;display:grid;place
 /* Última fileira incompleta no meio; o corte tira a borda preta que já vem no ícone do jogo. */
 .cg5.g4{grid-template-columns:repeat(8,minmax(0,1fr))!important}.cg5.g4>*{grid-column:span 2}.cg5.g4>:nth-last-child(1):nth-child(4n+1){grid-column:4/span 2}.cg5.g4>:nth-last-child(2):nth-child(4n+1){grid-column:3/span 2}.cg5.g4>:nth-last-child(3):nth-child(4n+1){grid-column:2/span 2}
 .cg5:not(.fts) button img{object-fit:cover;object-view-box:inset(7%)}
-.grande{position:fixed;left:0;right:0;top:20%;z-index:60;pointer-events:none;--lado:#2fd98a;border-block:4px solid var(--lado);overflow:hidden;box-shadow:0 0 70px 12px var(--lado),0 0 0 100vmax #0006;animation:grande 2.1s both}.grande.ini{--lado:#ff3b57}
+.grs{position:fixed;left:0;right:0;top:20%;z-index:60;pointer-events:none;display:flex;flex-direction:column;gap:14px}.grs::before{content:"";position:fixed;inset:0;background:#0006;animation:grsf .2s both}@keyframes grsf{from{opacity:0}}.grs.topo{top:0}.grs .grande{position:relative;top:0;z-index:1;box-shadow:0 0 44px 8px var(--lado)}.grs.v .grande:not(.topo) img{aspect-ratio:16/7.4;object-position:50% 25%}.grs.v .grande:not(.topo) b{padding:30px 14px 9px;font-size:26px}.grande{position:fixed;left:0;right:0;top:20%;z-index:60;pointer-events:none;--lado:#2fd98a;border-block:4px solid var(--lado);overflow:hidden;box-shadow:0 0 70px 12px var(--lado),0 0 0 100vmax #0006;animation:grande 2.1s both}.grande.ini{--lado:#ff3b57}
 .grande.topo{top:0;box-shadow:0 6px 44px 8px var(--lado)}.grande:not(.topo) img{aspect-ratio:16/9}.grande.topo img{aspect-ratio:16/6;object-position:50% 25%}.grande.topo b{padding:24px 10px 8px;font-size:22px}
 .grande img{display:block;width:100%;object-fit:cover;animation:zoom 2.1s both}.grande:not(.topo) b{padding:44px 14px 12px;font-size:30px}.grande b{position:absolute;left:0;right:0;bottom:0;text-align:center;color:#fff;background:linear-gradient(transparent,color-mix(in srgb,var(--lado) 32%,#000d))}
 @keyframes grande{0%{opacity:0;transform:scale(.7)}12%,82%{opacity:1;transform:none}100%{opacity:0}}@keyframes zoom{from{transform:scale(1.25)}to{transform:none}}
@@ -2965,7 +2965,7 @@ Object.assign(T,{
   comecar(){let g=null;try{g=JSON.parse(localStorage.getItem("guialol-teste"))}catch(e){}
     if(!g||!TR5.includes(g.p1)||!TR5.includes(g.p2)||g.p1===g.p2){const p=TR5.includes(CONF.rota)?CONF.rota:"mid";g={p1:p,p2:p==="mid"?"top":"mid"}}
     Object.assign(T,{on:true,p1:g.p1,p2:g.p2,pos:Array.isArray(g.pos)?g.pos.filter(x=>x>=1&&x<=10):[],pag:[{id:1,nome:"Minha página",atual:true,arvore:8200,sub:8400,runas:[8229,8226,8210,8237,8444,8451,5008,5008,5001]}],feit:[12,4],pele:{}});T.ir("Lobby");T.mostrar()},
-  sair(){T.on=false;T.a=null;antes=null;avisado={vez:"",troca:""};meuBan=null;E.x=E.erro=E.carga=E.times=null;calar("aviso");calar("fala");desenhar();olhar()},
+  sair(){T.on=false;T.a=null;antes=null;avisado={vez:"",troca:""};meuBan=null;E.x=E.erro=E.carga=E.times=null;calar("aviso");calar("fala");FV.length=0;desenhar();olhar()},
   mostrar(){E.x=T.estado();E.erro=null;E.entrar=false;desenhar();olhar()},
   ir(f){T.fase=f;T.t0=Date.now()},
   seg:()=>(Date.now()-T.t0)/1000,
@@ -2982,6 +2982,9 @@ Object.assign(T,{
   },
   todas:()=>T.a.flat(),pick:c=>T.todas().find(x=>x.tipo==="pick"&&x.cel===c),
   usados:()=>new Set(T.todas().filter(x=>x.ok&&x.n).map(x=>x.n)),
+  /* Como no LoL: cada time bane sem ver o outro, e os dois podem banir o mesmo. Os do inimigo só aparecem quando o seu time inteiro terminou. */
+  meusBans:c=>new Set(T.a[0].filter(x=>x.ok&&x.n&&(x.cel<5)===(c<5)).map(x=>x.n)),
+  escondido:()=>T.et<=0&&T.a[0].some(x=>x.cel<5&&!x.ok),
   etapa(k){
     T.et=k;T.te=Date.now();T.dur=k===0?30:k<T.a.length?30:45;
     (T.a[k]||[]).forEach((x,i)=>{x.quando=2+i*(k?1.6:.7)+Math.random()*(k?4:3)});
@@ -2989,7 +2992,7 @@ Object.assign(T,{
     if(k===1&&T.recebe){const c=tMix([0,1,2,3,4].filter(c=>c!==T.eu))[0];T.troca["rota"+c]={estado:"RECEIVED"}}
   },
   escolheOutro(x){
-    const u=T.usados(),v=l=>l.filter(n=>!u.has(n)&&n!==T.intencao&&(!N.pronto||N.camp[n]));
+    const u=x.tipo==="ban"?T.meusBans(x.cel):T.usados(),v=l=>l.filter(n=>!u.has(n)&&n!==T.intencao&&(!N.pronto||N.camp[n]));
     if(x.tipo==="ban")return Math.random()<.08?0:tMix(v(Object.values(TPOOL).flat()))[0]||0;
     return tMix(v(TPOOL[T.rotas[x.cel]]))[0]||tMix(v(Object.values(TPOOL).flat()))[0];
   },
@@ -3025,13 +3028,13 @@ Object.assign(T,{
     return b;
   },
   draft(){
-    const l=T.todas(),plan=T.et<0,g=T.a[T.et]||[],bans=T.a[0],acabou=T.et>0,eu=T.pick(T.eu),vez=g.find(x=>x.cel===T.eu&&!x.ok),ordem={},ban=q=>bans.filter(x=>x.ok&&x.n&&(x.cel<5)===q).map(x=>x.n),lug=q=>bans.filter(x=>(x.cel<5)===q).map(x=>x.ok&&x.n?x.n:acabou?0:null);
+    const l=T.todas(),plan=T.et<0,g=T.a[T.et]||[],bans=T.a[0],acabou=T.et>0,esc=T.escondido(),eu=T.pick(T.eu),vez=g.find(x=>x.cel===T.eu&&!x.ok),ordem={},ban=q=>!q&&esc?[]:bans.filter(x=>x.ok&&x.n&&(x.cel<5)===q).map(x=>x.n),lug=q=>bans.filter(x=>(x.cel<5)===q).map(x=>!q&&esc?null:x.ok&&x.n?x.n:acabou?0:null);
     l.filter(x=>x.tipo==="pick").forEach((x,i)=>{ordem[x.cel]=i+1});
     const pes=c=>{const x=T.pick(c);return{ordem:ordem[c],cel:c,eu:c===T.eu,campeao:x.ok||c===T.eu&&!plan?x.n:0,intencao:c===T.eu?T.intencao:0,rota:c<5?T.rotas[c]:undefined}};
     const trocas=Object.entries(T.troca).map(([k,x])=>({tipo:k.slice(0,-1),id:k,cel:+k.slice(-1),estado:x.estado})).filter(x=>x.estado!=="AVAILABLE"||(x.tipo==="rota"?!acabou||!eu.ok:!eu.ok&&!T.pick(x.cel).ok&&!g.some(y=>y.tipo==="pick"&&(y.cel===T.eu||y.cel===x.cel))));
     if(eu.ok)for(let c=0;c<5;c++)if(c!==T.eu&&T.pick(c).ok){const k="campeao"+c,x=T.troca[k]=T.troca[k]||{estado:"AVAILABLE"};trocas.push({tipo:"campeao",id:k,cel:c,estado:x.estado})}
     const u=trocas.filter((x,i)=>trocas.findIndex(y=>y.id===x.id)===i),d={fase:plan?"PLANNING":T.et<T.a.length?"BAN_PICK":"FINALIZATION",resta:Math.max(0,T.dur*1000-(Date.now()-T.te)),infinito:false,
-      aliados:[0,1,2,3,4].map(pes),inimigos:[5,6,7,8,9].map(pes),travados:l.filter(x=>x.tipo==="pick"&&x.ok).map(x=>x.cel),abertas:g.filter(x=>!x.ok).map(x=>x.cel),banindo:T.et===0&&g.some(x=>!x.ok),
+      aliados:[0,1,2,3,4].map(pes),inimigos:[5,6,7,8,9].map(pes),travados:l.filter(x=>x.tipo==="pick"&&x.ok).map(x=>x.cel),abertas:g.filter(x=>!x.ok||esc&&x.cel>4).map(x=>x.cel),banindo:T.et===0&&g.some(x=>!x.ok),
       bansAliados:ban(true),bansInimigos:ban(false),lugaresBan:{aliados:lug(true),inimigos:lug(false)},vez:vez?{id:vez.id,tipo:vez.tipo,campeao:vez.n}:null,intencao:!eu.ok&&!vez?eu.id:null,planejando:plan,
       meuBan:bans.find(x=>x.cel===T.eu&&x.ok)?.n||null,trocas:u,modo:"CLASSIC",nomeFila:"Draft de teste",opcoes:[],banco:null,sorteios:0,repete:false,escolhido:eu.ok,feiticos:[...T.feit],skin:T.skin||eu.n*1000,permitidos:null};
     if(eu.ok)d.skins=T.peles(eu.n);
@@ -3056,7 +3059,7 @@ Object.assign(T,{
     else if(k==="skin")T.skin=d.id;
     else if(k==="marcar"||k==="travar"){
       const x=T.todas().find(x=>x.id===d.acao&&x.cel===T.eu);if(!x||x.ok||x.tipo!==d.tipo)nao("Sua vez já passou.");
-      if(T.usados().has(d.campeao))nao("Esse campeão não está disponível.");
+      if((x.tipo==="ban"?T.meusBans(T.eu):T.usados()).has(d.campeao))nao("Esse campeão não está disponível.");
       if(k==="travar"&&!(T.a[T.et]||[]).includes(x))nao("Ainda não é a sua vez.");
       x.n=d.campeao;if(x.tipo==="pick")T.intencao=d.campeao;if(k==="travar")x.ok=true;
     }
@@ -3185,13 +3188,32 @@ async function tocarAviso(ev){
 }
 async function tocarFala(num,ban){
   calar("fala");if(SOM.mudo||!SOM.falas)return;const n=AU.nf;
-  try{const c=await audioPronto();if(!c||n!==AU.nf)return;const b=await baixarSom(falaDe(num,ban));if(n===AU.nf){soar("fala",c,tocarArq(c,b),b.duration);return b.duration}}catch(e){}
+  try{const c=await audioPronto();if(!c||n!==AU.nf)return;const b=await baixarSom(falaDe(num,ban));if(n===AU.nf){soar("fala",c,tocarArq(c,b),b.duration);return b}}catch(e){}
 }
-/* Toca a fala e só devolve quando ela acaba (ou é calada). Se demorar mais de 4 s para baixar, desiste de esperar. */
-const dorme=m=>new Promise(r=>setTimeout(r,m));
-async function falaInteira(num,ban){
-  const s=await Promise.race([tocarFala(num,ban),dorme(4000)]);if(!s)return;
-  const fim=Date.now()+s*1000+150,n=AU.nf;while(Date.now()<fim&&AU.nf===n)await dorme(80);
+/* As falas entram numa fila. Sozinha, a fala vai até o fim; com outra esperando, ela sai na primeira pausa da frase; sem pausa, em 2 segundos, baixando o som. */
+const dorme=m=>new Promise(r=>setTimeout(r,m)),FV=[],PAUSA=new WeakMap();let fvOn=false;
+function pausasDe(b){
+  let l=PAUSA.get(b);if(l)return l;l=[];PAUSA.set(b,l);
+  const d=b.getChannelData(0),w=Math.round(b.sampleRate*.02),r=[];for(let i=0;i+w<=d.length;i+=w){let s=0;for(let k=i;k<i+w;k+=2)s+=d[k]*d[k];r.push(Math.sqrt(s*2/w))}
+  const lim=Math.max(...r)*.08;let c=0;r.forEach((x,i)=>{if(x<lim){if(++c===5)l.push((i-2)*.02)}else c=0});return l;
+}
+/* Em que segundo a fala b sai, se já tocou q segundos e tem outras n esperando: com mais de uma, sai mais cedo. */
+const ondeSair=(b,q,n)=>{const [min,max]=n>1?[.7,1.25]:[.9,2],p=pausasDe(b).find(x=>x>=Math.max(min,q));return p&&p<=Math.max(max+.2,q+.4)?p:Math.max(max,q+.15)};
+function porFala(num,ban){if(SOM.mudo||!SOM.falas)return;FV.push({num,ban,t:Date.now()});if(!fvOn)andarFalas()}
+async function andarFalas(){
+  fvOn=true;
+  try{while(FV.length){
+    const x=FV.shift();if(Date.now()-x.t>2600||!noDraft()||document.hidden)continue;
+    const b=await Promise.race([tocarFala(x.num,x.ban),dorme(2000)]);if(!b)continue;
+    const ini=Date.now(),n=AU.nf;let sai=0,k=0;
+    for(;;){const q=(Date.now()-ini)/1000;if(q>=b.duration||AU.nf!==n)break;if(FV.length!==k){k=FV.length;sai=k?ondeSair(b,q,k):0}if(sai&&q>=sai){calar("fala");await dorme(120);break}await dorme(30)}
+  }}catch(e){}finally{fvOn=false}
+}
+/* As fotos não esperam a fala: quem confirmou junto aparece junto, um embaixo do outro. */
+function fotoGrande(g,nome,lado,topo){
+  let p=document.querySelector(".grs");if(!p){p=el("div",{class:"grs"+(topo?" topo":""),"aria-hidden":"true"});document.body.append(p)}
+  const n=el("div",{class:"grande"+lado+(p.classList.contains("topo")?" topo":"")},g,el("b",{},nome));p.append(n);if(p.children.length>2)p.classList.add("v");
+  setTimeout(()=>{n.remove();if(!p.children.length)p.remove()},2100);
 }
 const adiantarSons=()=>{if(!SOM.mudo&&SOM.tique)Object.values(TIQUE).forEach(u=>baixarSom(u).catch(()=>{}));if(!SOM.mudo&&SOM.tema==="lol")Object.values(SLOL).forEach(u=>baixarSom(u).catch(()=>{}))};
 /* Contagem dos segundos finais, com a regra do LoL: forte nos 10 últimos da sua vez; fraca nos 10 da preparação e nos 5 de mostrar o campeão ou das cartas do ARAM. */
@@ -3258,7 +3280,7 @@ function falarBan(x){
   meuBan=v?{id:v.id,n:v.campeao}:null;
   if(!d||!a||v&&v.id===a.id||!noDraft())return;
   const n=d.meuBan!==undefined?d.meuBan:d.bansAliados.includes(a.n)?a.n:0;
-  if(n)filaG=filaG.then(()=>noDraft()&&!document.hidden?falaInteira(n,true):0);
+  if(n)porFala(n,true);
 }
 let olhando=false;
 async function olhar(){
@@ -3340,7 +3362,6 @@ function partidaView(){
   return no;
 }
 /* Campeão grande na tela quando alguém confirma, aliado ou inimigo. Não segura os toques. No ARAM ele não quer. */
-let filaG=Promise.resolve();
 function mostrarGrandes(d){
   if(!N.pronto||d.banco||d.opcoes?.length)return;
   const l=[...d.aliados.map(j=>[j,""]),...d.inimigos.map(j=>[j," ini"])].filter(([j])=>j.campeao&&d.travados.includes(j.cel));
@@ -3349,7 +3370,7 @@ function mostrarGrandes(d){
     if(S.vistos.has(j.cel))continue;S.vistos.add(j.cel);
     const c=N.camp[j.campeao];if(!c)continue;
     const g=im(`${DD}/cdn/img/champion/splash/${c.id}_0.jpg`,()=>null);g.loading="eager";if(!SOM.mudo&&SOM.falas)baixarSom(falaDe(j.campeao)).catch(()=>{});
-    const pediu=Date.now();filaG=filaG.then(async()=>{if(!noDraft()||document.hidden||E.x?.fase!=="ChampSelect"||Date.now()-pediu>12000)return;const fala=falaInteira(j.campeao);if(CONF.grande){const n=el("div",{class:"grande"+lado+(E.x?.draft?.vez?" topo":""),"aria-hidden":"true"},g,el("b",{},c.nome));document.body.append(n);await dorme(2100);n.remove()}await fala}).catch(()=>{});
+    porFala(j.campeao);if(CONF.grande&&noDraft()&&!document.hidden)fotoGrande(g,c.nome,lado,!!E.x?.draft?.vez);
   }
 }
 /* Trocas com aliado: quem pediu aparece na hora; o resto fica no menu. */
