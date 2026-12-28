@@ -2864,7 +2864,7 @@ header{position:relative}.eng{position:absolute;top:0;right:0;display:grid;place
 .chs .pv{flex:none;width:122px;height:140px}.chs .pv img{display:block;width:100%;height:100%;object-fit:contain}.chs .co{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:10px}.chs .co button{width:38px;height:38px;padding:0;border-radius:50%;border:2px solid var(--ln);cursor:pointer}.chs .co button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--gd)}
 .df{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:12px}.df>button{padding:10px 4px 8px;border-radius:12px;border:1px solid var(--ln);background:#070c18;color:var(--tx);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.df>button[aria-pressed=true]{border-color:var(--gd2);box-shadow:0 0 0 1px var(--gd2)}
 .df .ic{position:relative;display:block;width:60px;height:60px;margin:0 auto 7px}.df .ic img{width:100%;height:100%;border-radius:11px;display:block}.tecl{position:absolute;right:-7px;bottom:-5px;min-width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:linear-gradient(#e8d09a,#b8964f);color:#1a1305;font-size:13px;font-weight:800;box-shadow:0 1px 4px #000}
-.df>.tx{width:44px;height:44px;padding:0;border-radius:50%;font-size:20px;color:var(--gd2)}.fe{position:relative;display:block}.cg5 .fe .tecl{display:grid;right:-3px;bottom:0}.cg5.fts{grid-template-columns:repeat(4,1fr);gap:10px 12px}
+.df>.tx{width:44px;height:44px;padding:0;border-radius:50%;font-size:20px;color:var(--gd2)}.fe{position:relative;display:block}.cg5 .fe .tecl{display:grid;right:-3px;bottom:0}.cg5.fts{grid-template-columns:repeat(10,minmax(0,1fr));gap:12px 5px}.cg5.fts>*{grid-column:span 2}.cg5.fts>:nth-last-child(4):nth-child(5n+1){grid-column:2/span 2}.cg5.fts>:nth-last-child(3):nth-child(5n+1){grid-column:3/span 2}.cg5.fts>:nth-last-child(2):nth-child(5n+1){grid-column:4/span 2}.cg5.fts>:nth-last-child(1):nth-child(5n+1){grid-column:5/span 2}.cg5.fts .fe{overflow:visible}
 .fila5{margin:0 -12px;padding:0 12px 6px}.sg{flex:none;width:112px;padding:9px 6px 7px;border-radius:11px;border:1px solid var(--ln);background:#070c18;color:var(--mu);font:inherit;font-size:12px;cursor:pointer}.sg[aria-pressed=true]{border-color:var(--gd2);box-shadow:0 0 0 1px var(--gd2);color:var(--gd2);font-weight:700}
 /* O toque em qualquer parte do cartão aplica a página: ícone de runa ou item ali dentro não abre a explicação. */
 .sg *{pointer-events:none}
@@ -2958,19 +2958,26 @@ const mandar=(nome,d,ok,quieto)=>ultimo=ultimo.then(async()=>{
 
 /* ---------- draft de teste ---------- */
 /* Roda inteiro no celular, sem PC e sem LoL: responde a mesma coisa que o programa do PC responderia. Quem toca é a pessoa; os outros nove jogam ao acaso. */
-const T={on:false,rota:"mid"};
+const T={on:false,rota:"mid",p1:"mid",p2:"top",pos:[]},guardaT=()=>{try{localStorage.setItem("guialol-teste",JSON.stringify({p1:T.p1,p2:T.p2,pos:T.pos}))}catch(e){}};
 const TPOOL={top:[266,122,86,24,54,82,516,875,98,164,114,58,17,75,14,83,897,799],jg:[64,234,254,59,11,121,141,104,32,19,60,56,131,120,876,154,200,76],mid:[103,157,777,238,517,134,61,112,55,84,99,910,711,45,105,7,90,893,800],bot:[222,145,51,81,202,236,22,67,360,21,901,498,119,18,221],sup:[412,117,111,53,89,43,267,16,555,497,902,432,235,25,147,526]};
 const TR5=["top","jg","mid","bot","sup"],tMix=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
 Object.assign(T,{
-  comecar(){Object.assign(T,{on:true,rota:TR5.includes(CONF.rota)?CONF.rota:"mid",pag:[{id:1,nome:"Minha página",atual:true,arvore:8200,sub:8400,runas:[8229,8226,8210,8237,8444,8451,5008,5008,5001]}],feit:[4,14],pele:{}});T.ir("Lobby");T.mostrar()},
+  comecar(){let g=null;try{g=JSON.parse(localStorage.getItem("guialol-teste"))}catch(e){}
+    if(!g||!TR5.includes(g.p1)||!TR5.includes(g.p2)||g.p1===g.p2){const p=TR5.includes(CONF.rota)?CONF.rota:"mid";g={p1:p,p2:p==="mid"?"top":"mid"}}
+    Object.assign(T,{on:true,p1:g.p1,p2:g.p2,pos:Array.isArray(g.pos)?g.pos.filter(x=>x>=1&&x<=10):[],pag:[{id:1,nome:"Minha página",atual:true,arvore:8200,sub:8400,runas:[8229,8226,8210,8237,8444,8451,5008,5008,5001]}],feit:[12,4],pele:{}});T.ir("Lobby");T.mostrar()},
   sair(){T.on=false;T.a=null;antes=null;avisado={vez:"",troca:""};meuBan=null;E.x=E.erro=E.carga=E.times=null;calar("aviso");desenhar();olhar()},
   mostrar(){E.x=T.estado();E.erro=null;E.entrar=false;desenhar();olhar()},
   ir(f){T.fase=f;T.t0=Date.now()},
   seg:()=>(Date.now()-T.t0)/1000,
+  /* Principal 65%, secundária 25%, e os 10% que sobram divididos entre as outras três. São números meus: a Riot não divulga os dela. */
+  sorteia(){const x=Math.random();return x<.65?T.p1:x<.9?T.p2:tMix(TR5.filter(r=>r!==T.p1&&r!==T.p2))[0]},
+  /* Passa pelas dez posições de escolha antes de repetir alguma. */
+  posicao(){if(!T.pos.length)T.pos=tMix([1,2,3,4,5,6,7,8,9,10]);const p=T.pos.pop();guardaT();return p},
   novo(){
-    const eu=Math.floor(Math.random()*5),r=tMix(TR5.filter(x=>x!==T.rota)),ri=tMix(TR5),pr=Math.random()<.5,a=[0,1,2,3,4],b=[5,6,7,8,9],[p,s]=pr?[a,b]:[b,a];r.splice(eu,0,T.rota);
+    T.rota=T.sorteia();
+    const q=T.posicao(),pr=[1,4,5,8,9].includes(q),eu=(pr?[1,4,5,8,9]:[2,3,6,7,10]).indexOf(q),r=tMix(TR5.filter(x=>x!==T.rota)),ri=tMix(TR5),a=[0,1,2,3,4],b=[5,6,7,8,9],[p,s]=pr?[a,b]:[b,a];r.splice(eu,0,T.rota);
     let id=0;const ac=(tipo,c)=>({id:++id,cel:c,tipo,n:0,ok:false});
-    Object.assign(T,{eu,rotas:[...r,...ri],feit:[4,T.rota==="jg"?11:T.rota==="bot"?21:12],skin:0,intencao:0,et:-1,te:Date.now(),dur:12,
+    Object.assign(T,{eu,rotas:[...r,...ri],feit:[{jg:11,bot:21,sup:14}[T.rota]||12,4],skin:0,intencao:0,et:-1,te:Date.now(),dur:12,
       a:[[...a,...b].map(c=>ac("ban",c)),[ac("pick",p[0])],[ac("pick",s[0]),ac("pick",s[1])],[ac("pick",p[1]),ac("pick",p[2])],[ac("pick",s[2]),ac("pick",s[3])],[ac("pick",p[3]),ac("pick",p[4])],[ac("pick",s[4])]],troca:{},recebe:Math.random()<.6});
   },
   todas:()=>T.a.flat(),pick:c=>T.todas().find(x=>x.tipo==="pick"&&x.cel===c),
@@ -3061,7 +3068,8 @@ Object.assign(T,{
   },
   botao:(t,f,cl)=>el("button",{class:"acao "+(cl||""),onclick:f},t),
   abrir:()=>el("div",{class:"tst"},T.botao("Testar um draft",()=>T.comecar())),
-  sala(){return el("div",{class:"cx meio"},el("h2",{},"Draft de teste"),el("div",{class:"mu",style:"margin-bottom:10px"},"Sua rota"),el("div",{class:"trt"},TR5.map(r=>el("button",{"aria-pressed":T.rota===r?"true":"false",onclick:()=>{T.rota=r;desenhar()}},laneIc(r,ROTA[r]),el("span",{},ROTA[r])))),el("div",{class:"tst"},T.botao("Procurar partida",()=>mandar("buscar")),T.botao("Sair do teste",()=>T.sair(),"fraca")))},
+  linha:(tit,k,o)=>[lbl(tit),el("div",{class:"trt",role:"group","aria-label":tit},TR5.map(r=>el("button",{"aria-pressed":T[k]===r?"true":"false",onclick:()=>{if(T[o]===r)T[o]=T[k];T[k]=r;guardaT();desenhar()}},laneIc(r,""),el("span",{},ROTA[r]))))],
+  sala(){return el("div",{class:"cx meio"},el("h2",{},"Draft de teste"),T.linha("Prioridade principal","p1","p2"),T.linha("Prioridade secundária","p2","p1"),el("div",{class:"tst"},T.botao("Procurar partida",()=>mandar("buscar")),T.botao("Sair do teste",()=>T.sair(),"fraca")))},
   fim:()=>el("div",{class:"cx meio"},el("h2",{},"Draft de teste"),T.botao("Fazer outro",()=>{antes=null;T.ir("Lobby");T.mostrar()}),el("div",{class:"tst"},T.botao("Sair do teste",()=>T.sair(),"fraca")))
 });
 
@@ -3100,11 +3108,11 @@ function runasNum(r){
   const o=a=>a.slice().sort((x,y)=>x.fil-y.fil).map(x=>x.id);
   return{arvore:k.arv,sub:s[0].arv,runas:[k.id,...o(p),...o(s),...f]};
 }
-/* Os dois feitiços da build, deixando o Flash na tecla em que ele já está. */
+/* Os dois feitiços da build. O Flash vai sempre no F. */
 function feitNum(txt,agora){
   const l=[];for(const m of String(txt).split(/ \(| ou |,/)[0].matchAll(RX)){const d=look(m[1]),f=d&&d.kind==="spell"&&N.feit.find(x=>x.id===d.info?.key);if(f&&!l.includes(f.num))l.push(f.num)}
   if(l.length<2)return null;
-  const [a,b]=l;return agora&&agora[1]===4&&a===4?{d:b,f:a}:{d:a,f:b};
+  const [a,b]=l;return a===4?{d:b,f:a}:{d:a,f:b};
 }
 
 /* ---------- acompanhamento ---------- */
@@ -3437,7 +3445,7 @@ function pintarFora(cab,x){
   if(E.entrar)return trecho(cab,"pin",entrar);
   if(!x)return trecho(cab,["erro",E.erro?.message],()=>el("div",{class:"cx meio"},E.erro?E.erro.message:"Procurando o PC…",E.erro?T.abrir():null));
   const c=x.controle,bt=(t,n,cl)=>el("button",{class:"acao "+(cl||""),disabled:!c,onclick:()=>mandar(n)},t);
-  const chave=[T.on,T.rota,x.aberto,x.fase,c,x.pronta?.resposta,x.sala,x.fase==="Matchmaking"&&Math.floor((x.busca?.tempo||0)),E.carga?.etapa,E.carga?.durou,E.times,N.pronto];
+  const chave=[T.on,T.p1,T.p2,x.aberto,x.fase,c,x.pronta?.resposta,x.sala,x.fase==="Matchmaking"&&Math.floor((x.busca?.tempo||0)),E.carga?.etapa,E.carga?.durou,E.times,N.pronto];
   trecho(cab,chave,()=>{
     const cx=(...k)=>el("div",{class:"cx meio"},k);
     if(!x.aberto)return cx("O LoL está fechado no PC.",T.abrir());if(T.on&&x.fase==="Lobby")return T.sala();
@@ -3611,7 +3619,7 @@ function ajustes(d,controle,meu){
   const abas=el("div",{class:"bar secs",role:"group"},[["runas","Runas"],["feit","Feitiços"],["skin","Skin"]].map(([k,t])=>el("button",{"aria-pressed":S.aba===k?"true":"false",onclick:()=>{S.aba=k;desenhar()}},dt(k),t)));
   if(S.aba==="feit"){
     const v=d.feiticos,nomeF=n=>N.feit.find(f=>f.num===n)?.nome||"",tecla=t=>el("span",{class:"tecl"},t);
-    const troca=n=>{const x=[...v],i=S.tecla;if(x[1-i]===n)x[1-i]=x[i];x[i]=n;S.tecla=1-i;mandar("feiticos",{d:x[0],f:x[1]})};
+    const troca=n=>{const x=[...v],i=S.tecla;if(x[1-i]===n)x[1-i]=x[i];x[i]=n;if(x[0]===4)x.reverse();S.tecla=x[1]===4?0:1-i;mandar("feiticos",{d:x[0],f:x[1]})};
     const vaga=i=>el("button",{"aria-pressed":S.tecla===i?"true":"false",onclick:()=>{S.tecla=i;desenhar()}},el("span",{class:"ic"},fotoF(v[i]),tecla("DF"[i])),nomeF(v[i]));
     return [abas,el("div",{class:"cx"},el("div",{class:"df"},vaga(0),el("button",{class:"tx","aria-label":"Inverter D e F",disabled:!controle,onclick:()=>mandar("feiticos",{d:v[1],f:v[0]})},"⇄"),vaga(1)),
       el("div",{class:"cg5 fts"},N.feit.filter(f=>f.modos.includes(d.modo||"CLASSIC")).map(f=>{const i=v.indexOf(f.num);return el("button",{"aria-pressed":i>=0?"true":"false",disabled:!controle,onclick:()=>troca(f.num)},el("span",{class:"fe"},fotoF(f.num),i>=0?tecla("DF"[i]):null),el("span",{},f.nome))})))];
