@@ -289,7 +289,7 @@ button.hero{display:block;width:100%;padding:0;text-align:left}.hero.ban{border-
 /* O Android pinta de azul o que foi tocado, e a marca ficava por cima da janela da habilidade. */
 *{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.fases .fase{display:block}.pbody{border-color:var(--ln)}.rcx{border:1px solid var(--ln);border-radius:12px;padding:10px;margin:8px 0;overflow:hidden}.rcr{padding:8px 0;border-top:1px solid var(--ln)}.rcx>.rcr:first-of-type{border-top:0}.rcn{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:6px}.rcn .sq{width:26px;height:26px;border-radius:50%}.rcr.ini .rcn{color:#ff8d8d}.rcr.eu .rcn{color:#8fc7ff}.rcl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:start;min-height:64px}.rcb{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:inherit;padding:0;font:inherit;line-height:1.2;min-width:0}.rci{position:relative;width:40px;height:40px}.rci img{width:100%;height:100%;border-radius:8px;display:block}.rci i{position:absolute;right:-4px;bottom:-4px;background:#070c18;border:1px solid var(--gd);border-radius:5px;font-style:normal;font-size:11px;font-weight:700;padding:0 4px}.rcb b{font-size:17px;margin-top:4px}.rcb b.tx{font-size:12px;line-height:20px}.rcb small{font-size:11.5px;opacity:.75;text-align:center}.rcj{margin:4px 0 8px;padding:8px 10px;border-radius:8px;background:rgba(214,178,94,.12);font-size:14.5px;line-height:1.45}
+.fases .fase{display:block}.pbody{border-color:var(--ln)}.rcx{border:1px solid var(--ln);border-radius:12px;padding:10px;margin:8px 0;overflow:hidden}.rcr{padding:8px 0;border-top:1px solid var(--ln)}.rcx>.rcr:first-of-type{border-top:0}.rcn{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:6px}.rcn .sq{width:26px;height:26px;border-radius:50%}.rcr.ini .rcn{color:#ff8d8d}.rcr.eu .rcn{color:#8fc7ff}.rcl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:start;min-height:64px}.rcb{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:inherit;padding:0;font:inherit;line-height:1.2;min-width:0}.rci{position:relative;width:40px;height:40px}.rci img{width:100%;height:100%;border-radius:8px;display:block}.rci i{position:absolute;right:-4px;bottom:-4px;background:#070c18;border:1px solid var(--gd);border-radius:5px;font-style:normal;font-size:11px;font-weight:700;padding:0 4px}.rcb b{font-size:17px;margin-top:4px}.rcb b.tx{font-size:12px;line-height:20px}.rcb small{font-size:11.5px;opacity:.75;text-align:center}
 .pet{padding:10px}.ptg{display:flex;gap:12px;align-items:center;margin:8px 0 10px}.pti{flex:none;display:block;width:76px;height:76px;border:2px solid var(--gd);border-radius:12px;overflow:hidden;background:#070c18}.pti img{display:block;width:100%;height:100%}.ptg>div{display:flex;flex-direction:column;gap:4px;min-width:0}.ptg b{font-size:17px;color:var(--gd2,#f0d9a0);line-height:1.2}.ptg span{font-size:14px;line-height:1.35}.ptg small{display:flex;align-items:center;gap:6px;font-size:13px;opacity:.85}.ptg small img{width:22px;height:22px;border-radius:5px}
 .pto{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--ln);padding-top:10px}.pto>div{display:flex;gap:8px;align-items:center;opacity:.72;min-width:0}.pto .pti{width:38px;height:38px;border:1px solid var(--ln);border-radius:8px}.pto span:last-child{display:flex;flex-direction:column;font-size:12px;line-height:1.25;min-width:0}.pto b{font-size:12px}.pet .note{margin-top:10px}
 .dbs{display:flex;gap:8px}.dbs .lost{flex:1 1 0;margin:0}.lost.dica{border-color:var(--gd);color:var(--gd);background:#16264a}.dcw{margin:10px 0 4px}.dcw .lost{width:100%}.dcs{display:grid;gap:10px;margin:8px 0}.dcs>div{border-left:3px solid var(--gd);padding:1px 0 1px 10px}.dcs b{display:block;font-size:13px;color:var(--gd);margin-bottom:2px}.dcs p{margin:0;font-size:14.5px;line-height:1.5}.dch{display:block;font-size:15px;margin:14px 0 2px}.pbody>div:first-child>.dch:first-child{margin-top:4px}
@@ -2231,14 +2231,7 @@ function recLinha(nome,rot,cl){
       el("b",{class:r&&r.t?"tx":""},r?(r.t||sgs(r.a)+" s"):"—"),r&&r.a&&r.b<r.a?el("small",{},"até "+sgs(r.b)+" s"):null,r&&r.n?el("small",{},r.n==="carga"?"por carga":r.n):null)}));
   return el("div",{class:"rcr "+(cl||"")},el("div",{class:"rcn"},sq(nome),el("span",{},rot)),no);
 }
-/* A habilidade perigosa dele que não é a ultimate: é a janela para trocar. */
-function recJanela(nome){
-  const E=INIP[nome];if(!E)return null;const ks=[...new Set([...E.k.matchAll(/\[([QWE])\]/g)].map(x=>x[1]))];if(!ks.length)return null;
-  const id=cid(nome),no=el("div",{class:"rcj"}),p=()=>{const l=ks.map(k=>[k,recDe(id,k)]).filter(x=>x[1]&&x[1].a&&x[1].n!=="carga"&&x[1].n!=="no mesmo alvo").sort((a,b)=>b[1].a-a[1].a)[0];if(!l)return;
-    const a=l[1].a;no.replaceChildren(abTxt(a>=8?"Gastou o ["+l[0]+"]? Troque agora: ele volta em "+sgs(a)+" s.":"O ["+l[0]+"] volta em só "+sgs(a)+" s: bata e saia, sem troca longa.",nome,nome,true))};
-  if(ABIL[id]&&ABIL[id].Q)p();else(ABW[id]=ABW[id]||[]).push(p);return no;
-}
-function recBox(eu,ele,jg){return el("div",{class:"rcx"},cab("Recarga das habilidades"),recLinha(ele,ele,"ini"),recLinha(eu,eu,"eu"),jg?null:recJanela(ele),el("div",{class:"note"},"Número grande: com 1 ponto. “Até”: no nível máximo. Itens de aceleração baixam mais."))}
+function recBox(eu,ele){return el("div",{class:"rcx"},cab("Recarga das habilidades"),recLinha(ele,ele,"ini"),recLinha(eu,eu,"eu"))}
 const dicasDe=(id,rota)=>DICAS[id+":"+rota]||DICAS[id]||[];
 const dicasLista=(L,eu,ele)=>el("div",{class:"dcs"},L.map(([h,x])=>el("div",{},el("b",{},h),el("p",{},abTxt(x,eu,ele,true)))));
 /* Botão que abre e fecha; fica aberto enquanto a pessoa navega, se foi ela que abriu. */
@@ -2254,7 +2247,6 @@ function detalhe(ch,role,m){
   const a=ajustes(role.tipo,m.n),PB=pickBuild(role,m),b=PB.b,fb=fullBuild(role,m.n,b),d=el("div",{class:"det"});
   {const cz=confianca(m,!!confOf(m.n)),pq=porque(ch,role,m),av=cz[0]==="baixa"||cz[0]==="est",ri=incomum(ch,role);
     if(av||ri)d.append(el("div",{class:"cfz cf-"+cz[0]},av?el("b",{class:"cft"},cz[1]):el("b",{class:"cft"},"Rota incomum"),el("span",{}," · "+(av?cz[2]:"pouca gente joga, trate como aposta")+".")));
-    d.append(recBox(ch.name,m.n,role.role==="jg"));
     const jg=role.role==="jg",C=el("div",{}),x=(h,...n)=>C.append(el("b",{class:"dch"},h),...n);
     if(jg){const P=porqueJg(m);if(P)x("Contra "+m.n,dicasLista(P,ch.name,m.n))}
     else{
@@ -2263,11 +2255,12 @@ function detalhe(ch,role,m){
       x("Quem é mais forte em cada fase",...fases(ch,role,m));
     }
     x("Com "+ch.name,dicasLista(dicasDe(ch.id,role.role),ch.name,m.n));
-    d.append(el("div",{class:"dcw"},...botaoAbre("dicas","Dicas",C)));}
+    d.dc=el("div",{class:"dcw"},...botaoAbre("dicas","Dicas",C));}
   d.append(lbl("Build completa contra "+m.n),el("div",{class:"minis open"},mainBox([mini(b.runas.k,"k"),mini(b.runas.st,"st"),...fb.itens.slice(0,3).map(x=>mini(x))].filter(Boolean)),el("span",{class:"brk"}),(x=>x.length?el("span",{class:"sbox"},el("span",{class:"sbt"},"Em seguida, nesta ordem"),el("span",{class:"sbi"},x)):null)(fb.itens.slice(3).map(y=>mini(y)).filter(Boolean))));
   if(!look(fb.itens[0])||!imgOf(look(fb.itens[0])))d.append(coreRow(fb.itens));
   const sf=spellFor(role,b,m);
   d.append(runasBox(b.runas,bigTiles(sf.text,spStat(),true),[...quadros(role,b,m,fb.itens),habBox(b)]));
+  d.append(recBox(ch.name,m.n));if(d.dc)d.append(d.dc);
   return d;
 }
 /* ---------- Aba "Qual pegar contra?" ---------- */
@@ -3242,7 +3235,7 @@ function contraQuem(){
     el("div",{class:"cq"},L.map(([n,r])=>{const m=c&&rowsOf(c,c.roles[ri]).find(m=>cid(m.n)===N.camp[n].id),l=r===T.r;
       return el(m?"button":"span",{class:"cqb"+(l?" lane":"")+(m?"":" sem"),"aria-label":m?"Matchup de "+nomeC(T.eu)+" contra "+nomeC(n):nomeC(n),...m?{onclick:()=>{st.veio="partida";st.champ=c.id;st.role=ri;st.tab="mat";st.q="";st.open=m.n;st.openB=null;st.sort="fac";location.hash=c.id}}:{}},
         fotoC(n),el("b",{},nomeC(n)),el("small",{},l?(r==="jg"?"Seu rival":"Sua lane"):ROTA[r]||""))})));
-  const rec=el("div",{class:"cx rct"},el("h2",{class:"cqt"},"Recarga das habilidades"),[...L].sort((a,b)=>rival(b[1])-rival(a[1])).map(([n,r])=>recLinha(nomeG(n),nomeC(n)+(rival(r)?" · "+(T.r==="jg"?"seu rival":"sua lane"):""),"ini")),el("div",{class:"mu"},"Com 1 ponto na habilidade; “até” é no nível máximo. Itens de aceleração baixam mais."));
+  const rec=el("div",{class:"cx rct"},el("h2",{class:"cqt"},"Recarga das habilidades"),[...L].sort((a,b)=>rival(b[1])-rival(a[1])).map(([n,r])=>recLinha(nomeG(n),nomeC(n)+(rival(r)?" · "+(T.r==="jg"?"seu rival":"sua lane"):""),"ini")));
   return el("div",{},extra,caixa,rec);
 }
 setInterval(()=>{if(document.hidden)return;tique();if(noDraft()){relogio();barra()}},250);
