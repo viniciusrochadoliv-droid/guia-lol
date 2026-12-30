@@ -2273,7 +2273,7 @@ function detalhe(ch,role,m){
     malzahar:[["mid"],"Malzahar churrasqueiro","Deathfire Touch",CM,"Precision",HC,R2,[BT,SO,LI],[SS,SF,RA],"O raio da tempestade acende o fogo de novo: a queimadura do [E] quase não acaba.","Apertar [E] e ir embora.","Quem chega perto te mata.",{feit:"Flash + Ignite",tira:/Malignance/}],
     shen:[["top","mid","sup"],"Shen bola de neve","Grasp of the Undying",["Shield Bash","Second Wind","Overgrowth"],"Inspiration",["Biscuit Delivery","Approach Velocity"],ELMO,[HS,PS,RI],[TH,OB],"Só itens que acumulam: a cada troca você fica maior.","Bater, engordar e ninguém mais te derrubar.","Demora para engordar.",{}],
     sett:[["top","mid"],"Sett sequestrador","Stormraider's Surge",["Nimbus Cloak","Celerity","Gathering Storm"],"Resolve",["Second Wind","Overgrowth"],ESC,["Hextech Rocketbelt",IO,"Dead Man's Plate"],["Bandlepipes"],"Chegar voando, pegar o atirador com o [R] e levar embora para o seu time.","Sequestro. Dano não é problema seu.","Se o time não ajudar, você só deu carona.",{feit:"Flash + Ghost",tira:/on-hit/}],
-    sejuani:[["top","mid"],"Sejuani maga","Grasp of the Undying",["Demolish","Conditioning","Overgrowth"],"Sorcery",["Manaflow Band","Transcendence"],R2,[DD,ME,LI],["Unending Despair","Bloodletter's Curse"],"O golpe duplo atordoa mais rápido e ainda queima.","Derreter assassino que achou que era só uma tanque.","Sem quem bata junto, o [E] demora.",{tira:/burst/}],
+    sejuani:[["top"],"Sejuani maga","Arcane Comet",CM,"Precision",["Presence of Mind","Legend: Haste"],R2,["Rylai's Crystal Scepter",IO,LI],["Cosmic Drive",MJ,"Unending Despair","Horizon Focus"],"O primeiro golpe do [W] já deixa lento, e o segundo, que dói o dobro, não erra.","[E] e depois [R]: a passiva [P] estoura duas vezes.","Usou o [R] antes do [E], perdeu o combo.",{feit:"Flash + Ignite",hab:"W > Q > E",sh:"Ability Haste, Adaptive Force, Health",tira:/burst/}],
     swain:[["mid","top","bot","sup"],"Swain corujão do mapa","Arcane Comet",CM,"Precision",HC,R2,[BT,SO,LI],["Cryptbloom",MJ],"Aumente o [W] primeiro e atire na rota dos outros a partida inteira.","Irritar o bot inimigo sem sair do mid.","Você quase não luta na sua rota.",{hab:"W > Q > E",tira:/burst/}],
     tahm:[["top","mid","sup"],"Tahm Kench chefão de fase","Grasp of the Undying",["Shield Bash","Second Wind","Overgrowth"],"Inspiration",["Biscuit Delivery","Approach Velocity"],ELMO,[HS,SW,DD],[RI,"Protoplasm Harness"],"Vida vira dano no Tahm: engorde e bata em dobro.","Aguentar o time inteiro e ainda devolver.","Quem corre em volta de você.",{tira:/on-hit/}],
     yorick:[["top"],"Yorick dos zumbis em chamas","Arcane Comet",CM,"Precision",HC,LA,["Voltaic Cyclosword",SW,LI],["Eclipse","Spear of Shojin"],"Marque com o [E] e deixe os zumbis queimarem o alvo sozinhos.","Encher o saco de longe.","Se os zumbis morrem, acabou a graça.",{hab:"E > Q > W",tira:/letalidade/}],
@@ -2300,12 +2300,13 @@ function detalhe(ch,role,m){
     nasus:[["top","mid"],"Nasus lança-fogo","Arcane Comet",CM,"Precision",HC,R2,[BT,SO,"Luden's Echo"],[LI,SS,SF],"Esqueça o [Q]: jogue [E] no pé da pessoa até ela ir para a base.","Tirar o inimigo da rota sem encostar nele.","Sem acúmulo, depois dos 30 minutos acabou.",{hab:"E > Q > W",tira:/poke/}],
     skarner:[["jg","top"],"Skarner atira-pedra","Hail of Blades",["Cheap Shot","Grisly Mementos","Treasure Hunter"],"Precision",["Triumph","Cut Down"],LA,["Voltaic Cyclosword",PS,"Umbral Glaive"],["Edge of Night","Serylda's Grudge","Bastionbreaker"],"Pedra do [Q] na testa e parede com o [E]: some meio time.","Pegar um sozinho perto da parede.","Vidro puro: nem o [R] salva.",{tira:/Sunfire/}]
   };
+  const MID=[["mid"],"Sejuani maga","Grasp of the Undying",["Demolish","Conditioning","Overgrowth"],"Sorcery",["Manaflow Band","Transcendence"],R2,[DD,ME,LI],["Unending Despair","Bloodletter's Curse"],"O golpe duplo atordoa mais rápido e ainda queima.","Derreter assassino que achou que era só uma tanque.","Sem quem bata junto, o [E] demora.",{tira:/burst/}];
   /* nomes que apareciam como "Build 2" */
   const NOME={"Shyvana Dark Harvest de burst":"Shyvana ceifadora","Twisted Fate riquinho (ouro)":"Twisted Fate chuva de ouro","Livro de Feitiços (51% de vitória, 6% de uso)":"Twisted Fate troca-feitiço","Galio Gunblade":"Galio vampiro","Shen Hail of Blades de letalidade":"Shen navalha","Sejuani Hail of Blades (Iceborn)":"Sejuani dos três socos","Lissandra Lich Bane (Lethal Tempo)":"Lissandra na pancada","Syndra Lich Bane":"Syndra na pancada","Ryze Nashor's Tooth":"Ryze na pancada","Rell Glacial Augment":"Rell geladeira","Nasus de Essence Reaver":"Nasus bengalada","Skarner de Titanic Hydra":"Skarner rabada","Riquinho para testar (build sua)":"Twisted Fate riquinho"};
-  for(const id in N){const c=CHAMPS.find(x=>x.id===id),n=N[id],x=n[12];
+  for(const [id,n] of [...Object.entries(N),["sejuani",MID]]){const c=CHAMPS.find(x=>x.id===id),x=n[12];
     for(const r of c.roles){const L=typeof r.off==="string"?OFFS[r.off]:r.off||[],V=L.filter(b=>!(x.tira&&r.role!=="jg"&&x.tira.test(b.nome)));
       if(n[0].includes(r.role)){const fe=x.feit&&r.role!=="jg"&&r.role!=="sup"?x.feit:(r.role==="jg"?L[0]:r.meta[0]).feit.replace(/ \([^)]*\)/g,"").replace(/ ou .*/,"");
-        V.unshift({nome:n[1],src:[],runas:{k:n[2],p:n[3].slice(),st:n[4],s:n[5].slice(),sh:SH.mago},feit:fe,ini:r.role==="jg"?L[0].ini:r.role==="sup"?WA:n[6],core:n[7].slice(),sit:n[8].slice(),hab:x.hab||(r.role==="jg"?L[0]:r.meta[0]).hab,alt:null,ideia:n[9],ganha:n[10],fraco:n[11],div:5,via:2})}
+        V.unshift({nome:n[1],src:[],runas:{k:n[2],p:n[3].slice(),st:n[4],s:n[5].slice(),sh:x.sh||SH.mago},feit:fe,ini:r.role==="jg"?L[0].ini:r.role==="sup"?WA:n[6],core:n[7].slice(),sit:n[8].slice(),hab:x.hab||(r.role==="jg"?L[0]:r.meta[0]).hab,alt:null,ideia:n[9],ganha:n[10],fraco:n[11],div:5,via:2})}
       V.forEach(b=>{if(NOME[b.nome])b.nome=NOME[b.nome]});r.off=V}}
 })();
 /* Fragmentos das builds: o padrão genérico (SH) sai e entra o mais usado. Primeiro a página do op.gg com a mesma runa principal (RM); sem ela, o mais usado do campeão na rota
@@ -2908,7 +2909,7 @@ header{position:relative}.eng{position:absolute;top:0;right:0;display:grid;place
 .hw{position:relative}.hw .velo{bottom:14px}.hw .hero:not(.ceg) .cap .mu{max-width:calc(100% - 108px);line-height:1.35}.hw .meu{top:12px;left:15px;font-size:13px;pointer-events:none;text-shadow:0 0 2px #000,0 0 4px #000,0 0 4px #000,0 1px 3px #000,0 0 10px #000}.hw .meu .t{font-size:15px}.hw .ceg+.velo{top:12px;bottom:auto}
 .jgo .ft .rk{left:3px;padding:2px 4px;letter-spacing:-.3px}.jgo .ft .nt{position:absolute;z-index:1;top:3px;right:3px;padding:2px 4px;border-radius:8px;background:#050a16e0;color:#fff;font-size:13px;font-weight:800;line-height:1.2;text-align:center}.nt.up{color:#5fd39a!important}.nt.dn{color:#ff8a8a!important}.nt.oz{color:#f5c542!important}
 .ntg{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 12px}.ntg .nt{font-size:44px;line-height:1;color:#fff}.ntg .mu{max-width:150px;font-size:12.5px;line-height:1.35}
-.ntq{--c:#8fa0bd;margin-top:12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c) 9%,transparent);overflow:hidden}.ntq.bom{--c:#3fbf80}.ntq.pior{--c:#e0565b}.ntl{display:grid;grid-template-columns:minmax(0,1fr) 62px 62px;gap:8px;align-items:center;padding:7px 12px;font-size:14px}.ntl+.ntl{border-top:1px solid color-mix(in srgb,var(--c) 22%,transparent)}.ntl>:nth-child(n+2){text-align:right;white-space:nowrap}.ntl b{font-size:15.5px;color:#fff}.ntq.bom .ntl>b{color:#5fd39a}.ntq.pior .ntl>b{color:#ff8a8a}.ntc{background:color-mix(in srgb,var(--c) 24%,transparent);font-size:12px;color:#dfe6f5}.ntc strong{font-size:14px;color:#fff}
+.qrnd{margin-top:14px}.qrns{display:flex;justify-content:space-evenly;text-align:center;margin-bottom:12px}.qrns b{display:block;font-size:22px;color:var(--gd2)}.qrns span{font-size:12px;color:var(--mu)}.qrng{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qrnc{display:flex;align-items:center;gap:8px;min-width:0;padding:9px 8px;border:1px solid var(--ln);border-radius:11px;background:#070c18}.qrnf{flex:none;width:34px;height:34px}.qrnf img{width:100%;height:100%;object-fit:contain}.qrnt{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:12.5px;line-height:1.25}.qrnt .mu{font-size:11.5px}.qrnt b{color:var(--gd2);font-size:15px}.ntq{--c:#8fa0bd;margin-top:12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c) 9%,transparent);overflow:hidden}.ntq.bom{--c:#3fbf80}.ntq.pior{--c:#e0565b}.ntl{display:grid;grid-template-columns:minmax(0,1fr) 62px 62px;gap:8px;align-items:center;padding:7px 12px;font-size:14px}.ntl+.ntl{border-top:1px solid color-mix(in srgb,var(--c) 22%,transparent)}.ntl>:nth-child(n+2){text-align:right;white-space:nowrap}.ntl b{font-size:15.5px;color:#fff}.ntq.bom .ntl>b{color:#5fd39a}.ntq.pior .ntl>b{color:#ff8a8a}.ntc{background:color-mix(in srgb,var(--c) 24%,transparent);font-size:12px;color:#dfe6f5}.ntc strong{font-size:14px;color:#fff}
 .gf .dj{position:relative}.volt{margin:0 0 10px}div.pt{margin-bottom:10px}
 .meu{position:absolute;top:6px;left:6px;text-align:left;font-size:11.5px;line-height:1.3;font-weight:800;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000,0 0 7px #000}
 .meu .m{display:flex;align-items:center;gap:3px;height:24px;margin-bottom:2px;font-size:14px;line-height:1;color:var(--gd2)}
@@ -3753,7 +3754,7 @@ function guardaDet(){
 }
 async function buscaDet(){
   if(baixando||!P.d)return;baixando=true;let n=0;
-  try{for(const x of P.d.partidas.slice(0,100)){if(P.det[x.id])continue;P.det[x.id]=await pc("partida?id="+encodeURIComponent(x.id));if(++n%10===0)guardaDet()}}catch(e){}
+  try{for(const x of P.d.partidas.slice(0,100)){if(P.det[x.id]&&(!x.rn||P.det[x.id].jogadores[0].runas))continue;P.det[x.id]=await pc("partida?id="+encodeURIComponent(x.id));if(++n%10===0)guardaDet()}}catch(e){}
   if(n)guardaDet();baixando=false;
 }
 async function perfilNovo(forcar){
@@ -3924,7 +3925,7 @@ function jogoView(id){
     trecho(corpo,[!!d,erro,P.ver,P.med,P.jog,N.pronto],()=>[x?linha(x):null,d?placar(d):el("div",{class:"cx meio mu"},erro||"Abrindo…")]);
   };
   P.jog=null;P.ver="placar";tela={no,pintar};
-  queueMicrotask(async()=>{carregar();pintar();olhar();if(P.det[id])return;
+  queueMicrotask(async()=>{carregar();pintar();olhar();const g=P.det[id];if(g&&(g.jogadores[0].runas||!P.d?.partidas.find(y=>String(y.id)===id)?.rn))return;
     try{P.det[id]=await pc("partida?id="+encodeURIComponent(id));guardaDet()}catch(e){erro=e.message}
     desenhar()});
   return no;
@@ -3950,6 +3951,7 @@ function placar(p){
   const meu=p.jogadores.find(j=>j.eu),tn=meu&&notaDe(meu,p);
   const corpo=()=>{
     if(P.ver==="nota"&&tn)return [notaView(meu,p)];
+    if(P.ver==="runas"&&meu?.runas?.some(r=>r[0]))return [runasDe(meu)];
     if(P.ver==="grafico"){
       const k=P.med,m=mx(k),base=10**Math.floor(Math.log10(m/4)),passo=Math.max(1,[1,2,2.5,5,10].map(n=>n*base).find(n=>m/n<=4.5)),marcas=[];
       for(let n=0;n<=m;n+=passo)marcas.push(n);
@@ -3974,13 +3976,30 @@ function placar(p){
       Array.from({length:Math.max(meus.length,deles.length)},(_,i)=>{const x=meus[i],y=deles[i],r=rotaDe(x,y);
         return [el("div",{class:"du"},jogador(x),r?iconeRota(r):el("span"),jogador(y)),aberto([x,y])]})];
   };
-  return el("div",{class:"cx"},el("div",{class:"mu"},nomeFila(p)+" · "+relog(p.duracao)),bar([["placar","Placar"],["grafico","Gráfico"],...tn?[["nota","Nota "+umaC(tn.n)]]:[]],"ver","secs"),corpo().flat(9));
+  return el("div",{class:"cx"},el("div",{class:"mu"},nomeFila(p)+" · "+relog(p.duracao)),bar([["placar","Placar"],["grafico","Gráfico"],...tn?[["nota","Nota "+umaC(tn.n)]]:[],...meu?.runas?.some(r=>r[0])?[["runas","Runas"]]:[]],"ver","secs"),corpo().flat(9));
+}
+/* O que cada runa rendeu na partida, com os números que o próprio LoL dá: id → nome e [o que é, qual número, tipo]. */
+const RREND={8005:["Pressione o Ataque",["dano",1]],8008:["Ritmo Fatal",["dano",2]],8021:["Agilidade nos Pés",["cura",1]],8010:["Conquistador",["cura",1]],
+  9101:["Absorção Vital",["cura",1]],9111:["Triunfo",["cura",1],["ouro",2]],8009:["Presença de Espírito",["mana",1]],9104:["Lenda: Espontaneidade",["completa",1,"t"]],9105:["Lenda: Aceleração",["completa",1,"t"]],9103:["Lenda: Linhagem",["completa",1,"t"]],8014:["Golpe de Misericórdia",["dano",1]],8017:["Dilacerar",["dano",1]],8299:["Até a Morte",["dano",1]],
+  8112:["Eletrocutar",["dano",1]],8128:["Colheita Sombria",["dano",1],["almas",2]],9923:["Chuva de Lâminas",["dano",2],["ataques",1]],8126:["Golpe Desleal",["dano",1]],8139:["Gosto de Sangue",["cura",1]],8143:["Impacto Repentino",["dano",1]],8137:["Sexto Sentido",["sentinelas vistas",1]],8140:["Lembranças Aterrorizantes",["lembranças",1]],8141:["Sentinela Profunda",["sentinelas",1]],8135:["Caçador de Tesouros",["ouro",1]],8105:["Caça Incansável",["acúmulos",2]],8106:["Caça Suprema",["aceleração do R",2]],
+  8214:["Invocar Aery",["dano",1],["escudo",2]],8229:["Cometa Arcano",["dano",1]],8230:["Avanço da Tempestade",["ativações",1]],8992:["Toque Ígneo",["dano",1]],8224:["Arcanista do Axioma",["a mais no R",2],["de recarga do R",1,"s"]],8226:["Faixa de Fluxo de Mana",["mana recuperada",2],["mana a mais",1]],8275:["Manto de Nimbus",["ativações",1]],8210:["Transcendência",["de recarga",1,"s"]],8234:["Celeridade",["distância a mais",1]],8233:["Foco Absoluto",["ativo",1,"t"]],8237:["Chamuscar",["dano",1]],8232:["Caminhar Sobre as Águas",["ativo",1,"t"]],8236:["Tempestade Crescente",["força",1]],
+  8437:["Aperto dos Mortos-Vivos",["dano",1],["cura",2]],8439:["Pós-choque",["dano",1],["dano evitado",2]],8465:["Guardião",["escudo",1]],8446:["Demolir",["dano a torres",1]],8463:["Fonte da Vida",["cura em aliados",1]],8401:["Golpe de Escudo",["dano",1]],8429:["Condicionamento",["armadura",2],["resistência mágica",3]],8444:["Ventos Revigorantes",["cura",1]],8473:["Osso Revestido",["dano evitado",1]],8451:["Crescimento Excessivo",["vida",1]],8453:["Revitalizar",["cura",1],["escudo",2]],8242:["Inabalável",["ativo",1,"s"]],
+  8351:["Aprimoramento Glacial",["dano evitado",2],["de lentidão",1,"s"]],8360:["Livro de Feitiços Deslacrado",["trocas",1]],8369:["Primeiro Ataque",["dano",1],["ouro",2]],8304:["Calçados Mágicos",["botas",1,"b"]],8306:["Flashtração Hextec",["usos",1]],8321:["Reembolso",["ouro",1]],8313:["Tônico Triplo",["tônicos",1]],8352:["Tônico de Distorção no Tempo",["cura",2]],8345:["Entrega de Biscoitos",["cura",3],["biscoitos",1]],8347:["Perspicácia Cósmica"],8410:["Velocidade de Aproximação",["ativo",1,"s"]],8316:["Quebra-galho"]};
+const inteiro=n=>Math.round(n).toLocaleString("pt-BR"),tem2=n=>String(n).padStart(2,"0");
+function runasDe(j){
+  const l=(j.runas||[]).filter(r=>r[0]),soma={dano:0,cura:0,escudo:0};if(!l.length)return null;
+  const cxs=l.map(r=>{const [n,...q]=RREND[r[0]]||["Runa"];
+    const v=q.map(([t,i,k])=>{const x=r[i]||0;if(t in soma)soma[t]+=x;
+      return !x&&q.length>1&&i!==q[0][1]?null:k==="t"?[r[1]||r[2]?r[1]+":"+tem2(r[2]):"–",t]:k==="b"?[r[1]?r[1]+":"+r[2]+r[3]:"–",t]:[inteiro(x)+(k==="s"?" s":""),t]}).filter(Boolean);
+    return el("div",{class:"qrnc"},el("span",{class:"qrnf"},fotoR(r[0])),el("span",{class:"qrnt"},el("span",{class:"mu"},n),v.map(([a,t])=>el("span",{},el("b",{},a)," "+t))))});
+  const s=Object.entries(soma).filter(x=>x[1]);
+  return el("div",{class:"qrnd"},s.length?el("div",{class:"qrns"},s.map(([t,v])=>el("div",{},el("b",{},inteiro(v)),el("span",{},t+" das runas")))):null,el("div",{class:"qrng"},cxs));
 }
 function detalhe(j,p){
   const min=Math.max(1,p.duracao/60),time=p.jogadores.filter(x=>x.aliado===j.aliado),s=soma(time),dt=time.reduce((n,x)=>n+x.dano,0);
   const nums=[["KDA",kda(j)],["Participação",pct(j.k+j.a,s.k)+"%"],["Nível",j.nivel],["Dano a campeões",mil(j.dano)],["Do dano do time",pct(j.dano,dt)+"%"],["Dano por minuto",mil(Math.round(j.dano/min))],["Dano físico",mil(j.danoF)],["Dano mágico",mil(j.danoM)],["Dano verdadeiro",mil(j.danoV)],["Dano a torres",mil(j.torres)],["Dano a objetivos",mil(j.objetivos)],["Cura",mil(j.cura)],["Dano recebido",mil(j.sofrido)],["Dano mitigado",mil(j.mitigado)],["Controle de grupo",j.controle+" s"],["Farm",j.farm],["Farm por minuto",(j.farm/min).toFixed(1).replace(".",",")],["Ouro",mil(j.ouro)],["Visão",j.visao],["Sentinelas",j.sentinelas],["Sentinelas destruídas",j.destruidas]];
   return el("div",{class:"dj"},el("div",{class:"dtopo"},el("span",{},el("b",{},nomeC(j.campeao)),el("span",{class:"mu"}," "+j.nome)),el("span",{class:"its"},j.feiticos.map(f=>el("span",{},fotoF(f))),[j.runa,j.arvore].map(r=>el("span",{},fotoR(r))))),
-    el("div",{class:"nums"},nums.map(([t,v])=>el("div",{},el("b",{},String(v)),el("span",{},t)))));
+    el("div",{class:"nums"},nums.map(([t,v])=>el("div",{},el("b",{},String(v)),el("span",{},t)))),runasDe(j));
 }
 /* Cada campeão por rota, ao lado da média que já está no guia. */
 function listaCampeoes(l){
