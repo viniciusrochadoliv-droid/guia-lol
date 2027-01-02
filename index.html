@@ -3766,7 +3766,7 @@ function runasView(d,controle,meu){
   if(g){
     const r=g.roles.find(x=>x.role===meu.rota)||g.roles[0],off=typeof r.off==="string"?OFFS[r.off]:r.off||[],mono=(MONO[g.id]||[]).filter(b=>b.rt===r.role);
     CUR={id:g.id,role:r.role,name:g.name,roleObj:r};
-    for(const [t,l] of [["Meta",r.meta],["Ciência",off],["Mono",mono]]){const q=[];l.forEach((b,i)=>{const n=runasNum(b.runas),f=feitNum(b.feit,d.feiticos);if(n)q.push(carta(t+i,mini(b.runas.k,"k"),mini(b.runas.st,"st"),b.core.slice(0,3).map(x=>mini(x)).filter(Boolean),t+(l.length>1?" "+(i+1):""),()=>usar(t+i,n,f),f))});if(q.length)grupos.push([t,q])}
+    for(const [t,l] of [["Meta",r.meta],["Ciência",off],["Mono",mono]]){const q=[];l.forEach((b,i)=>{const n=runasNum(b.runas),f=feitNum(b.feit,d.feiticos),s=t==="Meta"?"":shortName(b,true,i),nm=s&&!/^(Build|Principal|Variação)/.test(s)?s:t+(l.length>1?" "+(i+1):"");if(n)q.push(carta(t+i,mini(b.runas.k,"k"),mini(b.runas.st,"st"),b.core.slice(0,3).map(x=>mini(x)).filter(Boolean),nm,()=>usar(t+i,n,f),f))});if(q.length)grupos.push([t,q])}
   }else (S.sug||[]).forEach((x,i)=>{if(x.runas.length!==9)return;const [a,b]=x.feiticos,f=a&&b?(a===4?{d:b,f:a}:{d:a,f:b}):null;cartas.push(carta("Sug"+i,fotoR(x.runas[0]),fotoR(x.sub),null,"Sugerida "+(i+1),()=>usar("Sug"+i,x,f),f))});
   const pags=(S.pags||[]).filter(p=>p.nome!=="Guia LoL").map(p=>carta("P"+p.id,fotoR(p.runas[0]),fotoR(p.sub),null,p.nome,async()=>{if(!await mandar("pagina",{id:p.id},"Página trocada"))return;S.runa="P"+p.id;S.rn=lerPagina(p.arvore,p.sub,p.runas);S.mexeu=false;desenhar()}));
   const o=[];
