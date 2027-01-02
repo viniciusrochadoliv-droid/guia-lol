@@ -1576,6 +1576,7 @@ const STNOTE="Números: vitória e uso no geral do campeão nesta rota (metasrc)
 /* quanto uma opção rende acima da média da própria matchup: compara dentro do mesmo recorte */
 const acima=(w,C)=>C&&C.wr!=null?+(w-C.wr).toFixed(1):0,acimaT=d=>fmt(d)+(d>=2?" pontos":" ponto")+" acima da média desta matchup";
 function spellFor(role,b,m){
+  if(CUR&&CUR.id==="singed")return {pt:(look("Teleport")||{pt:"Teleporte"}).pt,text:"Ghost + Teleport",why:"É como você joga de Singed: Fantasma e Teleporte."};
   const S=statMap(SPD),def=((b.feit.split(/ \(| ou |,/)[0].split("+")[1])||"Teleport").trim(),melee=role.tipo==="adb"||role.tipo==="tank",p=prof(m.n);
   const top=Object.keys(S).sort((a,b)=>S[b][1]-S[a][1])[0];
   let pick=top||def,why=top?"É o feitiço mais usado do campeão nesta rota ("+S[top][1]+"% de uso, "+S[top][0]+"% de vitória).":"É o feitiço da build mais usada.";
@@ -2343,6 +2344,12 @@ function detalhe(ch,role,m){
         V.unshift({nome:n[1],src:[],runas:{k:n[2],p:n[3].slice(),st:n[4],s:n[5].slice(),sh:x.sh||SH.mago},feit:fe,ini:r.role==="jg"?L[0].ini:r.role==="sup"?WA:n[6],core:n[7].slice(),sit:n[8].slice(),hab:x.hab||(r.role==="jg"?L[0]:r.meta[0]).hab,alt:null,ideia:n[9],ganha:n[10],fraco:n[11],div:5,via:2})}
       V.forEach(b=>{if(NOME[b.nome])b.nome=NOME[b.nome]});r.off=V}}
 })();
+
+/* 02/01/2027: a build combinada com ele (Shyvana top, proxy com Ritmo Fatal). Entra como a primeira da Ciência. */
+{const r=CHAMPS.find(c=>c.id==="shyvana").roles.find(x=>x.role==="top"),L=typeof r.off==="string"?OFFS[r.off]:r.off||[];
+r.off=[{nome:"Shyvana proxy com Ritmo Fatal",src:[],runas:{k:"Lethal Tempo",p:["Triumph","Legend: Haste","Last Stand"],st:"Resolve",s:["Conditioning","Overgrowth"],sh:"Attack Speed, Adaptive Force, Health"},feit:"Ghost + Teleport",ini:"Long Sword + Refillable Potion",core:["Titanic Hydra","Mercury's Treads","Trinity Force"],sit:["Protoplasm Harness","Jak'Sho, The Protean"],hab:"W > E > Q",alt:null,ideia:"Fechar a Tiamat cedo, limpar a wave lá no fundo e fugir com o [W] e o Fantasma.",ganha:"Wave limpa rápido e torre caindo; a Hidra bate mais forte quanto mais vida você tem.",fraco:"O Ritmo Fatal precisa de 6 ataques para encher: em troca curta ele quase não trabalha."},...L];}
+/* 02/01/2027: de Singed ele joga Fantasma e Teleporte, em todas as builds Meta. */
+for(const r of CHAMPS.find(c=>c.id==="singed").roles)for(const b of r.meta)b.feit="Ghost + Teleport";
 /* Fragmentos das builds: o padrão genérico (SH) sai e entra o mais usado. Primeiro a página do op.gg com a mesma runa principal (RM); sem ela, o mais usado do campeão na rota
    (lolalytics, todos os elos, 30 dias, 26/12/2026). Uma letra por linha: A adaptativa, V vel. de ataque, C aceleração, M movimento, N vida por nível, F vida fixa, T tenacidade. */
 const FRG={"singed:top":"AAN","velkoz:sup":"AAN","brand:sup":"AAN","galio:top":"AAF","lissandra:top":"AAN","viktor:bot":"VAN","karma:sup":"CAF","ornn:top":"VNN","bard:sup":"VMN","brand:bot":"AAN","brand:mid":"CAN","chogath:mid":"AMN","chogath:top":"VNN","drmundo:mid":"VNN","drmundo:top":"VNN","galio:mid":"AAF","galio:sup":"AAN","hwei:bot":"VAN","hwei:mid":"VAN","hwei:sup":"AAN","karma:mid":"CAF","lissandra:mid":"AAN","malzahar:mid":"AAN","maokai:mid":"VAN","maokai:sup":"ANN","maokai:top":"VNN","mel:bot":"CAN","mel:mid":"CAN","nasus:mid":"CNN","nasus:top":"CNN","neeko:mid":"VAN","neeko:sup":"AAN","rell:sup":"CNN","ryze:mid":"VAN","ryze:top":"VAN","sejuani:mid":"VAN","sejuani:top":"VNN","senna:sup":"VAF","sett:mid":"VAN","sett:top":"VAN","shen:mid":"VAN","shen:sup":"VAN","shen:top":"VNN","shyvana:mid":"VAN","shyvana:top":"VAN","sion:mid":"VAN","sion:top":"VAN","skarner:sup":"AAF","skarner:top":"VNN","smolder:bot":"AMN","smolder:mid":"AMN","swain:bot":"AAN","swain:mid":"VAN","swain:sup":"AAN","swain:top":"AAN","syndra:bot":"VAF","syndra:mid":"VAF","tahm:mid":"VNN","tahm:sup":"VNN","tahm:top":"VNN","taliyah:mid":"VAN","twistedfate:mid":"VMF","veigar:bot":"CAN","veigar:mid":"CAN","velkoz:bot":"AAN","velkoz:mid":"AAN","viktor:mid":"VAN","yorick:top":"VAN","zaahen:mid":"VAF","zaahen:top":"VAF"};
@@ -2910,7 +2917,7 @@ header{position:relative}.eng{position:absolute;top:0;right:0;display:grid;place
 .fila5{margin:0 -12px;padding:0 12px 6px}.sg{flex:none;width:112px;padding:9px 6px 7px;border-radius:11px;border:1px solid var(--ln);background:#070c18;color:var(--mu);font:inherit;font-size:12px;cursor:pointer}.sg[aria-pressed=true]{border-color:var(--gd2);box-shadow:0 0 0 1px var(--gd2);color:var(--gd2);font-weight:700}
 /* O toque em qualquer parte do cartão aplica a página: ícone de runa ou item ali dentro não abre a explicação. */
 .sg *{pointer-events:none}
-.sg .pr{position:relative;display:block;width:44px;height:44px;margin:0 auto 4px}.sg .pr>:first-child{width:44px;height:44px;display:block}.sg .pr>:last-child{position:absolute;right:-9px;bottom:-3px;width:22px;height:22px;border-radius:50%;background:#0b1326;border:1px solid var(--ln)}.sg .bi{display:flex;justify-content:center;gap:3px;margin:7px 0 5px}.sg .bi>*{width:26px;height:26px;margin:0}
+.sg .pr{position:relative;display:block;width:44px;height:44px;margin:0 auto 4px}.sg .pr>:first-child{width:44px;height:44px;display:block}.sg .pr>:last-child{position:absolute;right:-9px;bottom:-3px;width:22px;height:22px;border-radius:50%;background:#0b1326;border:1px solid var(--ln)}.sg .bi{display:flex;justify-content:center;gap:3px;margin:7px 0 5px}.sg .bi>*{width:26px;height:26px;margin:0}.cx:has(>.sgg)>:first-child{margin-top:0}.sgg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.sgg .sg{width:calc(50% - 4px)}.sg .sf{display:flex;justify-content:center;gap:9px;margin:2px 0 8px}.sg .sf .fe{width:28px;height:28px}.sg .sf .fe img{display:block;width:100%;height:100%;border-radius:6px}.sg .sf .tecl{min-width:15px;height:15px;font-size:10px;right:-6px;bottom:-4px}
 .ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ed>div{min-width:0;padding:10px 6px;border-radius:12px;border:1px solid var(--ln);background:#0b1326}
 .avs{display:flex;justify-content:space-between;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--ln)}.avs button{width:28px;height:32px;padding:3px;border:0;border-radius:8px;background:none;cursor:pointer}.avs img{width:100%;height:100%;object-fit:contain;display:block;filter:grayscale(1);opacity:.45}.avs [aria-pressed=true]{background:#c8aa6e2e;box-shadow:0 0 0 1px var(--gd)}.avs [aria-pressed=true] img{filter:none;opacity:1}
 .ed .rrow{gap:2px;margin-top:7px}.ed .rrow.ks{margin-top:0}.ed .rnc{max-width:38px;padding:0;font:inherit;opacity:.62}.ed .rrow.ks .rnc{max-width:42px}.ed .rnc.on{opacity:1}.ed .frg{margin-top:10px;padding-top:4px;border-top:1px solid var(--ln)}.ed .frg .rnc{max-width:30px}
@@ -3396,7 +3403,7 @@ function partidaView(){
       const k=JSON.stringify([d.permitidos,d.bansAliados,d.bansInimigos,d.travados,d.vez?.id,S.adv,S.cego,S.time,timeIni(d),aliadoDupla(d)]);
       if(S.lista!==k){S.lista=k;S.encher(d)}
     }
-    else if(d.escolhido){runasProntas(d,meu);prepararAdv(d,meu);trecho(acao,["f",S.prep,Object.keys(BYID).length>0,meu.campeao,meu.rota,d.feiticos,d.skin,d.skins,S.aba,S.tecla,S.runa,S.rn,S.mexeu,S.sug,S.pags,c,N.pronto],()=>ajustes(d,c,meu))}
+    else if(d.escolhido){runasProntas(d,meu);prepararAdv(d,meu);trecho(acao,["f",S.prep,Object.keys(BYID).length>0,meu.campeao,meu.rota,d.feiticos,d.skin,d.skins,S.aba,S.tecla,S.runa,S.rn,S.mexeu,S.indo,S.sug,S.pags,c,N.pronto],()=>ajustes(d,c,meu))}
     else trecho(acao,0,()=>[]);
   };
   tela={no,pintar};queueMicrotask(()=>{carregar();pintar();olhar();adiantarSons()});
@@ -3750,21 +3757,24 @@ function buildAdv(d){
     el("div",{class:"bad2"},el("div",{},lbl("Saindo da base"),el("span",{class:"bas"},p.sai.map(x=>mini(x)))),fe?el("div",{},lbl("Feitiços"),el("span",{class:"bas"},[fe.d,fe.f].map(n=>el("span",{class:"mi"},fotoF(n))))):null));
 }
 function runasView(d,controle,meu){
-  const g=noRift(d)?doGuia(meu.campeao):null,cartas=[],R=S.rn;
+  const g=noRift(d)?doGuia(meu.campeao):null,cartas=[],grupos=[],R=S.rn;
   const usar=async(k,n,f)=>{if(!await mandar("runas",n))return;S.runa=k;S.rn=lerPagina(n.arvore,n.sub,n.runas);S.mexeu=false;if(f&&(f.d!==d.feiticos[0]||f.f!==d.feiticos[1]))await mandar("feiticos",f);aviso(f?"Runas e feitiços aplicados":"Runas aplicadas");desenhar()};
-  const carta=(k,a,b,itens,t,ir)=>el("button",{class:"sg","aria-pressed":S.runa===k?"true":"false",disabled:!controle||!ir,onclick:ir},el("span",{class:"pr"},a,b),itens&&itens.length?el("span",{class:"bi"},itens):null,t);
+  const carta=(k,a,b,itens,t,ir,f)=>el("button",{class:"sg","aria-pressed":S.runa===k?"true":"false",disabled:!controle||!ir,onclick:ir},el("span",{class:"pr"},a,b),itens&&itens.length?el("span",{class:"bi"},itens):null,f?el("span",{class:"sf"},[["D",f.d],["F",f.f]].map(([L,n])=>el("span",{class:"fe"},fotoF(n),el("span",{class:"tecl"},L)))):null,t);
   if(g){
     const r=g.roles.find(x=>x.role===meu.rota)||g.roles[0],off=typeof r.off==="string"?OFFS[r.off]:r.off||[],mono=(MONO[g.id]||[]).filter(b=>b.rt===r.role);
     CUR={id:g.id,role:r.role,name:g.name,roleObj:r};
-    for(const [t,l] of [["Meta",r.meta],["Ciência",off],["Mono",mono]])l.forEach((b,i)=>{const n=runasNum(b.runas);if(n)cartas.push(carta(t+i,mini(b.runas.k,"k"),mini(b.runas.st,"st"),b.core.slice(0,3).map(x=>mini(x)).filter(Boolean),t+(l.length>1?" "+(i+1):""),()=>usar(t+i,n,feitNum(b.feit,d.feiticos))))});
-  }else (S.sug||[]).forEach((x,i)=>{if(x.runas.length!==9)return;const [a,b]=x.feiticos;cartas.push(carta("Sug"+i,fotoR(x.runas[0]),fotoR(x.sub),null,"Sugerida "+(i+1),()=>usar("Sug"+i,x,a&&b?(d.feiticos[1]===4&&a===4?{d:b,f:a}:d.feiticos[0]===4&&b===4?{d:b,f:a}:{d:a,f:b}):null)))});
+    for(const [t,l] of [["Meta",r.meta],["Ciência",off],["Mono",mono]]){const q=[];l.forEach((b,i)=>{const n=runasNum(b.runas),f=feitNum(b.feit,d.feiticos);if(n)q.push(carta(t+i,mini(b.runas.k,"k"),mini(b.runas.st,"st"),b.core.slice(0,3).map(x=>mini(x)).filter(Boolean),t+(l.length>1?" "+(i+1):""),()=>usar(t+i,n,f),f))});if(q.length)grupos.push([t,q])}
+  }else (S.sug||[]).forEach((x,i)=>{if(x.runas.length!==9)return;const [a,b]=x.feiticos,f=a&&b?(a===4?{d:b,f:a}:{d:a,f:b}):null;cartas.push(carta("Sug"+i,fotoR(x.runas[0]),fotoR(x.sub),null,"Sugerida "+(i+1),()=>usar("Sug"+i,x,f),f))});
   const pags=(S.pags||[]).filter(p=>p.nome!=="Guia LoL").map(p=>carta("P"+p.id,fotoR(p.runas[0]),fotoR(p.sub),null,p.nome,async()=>{if(!await mandar("pagina",{id:p.id},"Página trocada"))return;S.runa="P"+p.id;S.rn=lerPagina(p.arvore,p.sub,p.runas);S.mexeu=false;desenhar()}));
   const o=[];
   if(S.prep)o.push(buildAdv(d));
-  if(S.prep)cartas.unshift(carta("Adv",fotoR(S.prep.ru.runas[0]),fotoR(S.prep.ru.sub),S.prep.itens.slice(0,3).map(x=>mini(x)).filter(Boolean),"Contra "+nomeC(S.prep.n),()=>usar("Adv",S.prep.ru,feitNum(S.prep.feit,d.feiticos))));
-  if(cartas.length)o.push(el("div",{class:"cx"},lbl("Sugestões"),el("div",{class:"fila5"},cartas)));
+  if(S.prep)cartas.unshift(carta("Adv",fotoR(S.prep.ru.runas[0]),fotoR(S.prep.ru.sub),S.prep.itens.slice(0,3).map(x=>mini(x)).filter(Boolean),"Contra "+nomeC(S.prep.n),()=>usar("Adv",S.prep.ru,feitNum(S.prep.feit,d.feiticos)),feitNum(S.prep.feit,d.feiticos)));
+  if(cartas.length)grupos.unshift([g?"Contra o adversário":"Sugestões do LoL",cartas]);
+  for(const [t,l] of grupos)o.push(el("div",{class:"cx"},lbl(t),el("div",{class:"sgg"},l)));
   if(!R)return [...o,el("div",{class:"cx mu"},"Carregando as runas…")];
-  const mexe=f=>()=>{const n=JSON.parse(JSON.stringify(R));f(n);S.rn=n;S.mexeu=true;S.runa=null;desenhar()};
+  /* Mudou uma runa e a página está completa: já vai para o LoL, sem confirmar. O botão só volta se o envio falhar. */
+  const mexe=f=>async()=>{const n=JSON.parse(JSON.stringify(R));f(n);if(JSON.stringify(n)===JSON.stringify(R))return;S.rn=n;S.mexeu=true;S.runa=null;S.indo=!!controle&&inteira(n);desenhar();if(!S.indo)return;
+    const ok=await mandar("runas",{arvore:n.p,sub:n.s,runas:[...n.k,...[...n.sk].sort((a,b)=>a[0]-b[0]).map(x=>x[1]),...n.f]});if(S.rn!==n)return;S.indo=false;if(ok){S.mexeu=false;S.runa="Minha";aviso("Runas aplicadas no LoL")}desenhar()};
   const peca=(id,nome,img,on,f)=>el("button",{class:"rnc"+(on?" on":""),"aria-label":nome,title:nome,"aria-pressed":on?"true":"false",onclick:mexe(f)},img);
   const linha=(l,cl,f)=>el("div",{class:"rrow"+cl,style:"grid-template-columns:repeat("+l.length+",1fr)"},l.map(f)),A=arv(R.p),B=arv(R.s);
   const abas=(l,at,f)=>el("div",{class:"avs"},l.map(a=>el("button",{"aria-label":a.name,title:a.name,"aria-pressed":a.id===at?"true":"false",onclick:mexe(n=>f(n,a.id))},fotoR(a.id))));
@@ -3777,7 +3787,7 @@ function runasView(d,controle,meu){
   /* Já é a página que está no LoL? Então não pede para usar de novo. */
   const at=(S.pags||[]).find(p=>p.atual),usada=S.prep&&(S.runa==="Adv"||!S.runa&&!S.mexeu&&at&&at.runas.join()===S.prep.ru.runas.join());
   if(S.prep&&!S.mexeu&&!usada&&!S.runa)o.push(el("button",{class:"acao presa",style:"display:block;margin-top:10px",disabled:!controle,onclick:()=>usar("Adv",S.prep.ru,feitNum(S.prep.feit,d.feiticos))},"Usar runas contra "+nomeC(S.prep.n)));
-  if(S.mexeu)o.push(el("button",{class:"acao presa",style:"display:block;margin-top:10px",disabled:!controle||!inteira(R),onclick:()=>usar("Minha",{arvore:R.p,sub:R.s,runas:[...R.k,...[...R.sk].sort((a,b)=>a[0]-b[0]).map(x=>x[1]),...R.f]})},inteira(R)?"Usar estas runas":"Faltam runas"));
+  if(S.mexeu&&!S.indo)o.push(el("button",{class:"acao presa",style:"display:block;margin-top:10px",disabled:!controle||!inteira(R),onclick:()=>usar("Minha",{arvore:R.p,sub:R.s,runas:[...R.k,...[...R.sk].sort((a,b)=>a[0]-b[0]).map(x=>x[1]),...R.f]})},inteira(R)?"Usar estas runas":"Faltam runas"));
   if(pags.length)o.push(el("div",{class:"cx"},lbl("Suas páginas"),el("div",{class:"fila5"},pags)));
   return o;
 }
